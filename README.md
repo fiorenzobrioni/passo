@@ -69,7 +69,7 @@ calories are estimates, and Passo says so.
     <td align="center"><img src="docs/screenshots/widgets.png" width="250" alt="The two widgets on a home screen: At a glance with its ring, In words, a terracotta pair side by side, and the day hour by hour"><br><sub><b>Two widgets</b>: At a glance and In words</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/widget-settings.png" width="250" alt="One widget's settings: the card as it will look, its sizes, the background colour, the opacity and the content"><br><sub><b>Widget settings</b>, with a live preview</sub></td>
+    <td align="center"><img src="docs/screenshots/widget-settings.png" width="250" alt="One widget's settings: the card as it will look, its sizes, the background colour, the opacity and the finish"><br><sub><b>Widget settings</b>, with a live preview</sub></td>
     <td align="center"><img src="docs/screenshots/settings-notifications.png" width="250" alt="Settings, notifications: goal reached, the evening reminder with its time and threshold, the weekly summary"><br><sub><b>Notifications</b>, each one optional</sub></td>
     <td align="center"><img src="docs/screenshots/onboarding-welcome.png" width="250" alt="The first run: the name Passo and its sentence, every step even with the app closed, then three promises in words (it counts by itself, it stays on your phone, it is light on the battery) and the Get started button at the bottom"><br><sub><b>First run</b>: under a minute to counting</sub></td>
   </tr>
@@ -107,7 +107,7 @@ Italian). The phone's status bar is not in the pictures. The command that redraw
 - 🗺️ **Ways**: long ways (Via degli Dei, Camino Portugués, Via di Francesco, Camino Francés, Via Francigena, Kumano Kodō, Great Ocean Walk, Inca Trail, John Muir Trail, Kilimanjaro), listed by continent and walked from home, stage by stage, with a stamp for each. No location: only your distance.
 - 🏛️ **City walks**: Milan, Rome, Paris, London, Madrid, Berlin, Vienna, Porto, Amsterdam and Prague in Europe, Lima, Cusco, New York, Rio de Janeiro, Mexico City, Buenos Aires, San Francisco, Québec, Havana and Cartagena in the Americas, Tokyo, Sydney, Seoul, Beijing, Hong Kong, Singapore, Bangkok, Kyoto, Hanoi and Melbourne in Asia and Oceania, Cairo, Cape Town, Marrakech, Tunis, Alexandria, Dakar, Addis Ababa, Fez, Zanzibar and Luxor in Africa, walked where you are in one outing or a few, about 5 km or about 10. Each continent has its page, with a map of where its cities are and which you have walked. Each place is told as your steps reach it, with a short vibration and, if you like, a line about it in your headphones.
 - 📏 **Measure your step**: walk a distance you know and Passo works out your step length, with no GPS. Or let your outings with GPS measure it: once they have enough, Passo shows your step pace by pace and offers it for every estimate, yours to accept or not. Past days keep theirs unless you ask.
-- 🏠 **Two widgets**: At a glance and In words, resizable, in seven colours (green by default) and any opacity.
+- 🏠 **Two widgets**: At a glance and In words, resizable, in seven colours (green by default), any opacity and four finishes (flat, Glow, Glass, Aurora).
 - 🔔 **Notifications**: goal reached, an evening reminder, a weekly summary. Each one optional.
 - ⚡ **Quick Settings tile**: today's steps and the share of the goal.
 - 💾 **Your data**: a backup to a file, a CSV for spreadsheets, and an import that never deletes anything.

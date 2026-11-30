@@ -666,6 +666,7 @@ Two widgets since Phase 4 (owner's request), in Chiaro's dress so a Passo card a
 ### Rendering
 
 - Colours are resolved at render time against the ground the card really has (Chiaro's ink rule, `widgetInk`), never left to the launcher's day/night resolution: white inks on one of Chiaro's six card colours, the dress's own inks on light or dark, and below 50% solidity the wallpaper's hint decides. Material 3 dynamic color when the reader turned wallpaper colours on in the app.
+- **A finish over the ground** (owner, 30 Nov 2026; ADR 0005, decision 16): flat by default, or Glow, Glass or Aurora, per widget and on any background, computed from the card's colour so that every ink keeps 4.6:1 (`widgetGround`, `WidgetFinishTest`) and painted as a bitmap at a quarter of the card's pixels (`GroundPainter`), the glass's thread at full size along the launcher's corner. The ring's notch cuts its gap through to the ground.
 - **The ring is a bitmap** painted at the size shown, capped at 416 px a side (at most 0.7 MB, about 50 KB in a row), one per card: far under the Android 17 RemoteViews bitmap cap. Vector levels were rejected (5% steps for the arc and the notch). The bars are boxes.
 - Previews: a static `previewLayout` of the default card, and generated previews on Android 15+ (`providePreview`), published once per app version.
 - Tapping a card opens the Today screen. A paused card opens the app asking it to resume (the service is started from the activity). A card without the permission or stopped by the system opens the app, which fixes or restarts it.
@@ -1072,8 +1073,36 @@ entries are written below.
   are: where 04 and 05 name Phase 20 (archive 05, «Phase 20 reviewed: the usual round alone»,
   and the entries that planned 21 and 23 for it to reuse), this entry closes it. What 21 and
   23 built for it (the still route, Your outings) stands on its own.
+- **30 Nov 2026.** **A finish for the widgets' ground** (owner: "a setting for a gradient
+  background or another effect that makes it less flat and livelier, keeping a premium, clean
+  design", then, of the proposals, "we keep Light, Aurora and Glass", "they apply to every
+  background, a new card starts flat", "go, start with Passo"). Proposed on a design canvas, five
+  finishes on the seven colours and the two surfaces: Glow (the launcher icon's rule, upper left
+  light, lower right deep), a glow behind the ring, Aurora (two neighbouring hues in the
+  corners), Glass (light from above and a thread along the top edge) and a grain. The first
+  Glow and the glow behind the ring were too timid (owner: "I can't tell them from the original"): white on the
+  seven colours has only 1 to 6 points of OKLCH lightness to give before the quiet ink drops
+  under 4.5:1, so the depth was taken on the dark side, which costs a light ink nothing. After
+  the review (mine, asked by the owner: "how do you honestly see them?"), Glow darkens less and
+  turns a warm colour toward red rather than brown, a white or dark card deepens toward the
+  dress's hue rather than grey, and Aurora's turns stay off yellow-olive (green toward teal,
+  ochre toward amber, terracotta toward crimson) and lend the white and dark cards the dress's
+  hue. Built: `WidgetFinish` and `widgetGround` in `:core:designsystem` (OKLCH, the inks kept at
+  4.6:1, `WidgetFinishTest`), `GroundPainter` in `:widget` (the ground at a quarter of the
+  pixels, the thread at full size), `WidgetLook.finish` stored per widget (`finish_<id>`), the
+  «Finish» group in the widget's settings, and the ring's notch cut rather than painted. English
+  names: Flat, Glow, Glass, Aurora (Glow, because «Light» is already a background); Italian:
+  Piatta, Luce, Vetro, Aurora. The settings' README picture regenerated (the new group); the
+  widgets' picture is unchanged (flat cards; the notch differs by two levels in 152 pixels, not
+  committed). ADR 0005, decision 16. The sister apps follow, one at a time.
 
 ### Open
+
+- [ ] **On a device (owner): the widgets' finishes** (§15, 30 Nov 2026): each finish on a
+  four-by-one and a two-by-two, on a colour, on Light and Dark, and at 60% opacity; the glass's
+  thread following the launcher's corner (on the Samsung too, whose corner is its own); the
+  ring's notch, a gap and not a patch; a repaint after the screen comes on, no slower than a flat
+  card's.
 
 - [x] **On a device (owner): the shortcuts after an update** (archive 04, 15 Nov 2026, «The shortcuts
   written again at every start of the service»): install the build over the old one, then a long

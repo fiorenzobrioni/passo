@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.callbackdev.passo.core.designsystem.theme.WidgetCardColor
+import com.callbackdev.passo.core.designsystem.theme.WidgetFinish
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.first
 import javax.inject.Inject
@@ -45,11 +46,14 @@ enum class WidgetPanel { HOURS, WEEK }
  * @property showHours «At a glance», wide and tall cards: the bars under the count ([panel]).
  * @property panel what those bars show: today hour by hour, or the last seven days.
  * @property cardColor kept while another background is picked, so coming back finds it.
+ * @property finish the light over the ground, on any background; a new card is flat
+ *   (`docs/adr/0005-widgets.md`, owner, 30 Nov 2026).
  */
 data class WidgetLook(
     val background: WidgetBackground = WidgetBackground.COLOR,
     val opacityPct: Int = DEFAULT_OPACITY,
     val cardColor: WidgetCardColor = WidgetCardColor.GREEN,
+    val finish: WidgetFinish = WidgetFinish.FLAT,
     val showSentence: Boolean = true,
     val showGoal: Boolean = true,
     val showMetrics: Boolean = true,
@@ -84,6 +88,9 @@ class WidgetLookStore internal constructor(private val dataStore: DataStore<Pref
             cardColor = prefs[colorKey(appWidgetId)]
                 ?.let { name -> WidgetCardColor.entries.firstOrNull { it.name == name } }
                 ?: default.cardColor,
+            finish = prefs[finishKey(appWidgetId)]
+                ?.let { name -> WidgetFinish.entries.firstOrNull { it.name == name } }
+                ?: default.finish,
             showSentence = prefs[sentenceKey(appWidgetId)] ?: default.showSentence,
             showGoal = prefs[goalKey(appWidgetId)] ?: default.showGoal,
             showMetrics = prefs[metricsKey(appWidgetId)] ?: default.showMetrics,
@@ -103,6 +110,7 @@ class WidgetLookStore internal constructor(private val dataStore: DataStore<Pref
             prefs[backgroundKey(appWidgetId)] = look.background.name
             prefs[opacityKey(appWidgetId)] = look.opacityPct.coerceIn(0, 100)
             prefs[colorKey(appWidgetId)] = look.cardColor.name
+            prefs[finishKey(appWidgetId)] = look.finish.name
             prefs[sentenceKey(appWidgetId)] = look.showSentence
             prefs[goalKey(appWidgetId)] = look.showGoal
             prefs[metricsKey(appWidgetId)] = look.showMetrics
@@ -123,13 +131,14 @@ class WidgetLookStore internal constructor(private val dataStore: DataStore<Pref
     }
 
     private fun keysOf(id: Int): List<Preferences.Key<*>> = listOf(
-        backgroundKey(id), opacityKey(id), colorKey(id), sentenceKey(id), goalKey(id),
+        backgroundKey(id), opacityKey(id), colorKey(id), finishKey(id), sentenceKey(id), goalKey(id),
         metricsKey(id), detailsKey(id), hoursKey(id), arrangementKey(id), panelKey(id),
     )
 
     private fun backgroundKey(id: Int) = stringPreferencesKey("bg_$id")
     private fun opacityKey(id: Int) = intPreferencesKey("opacity_$id")
     private fun colorKey(id: Int) = stringPreferencesKey("card_color_$id")
+    private fun finishKey(id: Int) = stringPreferencesKey("finish_$id")
     private fun sentenceKey(id: Int) = booleanPreferencesKey("sentence_$id")
     private fun goalKey(id: Int) = booleanPreferencesKey("goal_$id")
     private fun metricsKey(id: Int) = booleanPreferencesKey("metrics_$id")

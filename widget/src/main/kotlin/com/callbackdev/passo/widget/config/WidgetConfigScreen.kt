@@ -1,6 +1,10 @@
 package com.callbackdev.passo.widget.config
 
+import android.content.Context
+import android.graphics.Paint
+import android.graphics.Rect
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -33,12 +37,18 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -47,18 +57,23 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.createBitmap
 import com.callbackdev.passo.core.designsystem.components.GroupDivider
 import com.callbackdev.passo.core.designsystem.components.GroupHeader
 import com.callbackdev.passo.core.designsystem.components.SettingsGroup
 import com.callbackdev.passo.core.designsystem.components.SwitchRow
 import com.callbackdev.passo.core.designsystem.icons.PassoIcons
 import com.callbackdev.passo.core.designsystem.theme.WidgetCardColor
+import com.callbackdev.passo.core.designsystem.theme.WidgetDress
+import com.callbackdev.passo.core.designsystem.theme.WidgetFinish
 import com.callbackdev.passo.core.designsystem.theme.padding
 import com.callbackdev.passo.core.designsystem.theme.pageGutter
 import com.callbackdev.passo.core.designsystem.theme.widgetCardContainer
+import com.callbackdev.passo.widget.GroundPainter
 import com.callbackdev.passo.widget.R
 import com.callbackdev.passo.widget.WidgetArrangement
 import com.callbackdev.passo.widget.WidgetBackground
+import com.callbackdev.passo.widget.WidgetEdgeStroke
 import com.callbackdev.passo.widget.WidgetKind
 import com.callbackdev.passo.widget.WidgetLook
 import com.callbackdev.passo.widget.WidgetModel
@@ -66,6 +81,8 @@ import com.callbackdev.passo.widget.WidgetPanel
 import com.callbackdev.passo.widget.isNight
 import com.callbackdev.passo.widget.widgetCardFill
 import com.callbackdev.passo.widget.widgetDressFor
+import com.callbackdev.passo.widget.widgetFinishedGround
+import com.callbackdev.passo.widget.widgetPalette
 import kotlin.math.roundToInt
 
 /** Tags for the tests. */
@@ -118,6 +135,11 @@ fun WidgetConfigScreen(
                 BackgroundChoices(look, model, onLook)
                 GroupDivider()
                 OpacityRow(look.opacityPct, onOpacityDrag, onOpacityDone)
+            }
+
+            GroupHeader(stringResource(R.string.widget_config_finish))
+            SettingsGroup {
+                FinishChoices(look, model, onLook)
             }
 
             GroupHeader(stringResource(R.string.widget_config_content))
@@ -228,6 +250,14 @@ internal val WidgetBackgroundChoices: List<Pair<WidgetBackground, Int>> = listOf
     WidgetBackground.COLOR to R.string.widget_bg_color,
 )
 
+/** The finishes, from the quietest to the liveliest. Every [WidgetFinish] has its row. */
+internal val WidgetFinishChoices: List<Pair<WidgetFinish, Int>> = listOf(
+    WidgetFinish.FLAT to R.string.widget_finish_flat,
+    WidgetFinish.GLOW to R.string.widget_finish_glow,
+    WidgetFinish.GLASS to R.string.widget_finish_glass,
+    WidgetFinish.AURORA to R.string.widget_finish_aurora,
+)
+
 /** The seven, in their order. Every [WidgetCardColor] has its swatch. */
 internal val WidgetCardColorChoices: List<Pair<WidgetCardColor, Int>> = listOf(
     WidgetCardColor.BLUE to R.string.widget_color_blue,
@@ -286,6 +316,77 @@ private fun BackgroundChoices(look: WidgetLook, model: WidgetModel?, onLook: (Wi
         ColorSwatches(look.cardColor, start = 10.dp, end = 2.dp) { onLook(look.copy(cardColor = it)) }
     }
 }
+
+/**
+ * Flat, or one of the three lights over whichever ground was picked (`docs/adr/0005-widgets.md`,
+ * 30 Nov 2026), each row with a swatch of this card's own ground so finished: the name says
+ * which, the swatch shows it.
+ */
+@Composable
+private fun FinishChoices(look: WidgetLook, model: WidgetModel?, onLook: (WidgetLook) -> Unit) {
+    val context = LocalContext.current
+    val settings = model?.settings ?: com.callbackdev.passo.core.model.UserSettings()
+    val dress = widgetDressFor(context, settings)
+    val night = isNight(context)
+    val density = LocalDensity.current.density
+    Column(Modifier.selectableGroup()) {
+        WidgetFinishChoices.forEach { (finish, label) ->
+            ChoiceRow(
+                label = stringResource(label),
+                selected = look.finish == finish,
+                onPick = { onLook(look.copy(finish = finish)) },
+            ) {
+                val shown = look.copy(finish = finish, opacityPct = 100)
+                val swatch =
+                    remember(shown, dress, night, density) { finishSwatch(context, shown, dress, night, density) }
+                Image(
+                    bitmap = swatch,
+                    contentDescription = null,
+                    contentScale = ContentScale.FillBounds,
+                    modifier = Modifier
+                        .size(SwatchSize)
+                        .clip(RoundedCornerShape(SwatchCorner))
+                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(SwatchCorner)),
+                )
+            }
+        }
+    }
+}
+
+/** [look]'s ground at a swatch's size, painted by the same painter as the card's. */
+private fun finishSwatch(
+    context: Context,
+    look: WidgetLook,
+    dress: WidgetDress,
+    night: Boolean,
+    density: Float,
+): ImageBitmap {
+    val w = (SwatchSize.width.value * density).roundToInt()
+    val h = (SwatchSize.height.value * density).roundToInt()
+    val bitmap = createBitmap(w, h)
+    val canvas = android.graphics.Canvas(bitmap)
+    val ground = widgetFinishedGround(look, dress, night, widgetPalette(context, look, dress))
+    if (ground == null) {
+        canvas.drawColor(widgetCardFill(look, dress, night).toArgb())
+    } else {
+        val painted = GroundPainter.paintGround(ground, w, h, 1f)
+        canvas.drawBitmap(painted, null, Rect(0, 0, w, h), Paint(Paint.FILTER_BITMAP_FLAG))
+        ground.edge?.let { edge ->
+            val strip = GroundPainter.paintEdge(
+                edge,
+                w,
+                SwatchCorner.value * density,
+                WidgetEdgeStroke.value * density,
+                1f,
+            )
+            canvas.drawBitmap(strip, 0f, if (edge.top) 0f else (h - strip.height).toFloat(), null)
+        }
+    }
+    return bitmap.asImageBitmap()
+}
+
+private val SwatchSize = DpSize(44.dp, 30.dp)
+private val SwatchCorner = 10.dp
 
 @Composable
 private fun ColorSwatches(selected: WidgetCardColor, start: Dp, end: Dp, onPick: (WidgetCardColor) -> Unit) {

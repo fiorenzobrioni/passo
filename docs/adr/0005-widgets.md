@@ -113,6 +113,38 @@ part in the style of Chiaro's «Colpo d'occhio».
     `WidgetCard`, the settings preview and `widget_preview_card`) instead of decision 3's fixed
     24 dp: the same on stock Android 16, and the launcher's own wherever a phone sets another.
 
+16. **A finish over the ground** (amendment of 30 Nov 2026, owner, from the family's design
+    review of the widgets' backgrounds: "less flat, livelier, keeping a premium, clean design").
+    A card's ground can be finished, per widget, on any background: **flat** (the default, and
+    every card placed before), **Glow** (lighter at the upper left, deeper at the lower right:
+    the launcher icon's ground), **Glass** (light from above, a one-dp thread along the top
+    edge; along the foot, dark, on a light card) or **Aurora** (two neighbouring hues in the
+    corners at the colour's own lightness). Five were drawn and compared on a design canvas
+    (Alone, a glow behind the ring, and Grana, a grain, were set aside), and the first Glow,
+    too timid, could not be told from a flat card: a finish must be seen.
+
+    - **Computed, never a table.** `widgetGround` (`:core:designsystem`, `WidgetFinish.kt`) moves
+      the card's colour in OKLCH and brings it back into sRGB by chroma, so the same rule serves
+      the seven colours, both dresses' surfaces and the wallpaper's colours. Every colour painted
+      keeps every ink the card writes with (the count, the quiet lines, the status) at 4.6:1 or
+      more (`WidgetFinishTest`): white has 1 to 6 points of OKLCH lightness to give on the seven
+      colours, so the depth is taken on the dark side, which costs a light ink nothing. A warm
+      colour turns toward red as it darkens (an ochre darkened in place goes olive, a terracotta
+      brown), Aurora's turns stay off yellow-olive, and a white or dark card's tints take the
+      dress's own hue, never grey (a white card deepening to grey reads as a shadow).
+    - **Painted, as the ring is** (`GroundPainter`): a `RemoteViews` takes no gradient built at
+      run time. The ground is gradients only, so it is painted at a quarter of the card's pixels
+      and enlarged by the launcher's filtering (about 110 KB for a four-by-two card, against
+      1.8 MB at full size, sent at every repaint); the glass's thread, which must stay one pixel
+      sharp, is painted at full size in a strip as tall as the launcher's corner, which it
+      follows. A flat card is painted exactly as before.
+    - **The notch's gap is cut, not painted** (`RingPainter`): its halo was the card's colour,
+      which on a gradient would be a patch; the gap is now cleared from the ring's bitmap, so
+      whatever ground the card has shows through, flat or finished.
+    - The settings offer it as a group of its own after the background, each finish a row with
+      a swatch of the card's own ground so finished (`WidgetConfigScreen`). The ink rule
+      (`widgetInk`) does not change: a finish never decides an ink.
+
 ## Consequences
 
 - PLANNING.md §7 describes the two cards; the single-widget table is superseded.

@@ -7,6 +7,7 @@ import android.content.pm.ResolveInfo
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.callbackdev.passo.core.designsystem.theme.WidgetCardColor
+import com.callbackdev.passo.core.designsystem.theme.WidgetFinish
 import com.callbackdev.passo.core.domain.today.DayMinute
 import com.callbackdev.passo.core.domain.today.HourlySteps
 import com.callbackdev.passo.core.domain.today.TodayOverview
@@ -92,6 +93,53 @@ class WidgetGalleryTest {
             )
         }
         board.draw().saveTo(out, "widget-dresses")
+    }
+
+    @Test
+    fun `every finish, on every kind of ground`() {
+        WidgetFinish.entries.forEach { finish ->
+            fun look(color: WidgetCardColor) = WidgetLook(cardColor = color, finish = finish)
+            val board = HomeBoard(context, widthDp = 380)
+            board.row(
+                Grants.FourByOne to
+                    renderCard(context, Grants.FourByOne) {
+                        GlanceWidgetContent(WidgetSamples.model(look(WidgetCardColor.GREEN)))
+                    },
+            )
+            board.row(
+                Grants.FourByOne to
+                    renderCard(context, Grants.FourByOne) {
+                        WordsWidgetContent(WidgetSamples.model(look(WidgetCardColor.OCHRE)))
+                    },
+            )
+            board.row(
+                Grants.TwoByTwo to
+                    renderCard(context, Grants.TwoByTwo) {
+                        GlanceWidgetContent(WidgetSamples.model(look(WidgetCardColor.CLAY)))
+                    },
+                Grants.TwoByTwo to
+                    renderCard(context, Grants.TwoByTwo) {
+                        WordsWidgetContent(WidgetSamples.model(look(WidgetCardColor.PLUM)))
+                    },
+            )
+            board.row(
+                Grants.FourByTwo to
+                    renderCard(context, Grants.FourByTwo) {
+                        GlanceWidgetContent(WidgetSamples.model(look(WidgetCardColor.BLUE)))
+                    },
+            )
+            listOf(
+                WidgetLook(background = WidgetBackground.LIGHT, finish = finish),
+                WidgetLook(background = WidgetBackground.DARK, finish = finish),
+                WidgetLook(cardColor = WidgetCardColor.TEAL, finish = finish, opacityPct = 60),
+            ).forEach { look ->
+                board.row(
+                    Grants.FourByOne to
+                        renderCard(context, Grants.FourByOne) { GlanceWidgetContent(WidgetSamples.model(look)) },
+                )
+            }
+            board.draw().saveTo(out, "widget-finish-${finish.name.lowercase()}")
+        }
     }
 
     @Test
