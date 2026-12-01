@@ -1,6 +1,7 @@
 package com.callbackdev.passo.widget
 
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -16,23 +17,26 @@ import kotlinx.coroutines.sync.withLock
  * and the card stayed as it was until the tracking service repainted it at the next screen-on.
  * [scope] is the process's, so nothing a screen does to itself reaches the work.
  *
- * The saves are done one at a time, in the order asked. A repaint follows its own save and
- * holds up nothing: a save never waits for the repaint of the choice before it (the first
- * draft queued the two as one piece, and a slow repaint kept the next choice unsaved). A
- * repaint carries no look of its own, it draws what is saved when it runs, so repaints may
- * overlap; what must hold is that the last one, as the screen closes, comes after every save.
+ * The saves are done one at a time, in the order asked: a coroutine starts in the caller's own
+ * thread and takes its turn before it first suspends, so the order of the calls is the order of
+ * the saves on any dispatcher. A repaint follows its own save and holds up nothing: a save never
+ * waits for the repaint of the choice before it (the first draft queued the two as one piece,
+ * and a slow repaint kept the next choice unsaved). A repaint carries no look of its own, it
+ * draws what is saved when it runs, so repaints may overlap; what must hold is that the last
+ * one, as the screen closes, comes after every save.
  */
 internal class SettingsWork(private val scope: CoroutineScope) {
     private val saves = Mutex()
 
     /** [save], in its turn, and then [repaint]. */
-    fun apply(save: suspend () -> Unit, repaint: suspend () -> Unit): Job = scope.launch {
-        saves.withLock { save() }
-        repaint()
-    }
+    fun apply(save: suspend () -> Unit, repaint: suspend () -> Unit): Job =
+        scope.launch(start = CoroutineStart.UNDISPATCHED) {
+            saves.withLock { save() }
+            repaint()
+        }
 
     /** [repaint] once every save asked before this is done. */
-    fun settle(repaint: suspend () -> Unit): Job = scope.launch {
+    fun settle(repaint: suspend () -> Unit): Job = scope.launch(start = CoroutineStart.UNDISPATCHED) {
         saves.withLock { }
         repaint()
     }

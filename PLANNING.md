@@ -1230,7 +1230,12 @@ entries are written below.
   before every save went by itself: now only the saves take turns, and the repaint as the
   screen closes waits for them alone. And the repaint ran on the main thread, with its calls
   to the system as the reader left: now off it, as every other repaint is. `SettingsWorkTest`
-  pins both. A failed repaint still says nothing: no log for now, the owner's word.
+  pins both. A failed repaint still says nothing: no log for now, the owner's word. Carrying it
+  to the sister apps found a third: the order of the saves leaned on the caller being on the
+  main thread, on a scope that starts at once, which one of the apps' process scope is not. A
+  piece of work now takes its turn in the caller's own thread before it is dispatched
+  (`CoroutineStart.UNDISPATCHED`), so the order of the calls is the order of the saves on any
+  dispatcher, and a test says so.
 
 ### Open
 

@@ -105,6 +105,21 @@ class SettingsWorkTest {
     }
 
     @Test
+    fun `the order of the calls is the order of the saves, before anything is dispatched`() = runTest {
+        val process = process()
+        val work = SettingsWork(process)
+        val started = mutableListOf<String>()
+
+        // Nothing has run on the dispatcher yet: each call took its turn as it was made.
+        work.apply(save = { started += "blue" }, repaint = {})
+        work.apply(save = { started += "green" }, repaint = {})
+
+        assertThat(started).containsExactly("blue", "green").inOrder()
+        advanceUntilIdle()
+        process.cancel()
+    }
+
+    @Test
     fun `the repaint as the screen closes comes after every save asked before it`() = runTest {
         val process = process()
         val work = SettingsWork(process)
