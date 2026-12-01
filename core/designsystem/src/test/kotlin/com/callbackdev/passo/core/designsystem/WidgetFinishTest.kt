@@ -6,6 +6,8 @@ import androidx.compose.ui.graphics.luminance
 import com.callbackdev.passo.core.designsystem.theme.WidgetCardColor
 import com.callbackdev.passo.core.designsystem.theme.WidgetFinish
 import com.callbackdev.passo.core.designsystem.theme.contrastRatio
+import com.callbackdev.passo.core.designsystem.theme.oklabDistance
+import com.callbackdev.passo.core.designsystem.theme.oklchChroma
 import com.callbackdev.passo.core.designsystem.theme.oklchHue
 import com.callbackdev.passo.core.designsystem.theme.paletteFor
 import com.callbackdev.passo.core.designsystem.theme.widgetCardContainer
@@ -74,25 +76,41 @@ class WidgetFinishTest {
     }
 
     @Test
-    fun `the light and the glass are seen on every colour`() {
-        for (ground in colourGrounds) {
-            for (finish in listOf(WidgetFinish.GLOW, WidgetFinish.GLASS)) {
-                val stops = requireNotNull(widgetGround(finish, ground.base, ground.inks, ground.appHue)).colors
-                val lightest = stops.maxOf { it.luminance() }
-                val darkest = stops.minOf { it.luminance() }
-                val span = (lightest + 0.05f) / (darkest + 0.05f)
-                assertTrue("$finish on ${ground.name} spans only $span:1", span >= 1.5f)
+    fun `every finish is told from the flat card, on every ground`() {
+        // The first Glow and Aurora moved a colour by 0.03 to 0.05 and could not be told from the
+        // flat card on the owner's phone (1 Dec 2026); a finish now moves it by 0.06 at least,
+        // three times what an eye tells apart side by side.
+        for (ground in colourGrounds + surfaceGrounds) {
+            for (finish in finishes) {
+                val painted = requireNotNull(widgetGround(finish, ground.base, ground.inks, ground.appHue))
+                val farthest = painted.colors.maxOf { oklabDistance(it, ground.base) }
+                assertTrue("$finish on ${ground.name} moves the card by $farthest only", farthest >= 0.06f)
             }
+        }
+    }
+
+    @Test
+    fun `the light is a source, fuller in colour than the card`() {
+        // Fuller as far as sRGB lets it: the azure is already near its edge at the light's lightness.
+        for (ground in colourGrounds) {
+            val lit = requireNotNull(
+                widgetGround(WidgetFinish.GLOW, ground.base, ground.inks, ground.appHue),
+            ).washes.single()
+            assertTrue(
+                "the light on ${ground.name} is no fuller",
+                oklchChroma(lit.color) > oklchChroma(ground.base) * 1.05f,
+            )
         }
     }
 
     @Test
     fun `the aurora's hues stay off yellow-olive`() {
         for (ground in colourGrounds) {
-            val corners =
-                requireNotNull(widgetGround(WidgetFinish.AURORA, ground.base, ground.inks, ground.appHue)?.corners)
-            for (corner in listOf(corners.topStart, corners.bottomEnd)) {
-                val hue = oklchHue(corner)
+            val washes = requireNotNull(
+                widgetGround(WidgetFinish.AURORA, ground.base, ground.inks, ground.appHue),
+            ).washes
+            for (wash in washes) {
+                val hue = oklchHue(wash.color)
                 assertTrue("the aurora on ${ground.name} turns to $hue°", hue !in 100f..130f)
             }
         }
@@ -101,9 +119,11 @@ class WidgetFinishTest {
     @Test
     fun `a white or dark surface takes the app's hue, never grey`() {
         for (ground in surfaceGrounds) {
-            val corners =
-                requireNotNull(widgetGround(WidgetFinish.AURORA, ground.base, ground.inks, ground.appHue)?.corners)
-            assertEquals(ground.name, ground.appHue - 25f, oklchHue(corners.topStart), 6f)
+            val first = requireNotNull(
+                widgetGround(WidgetFinish.AURORA, ground.base, ground.inks, ground.appHue),
+            ).washes.first()
+            val turn = if (ground.base.luminance() > 0.5f) 35f else 40f
+            assertEquals(ground.name, ground.appHue - turn, oklchHue(first.color), 6f)
             val glow = requireNotNull(widgetGround(WidgetFinish.GLOW, ground.base, ground.inks, ground.appHue)?.linear)
             val deep = glow.stops.last().second
             assertTrue("the light on ${ground.name} deepens to grey: $deep", abs(oklchHue(deep) - ground.appHue) < 8f)

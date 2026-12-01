@@ -8,7 +8,6 @@ import android.graphics.Paint
 import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.graphics.createBitmap
 import com.callbackdev.passo.core.designsystem.theme.WidgetGround
@@ -52,10 +51,8 @@ internal object GroundPainter {
             paint.shader = linearShader(linear, w.toFloat(), h.toFloat())
             canvas.drawRect(all, paint)
         }
-        ground.corners?.let { corners ->
-            paint.shader = cornerShader(corners.topStart, 0f, 0f, w.toFloat(), h.toFloat())
-            canvas.drawRect(all, paint)
-            paint.shader = cornerShader(corners.bottomEnd, w.toFloat(), h.toFloat(), w.toFloat(), h.toFloat())
+        ground.washes.forEach { wash ->
+            paint.shader = washShader(wash, w.toFloat(), h.toFloat())
             canvas.drawRect(all, paint)
         }
         canvas.restore()
@@ -118,16 +115,26 @@ internal object GroundPainter {
         )
     }
 
-    /** A tint fading out from the corner at ([x], [y]): an ellipse 95% of the card wide, 130% high. */
-    private fun cornerShader(color: Color, x: Float, y: Float, w: Float, h: Float): Shader {
-        val rx = CORNER_WIDTH * w
-        val ry = CORNER_HEIGHT * h
-        return RadialGradient(x, y, rx, color.toArgb(), color.copy(alpha = 0f).toArgb(), Shader.TileMode.CLAMP).apply {
+    /**
+     * A colour washed in from a corner: a radial gradient centred on it, stretched into an ellipse
+     * [WidgetGround.Wash.width] by [WidgetGround.Wash.height] times the card, its alpha at each stop.
+     */
+    private fun washShader(wash: WidgetGround.Wash, w: Float, h: Float): Shader {
+        val x = if (wash.corner == WidgetGround.Corner.TOP_START) 0f else w
+        val y = if (wash.corner == WidgetGround.Corner.TOP_START) 0f else h
+        val rx = wash.width * w
+        val ry = wash.height * h
+        return RadialGradient(
+            x,
+            y,
+            rx,
+            wash.alphas.map { (_, alpha) -> wash.color.copy(alpha = wash.color.alpha * alpha).toArgb() }.toIntArray(),
+            wash.alphas.map { (at, _) -> at }.toFloatArray(),
+            Shader.TileMode.CLAMP,
+        ).apply {
             setLocalMatrix(Matrix().apply { setScale(1f, ry / rx, x, y) })
         }
     }
 
     private const val MIN_SIDE = 2
-    private const val CORNER_WIDTH = 0.95f
-    private const val CORNER_HEIGHT = 1.3f
 }

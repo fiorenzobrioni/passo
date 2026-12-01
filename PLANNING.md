@@ -1096,6 +1096,27 @@ entries are written below.
   widgets' picture is unchanged (flat cards; the notch differs by two levels in 152 pixels, not
   committed). ADR 0005, decision 16. The sister apps follow, one at a time.
 
+- **1 Dec 2026.** **The widgets' Glow and Aurora made distinct** (owner, after the APK of PR #81
+  on the phone: "Glass is fine; Light and Aurora are not incisive, you can hardly tell them from
+  the solid, so the four options look almost the same, in the settings too. If you agree, make
+  them visually different, keeping a premium, clean look"). Agreed, and measured: the first
+  Glow and Aurora moved the card's colour by 0.03 to 0.05 in OKLab, a few points of lightness
+  (white on the seven colours allows 1 to 6 before the quiet ink drops under 4.5:1) and hues
+  turned by 14 to 36 degrees; only Glass had a mark of its own, its thread. Each now has a shape
+  of its own, compared first on the seven colours, the two surfaces and the settings' tiles:
+  **Glow** is a source, a light in the upper-left corner made fuller in colour (chroma ×1.55)
+  over a ground that deepens toward the lower right (−0.13 in OKLCH lightness); **Aurora** washes
+  two hues in from opposite corners, turned by 45 and 50 degrees at chroma ×1.45, and from
+  orange to green one corner turns away from olive while the other keeps the colour, deeper and
+  fuller, so a green card stays green and a terracotta one is not turned pink. On the white and
+  dark cards the tints take the dress's hue, stronger. `WidgetGround`'s corner tints became
+  washes (a colour from a corner, its ellipse and alphas). `WidgetFinishTest` now asks that every
+  finish move the card by 0.06 or more on every ground (three times what an eye tells apart side
+  by side) and that Glow's light be fuller than the card. The settings show the four as tiles
+  side by side, large enough to show a gradient (two over two at a large text size), where a
+  44 by 30 dp swatch could not. ADR 0005, decision 16, describes them as they now are; the
+  settings' README picture regenerated.
+
 ### Open
 
 - [ ] **On a device (owner): the widgets' finishes** (§15, 30 Nov 2026): each finish on a

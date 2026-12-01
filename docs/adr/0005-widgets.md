@@ -116,22 +116,30 @@ part in the style of Chiaro's «Colpo d'occhio».
 16. **A finish over the ground** (amendment of 30 Nov 2026, owner, from the family's design
     review of the widgets' backgrounds: "less flat, livelier, keeping a premium, clean design").
     A card's ground can be finished, per widget, on any background: **flat** (the default, and
-    every card placed before), **Glow** (lighter at the upper left, deeper at the lower right:
-    the launcher icon's ground), **Glass** (light from above, a one-dp thread along the top
-    edge; along the foot, dark, on a light card) or **Aurora** (two neighbouring hues in the
-    corners at the colour's own lightness). Five were drawn and compared on a design canvas
-    (Alone, a glow behind the ring, and Grana, a grain, were set aside), and the first Glow,
-    too timid, could not be told from a flat card: a finish must be seen.
+    every card placed before), **Glow** (a light in the upper-left corner, fuller in colour,
+    over a ground that deepens toward the lower right: the launcher icon's light, made a
+    source), **Glass** (light from above, a one-dp thread along the top edge; along the foot,
+    dark, on a light card) or **Aurora** (two hues washed in from opposite corners). Five were
+    drawn and compared on a design canvas (Alone, a glow behind the ring, and Grana, a grain,
+    were set aside). **A finish must be seen, and told from the others**: the first Glow and
+    Aurora, gradients of a few points of lightness and hues turned by 14 to 36 degrees, could
+    not be told from a flat card on the owner's phone (1 Dec 2026), nor from each other in the
+    settings; each now has a shape of its own (a source, a pane, two hues) and moves the card's
+    colour by at least 0.06 in OKLab (`WidgetFinishTest`).
 
     - **Computed, never a table.** `widgetGround` (`:core:designsystem`, `WidgetFinish.kt`) moves
       the card's colour in OKLCH and brings it back into sRGB by chroma, so the same rule serves
       the seven colours, both dresses' surfaces and the wallpaper's colours. Every colour painted
       keeps every ink the card writes with (the count, the quiet lines, the status) at 4.6:1 or
       more (`WidgetFinishTest`): white has 1 to 6 points of OKLCH lightness to give on the seven
-      colours, so the depth is taken on the dark side, which costs a light ink nothing. A warm
-      colour turns toward red as it darkens (an ochre darkened in place goes olive, a terracotta
-      brown), Aurora's turns stay off yellow-olive, and a white or dark card's tints take the
-      dress's own hue, never grey (a white card deepening to grey reads as a shadow).
+      colours, so a finish is seen by other means: the dark side, which costs a light ink
+      nothing, and colour (Glow's light is fuller, not paler; Aurora turns its hues by 45 to 50
+      degrees, chroma half again). A warm colour turns toward red as it darkens (an ochre
+      darkened in place goes olive, a terracotta brown); Aurora's turns stay off yellow-olive,
+      and on the colours from orange to green, where a turn either way could reach it, one
+      corner turns away and the other keeps the colour, deeper and fuller, so a green card stays
+      green; a white or dark card's tints take the dress's own hue, never grey (a white card
+      deepening to grey reads as a shadow).
     - **Painted, as the ring is** (`GroundPainter`): a `RemoteViews` takes no gradient built at
       run time. The ground is gradients only, so it is painted at a quarter of the card's pixels
       and enlarged by the launcher's filtering (about 110 KB for a four-by-two card, against
@@ -141,8 +149,10 @@ part in the style of Chiaro's «Colpo d'occhio».
     - **The notch's gap is cut, not painted** (`RingPainter`): its halo was the card's colour,
       which on a gradient would be a patch; the gap is now cleared from the ring's bitmap, so
       whatever ground the card has shows through, flat or finished.
-    - The settings offer it as a group of its own after the background, each finish a row with
-      a swatch of the card's own ground so finished (`WidgetConfigScreen`). The ink rule
+    - The settings offer it as a group of its own after the background: four tiles side by
+      side, each the card's own ground so finished and large enough to show it, the name under
+      it (two over two where the text size leaves a tile too narrow); a 44 by 30 dp swatch was
+      too small to tell a gradient from a flat colour (`WidgetConfigScreen`). The ink rule
       (`widgetInk`) does not change: a finish never decides an ink.
 
 ## Consequences
