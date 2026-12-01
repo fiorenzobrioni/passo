@@ -175,6 +175,33 @@ part in the style of Chiaro's «Colpo d'occhio».
       too small to tell a gradient from a flat colour (`WidgetConfigScreen`). The ink rule
       (`widgetInk`) does not change: a finish never decides an ink.
 
+17. **A card's settings are carried out by the process, and the card settles as they close**
+    (amendment of 1 Dec 2026, owner: after a change to a card's settings or to its size, "it
+    does not always update the widget at once; often I wait many seconds, or the wake from
+    standby. Is the redraw code right or not?"). Read against the source of Glance 1.2.0, not
+    tried on a phone here. Every choice was already saved and repainted as it was made, and that
+    much was right. What was not robust:
+
+    - **The save and the repaint ran in the settings screen's own scope**, which ends with the
+      screen: a choice followed at once by «Done» or back could be saved and never repainted,
+      or not saved at all. They are now the process's work (`SettingsWork`,
+      `PassoWidgets.applyLook`), one piece at a time and in the order asked.
+    - **Nothing repainted as the screen closed.** One request that did not get through left
+      the card as it was until the tracking service's next repaint, which comes at the next
+      screen-on or within a minute of counted steps: what the owner saw. The card is now
+      repainted once more as the reader leaves (`onPause`: «Done», back, the home gesture), if
+      the visit changed it.
+    - **A repaint that fails is caught and says nothing.** Left so for now: asked how a log
+      would be kept from growing, before deciding. The answer given: one line to the system's
+      own log, a ring kept in memory and never a file, and only when a repaint fails.
+
+    What this does not reach, and the owner is told. A card is drawn by a Glance session, a
+    WorkManager job that lives 45 seconds: a new one takes a second or a few to draw, and Glance
+    takes a session whose job is only queued for one that is running, hands it the request and
+    draws nothing until the job runs (`SessionManager.isSessionRunning`: RUNNING or ENQUEUED).
+    A resize is all Glance's: with `SizeMode.Exact` every new size is a new composition, by the
+    same road, and no line of Passo asks for it.
+
 ## Consequences
 
 - PLANNING.md §7 describes the two cards; the single-widget table is superseded.

@@ -121,6 +121,10 @@ All notable changes to Passo are documented here. The format follows
 
 ### Better
 
+- **A widget keeps up with its settings.** A choice made just before leaving a widget's
+  settings, a colour, the opacity, what the card shows, now always reaches the card, which is
+  drawn once more as the settings close. It could stay as it was until the screen next came on.
+
 - **Every way in opens where it says.** The tile, both widgets and the counting notification open
   Today, wherever you last left the app, and while they show an outing, that outing. The goal
   reached and the evening reminder open Today too; the weekly summary opens its own week in

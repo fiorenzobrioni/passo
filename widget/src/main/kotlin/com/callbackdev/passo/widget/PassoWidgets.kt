@@ -60,6 +60,30 @@ object PassoWidgets {
     /** One card, with a fresh model: its settings screen's «apply now». */
     suspend fun updateOne(context: Context, appWidgetId: Int) = update(context) { it == appWidgetId }
 
+    private val fromSettings = SettingsWork(CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate))
+
+    /**
+     * A look chosen in a card's settings: saved, then the card repainted with it, whatever
+     * becomes of the screen that chose it ([SettingsWork]).
+     */
+    fun applyLook(context: Context, appWidgetId: Int, look: WidgetLook) {
+        val app = context.applicationContext
+        fromSettings.run {
+            app.widgetEntryPoint().looks().set(appWidgetId, look)
+            runCatching { updateOne(app, appWidgetId) }
+        }
+    }
+
+    /**
+     * The card repainted once more as its settings close, after every choice still on its way:
+     * each choice repaints by itself, and this is what is left to count on if one of those did
+     * not get through. The card on the home screen is then the one the settings showed last.
+     */
+    fun settle(context: Context, appWidgetId: Int) {
+        val app = context.applicationContext
+        fromSettings.run { runCatching { updateOne(app, appWidgetId) } }
+    }
+
     private suspend fun update(context: Context, which: (Int) -> Boolean) {
         WidgetRefresh.invalidate()
         val manager = AppWidgetManager.getInstance(context)

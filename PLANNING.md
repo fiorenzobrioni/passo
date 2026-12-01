@@ -680,6 +680,7 @@ Two widgets since Phase 4 (owner's request), in Chiaro's dress so a Passo card a
   - Settings or profile changed, tracking started or stopped, an outing started, paused or ended: update immediately, with the screen off too (one repaint, and a stopped service cannot repaint at the next screen-on).
 - While an outing is under way, both cards say it in the sentence's place («Brisk walk: 12 of 20 min»), as the tile's line does (Phase 10).
   - Screen off: no updates.
+  - A choice in a card's settings: saved and repainted at once, by the process and not by the screen (`SettingsWork`), and the card once more as the settings close (ADR 0005, decision 17).
 - The widget reads the repository plus the service's in-process buffer (`LiveSteps`), exactly as Today does, so it shows persisted truth and the steps not written yet.
 
 ---
@@ -1179,7 +1180,34 @@ entries are written below.
   when the screen comes on: "it covers the original box's items too"). The box is ticked. The
   same review goes to the sister apps, one branch each.
 
+- **1 Dec 2026.** **A card's settings: carried out by the process, and settled as they close**
+  (owner: "when I change a widget, in its size or in its settings (colour, opacity, finish), and
+  leave with Done or with back, it does not always update the widget at once. Often I have to
+  wait many seconds, or the wake from standby. Is the current redraw code right or not?", asked
+  as a check with no change to the code; then, of the three changes proposed: "fine. The one I
+  know is needed but would rather not have, or at least not writing endless logs never cut, is
+  the error log: tell me how you would do it, otherwise we skip it in this phase. Start from
+  Passo and launch the CI, so I try the APK before the others"). Read, not reproduced: no phone
+  was at hand. The road is right as far as it goes: every choice is saved and repainted as it
+  is made, and a resize is Glance's own. Against the source of Glance 1.2.0, three things in
+  Passo were not robust, and two are changed (ADR 0005, decision 17): the save and the repaint
+  ran in the screen's scope and were cut short with it (now `SettingsWork`, the process's, one
+  at a time and in order; `SettingsWorkTest`), and nothing repainted as the screen closed (now
+  once more at `onPause`, if the visit changed the card). A request lost either way left the
+  card as it was until the tracking service's next repaint, at the next screen-on or within a
+  minute of counted steps: the owner's "many seconds, or the wake from standby". The third, a
+  failed repaint that says nothing, waits for the owner's word on the log. Not reached by any
+  of this, and said so: the second or few a new Glance session takes to draw, a session whose
+  job is queued and taken for running, and a resize, which no line of Passo asks for. The
+  sister apps follow once this one is tried.
+
 ### Open
+
+- [ ] **On a device (owner): a card's settings reaching the card** (§15, 1 Dec 2026, «A card's
+  settings: carried out by the process»): a choice, then «Done» at once; a choice, then back;
+  the opacity dragged, then the home gesture; several choices in a row. Each time the card on
+  the home screen is the one the settings showed last, within a few seconds, with no screen
+  off and on. A resize is not changed by this work: how it behaves is worth a word.
 
 - [x] **On a device (owner): the widgets' finishes** (§15, 30 Nov 2026): each finish on a
   four-by-one and a two-by-two, on a colour, on Light and Dark, and at 60% opacity; the glass's
