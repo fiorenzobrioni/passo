@@ -92,6 +92,11 @@
     <string name="widget_opacity_full">Pieno</string>
     <string name="widget_opacity_transparent">Trasparente</string>
     <string name="widget_opacity_percent">%1$d%%</string>
+    <string name="widget_config_finish">Finitura</string>
+    <string name="widget_finish_flat">Piatta</string>
+    <string name="widget_finish_glow">Luce</string>
+    <string name="widget_finish_glass">Vetro</string>
+    <string name="widget_finish_aurora">Aurora</string>
     <string name="widget_config_content">Contenuto</string>
     <string name="widget_config_show_sentence">La frase del giorno</string>
     <string name="widget_config_show_sentence_note">Avanti o indietro rispetto a un giorno come tanti, i passi che mancano, o quando hai raggiunto l\'obiettivo. Compare dove la card ha spazio.</string>

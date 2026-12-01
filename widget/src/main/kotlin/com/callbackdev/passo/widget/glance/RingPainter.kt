@@ -3,6 +3,8 @@ package com.callbackdev.passo.widget.glance
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
 import android.graphics.RectF
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
@@ -31,7 +33,7 @@ internal data class RingInks(
     val track: Color,
     val goal: Color,
     val notch: Color,
-    val halo: Color?,
+    val cutNotch: Boolean,
 )
 
 /**
@@ -99,10 +101,14 @@ internal object RingPainter {
                 style = Paint.Style.STROKE
                 strokeCap = Paint.Cap.ROUND
             }
-            inks.halo?.let { halo ->
-                line.color = halo.toArgb()
+            if (inks.cutNotch) {
+                // A gap cut through the arc, which the card's own ground shows through: a flat
+                // colour or a finish's gradient alike, where a gap painted in one colour would
+                // be a patch on a gradient.
+                line.xfermode = PorterDuffXfermode(PorterDuff.Mode.CLEAR)
                 line.strokeWidth = NOTCH_HALO.value * px
                 canvas.drawLine(fromX, fromY, toX, toY, line)
+                line.xfermode = null
             }
             line.color = inks.notch.toArgb()
             line.strokeWidth = NOTCH_WIDTH.value * px

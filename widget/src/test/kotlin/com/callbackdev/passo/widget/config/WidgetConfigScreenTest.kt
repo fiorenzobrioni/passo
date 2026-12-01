@@ -5,6 +5,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasText
@@ -19,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.callbackdev.passo.core.designsystem.theme.PassoTheme
 import com.callbackdev.passo.core.designsystem.theme.WidgetCardColor
+import com.callbackdev.passo.core.designsystem.theme.WidgetFinish
 import com.callbackdev.passo.core.testing.assertAccessible
 import com.callbackdev.passo.widget.WidgetArrangement
 import com.callbackdev.passo.widget.WidgetBackground
@@ -104,10 +107,64 @@ class WidgetConfigScreenTest {
     }
 
     @Test
-    fun `every ground and every colour has its row`() {
+    fun `every ground, every colour and every finish has its row`() {
         assertThat(WidgetBackgroundChoices.map { it.first }).containsExactlyElementsIn(WidgetBackground.entries)
         assertThat(WidgetCardColorChoices.map { it.first }).containsExactlyElementsIn(WidgetCardColor.entries)
+        assertThat(WidgetFinishChoices.map { it.first }).containsExactlyElementsIn(WidgetFinish.entries).inOrder()
     }
+
+    @Test
+    fun `a finish is picked from its tile, on whichever ground, and kept`() {
+        look = WidgetLook(background = WidgetBackground.DARK, opacityPct = 40)
+        show(WidgetKind.GLANCE)
+        scrollTo("Aurora")
+        compose.onNodeWithText("Flat").assertIsSelected()
+        compose.onNodeWithText("Aurora").performClick()
+        assertThat(look.finish).isEqualTo(WidgetFinish.AURORA)
+        compose.onNodeWithText("Aurora").assertIsSelected()
+        compose.onNodeWithText("Flat").assertIsNotSelected()
+        // The finish is the ground's, not the background's: another ground keeps it.
+        assertThat(look.background).isEqualTo(WidgetBackground.DARK)
+        assertThat(look.opacityPct).isEqualTo(40)
+        compose.onNodeWithText("Glass").performClick()
+        assertThat(look.finish).isEqualTo(WidgetFinish.GLASS)
+        save("widget-config-finish")
+    }
+
+    /** The four tiles side by side, from the narrowest phone in use up. */
+    @Test
+    @Config(qualifiers = "en-rUS-w360dp-h1400dp-xhdpi")
+    fun `the four finishes stand in one row on a 360dp phone`() {
+        show(WidgetKind.GLANCE)
+        scrollTo("Aurora")
+        val tops = finishNames.map { compose.onNodeWithText(it).getUnclippedBoundsInRoot().top }
+        assertThat(tops.toSet()).hasSize(1)
+        save("widget-config-finish-360")
+    }
+
+    @Test
+    @Config(qualifiers = "en-rUS-w411dp-h1400dp-xhdpi", fontScale = 2f)
+    fun `at twice the text size the four finishes are two over two, never three and one`() {
+        show(WidgetKind.GLANCE)
+        scrollTo("Aurora")
+        val tops = finishNames.map { compose.onNodeWithText(it).getUnclippedBoundsInRoot().top }
+        assertThat(tops[0]).isEqualTo(tops[1])
+        assertThat(tops[2]).isEqualTo(tops[3])
+        assertThat(tops[2]).isGreaterThan(tops[0])
+        save("widget-config-finish-large-text")
+    }
+
+    @Test
+    fun `the finishes keep one row while each tile keeps its width at the text size`() {
+        // The group on a 411dp and a 360dp phone: the screen less the group's margins and its own.
+        assertThat(finishTilesPerRow(4, 411.dp - 32.dp - 24.dp, fontScale = 1f)).isEqualTo(4)
+        assertThat(finishTilesPerRow(4, 360.dp - 32.dp - 24.dp, fontScale = 1f)).isEqualTo(4)
+        assertThat(finishTilesPerRow(4, 411.dp - 32.dp - 24.dp, fontScale = 1.3f)).isEqualTo(2)
+        assertThat(finishTilesPerRow(4, 360.dp - 32.dp - 24.dp, fontScale = 1.15f)).isEqualTo(2)
+        assertThat(finishTilesPerRow(4, 100.dp, fontScale = 1f)).isEqualTo(2)
+    }
+
+    private val finishNames = listOf("Flat", "Glow", "Glass", "Aurora")
 
     /**
      * The seventh colour (owner, 15 Nov 2026): from a 384dp phone the seven swatches stand in one

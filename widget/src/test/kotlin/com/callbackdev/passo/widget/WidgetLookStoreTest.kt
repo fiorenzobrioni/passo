@@ -3,6 +3,7 @@ package com.callbackdev.passo.widget
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.callbackdev.passo.core.designsystem.theme.WidgetCardColor
+import com.callbackdev.passo.core.designsystem.theme.WidgetFinish
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -35,14 +36,22 @@ class WidgetLookStoreTest {
         assertThat(look.background).isEqualTo(WidgetBackground.COLOR)
         assertThat(look.cardColor).isEqualTo(WidgetCardColor.GREEN)
         assertThat(look.opacityPct).isEqualTo(100)
+        assertThat(look.finish).isEqualTo(WidgetFinish.FLAT)
     }
 
     @Test
     fun `each card keeps its own look`() = runTest {
-        val clay = WidgetLook(cardColor = WidgetCardColor.CLAY, opacityPct = 40, panel = WidgetPanel.WEEK)
+        val clay =
+            WidgetLook(
+                cardColor = WidgetCardColor.CLAY,
+                opacityPct = 40,
+                panel = WidgetPanel.WEEK,
+                finish = WidgetFinish.AURORA,
+            )
         val light =
             WidgetLook(
                 background = WidgetBackground.LIGHT,
+                finish = WidgetFinish.GLASS,
                 arrangement = WidgetArrangement.RING_END,
                 showSentence = false,
             )

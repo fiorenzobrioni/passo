@@ -12,6 +12,13 @@ All notable changes to Passo are documented here. The format follows
 
 ### New
 
+- **A finish for the widgets.** In a widget's settings, under its background, choose how the
+  card is finished: flat as before, or one of three lights drawn from its own colour. *Glow* is a
+  light in the upper-left corner that falls away into a deeper ground; *Glass* takes the light
+  from above, with a thread of light along the top edge; *Aurora*, the liveliest, washes two hues
+  in from opposite corners. They work on every background, light and dark included, and the
+  words on the card stay as easy to read as on a flat one. A new card is flat.
+
 - **An outing with no goal.** Choose «None» in an outing's kind, or start «Walk», now first on
   the Outings page: it counts until you stop it, at the park or wherever you go, and says what it
   has come to («25 minutes on your feet», «2.30 km measured in 25 minutes» with GPS) instead of
@@ -113,6 +120,10 @@ All notable changes to Passo are documented here. The format follows
   does. The figure an hour will be written beside the switch once it is measured on a phone.
 
 ### Better
+
+- **A widget keeps up with its settings.** A choice made just before leaving a widget's
+  settings, a colour, the opacity, what the card shows, now always reaches the card, which is
+  drawn once more as the settings close. It could stay as it was until the screen next came on.
 
 - **Every way in opens where it says.** The tile, both widgets and the counting notification open
   Today, wherever you last left the app, and while they show an outing, that outing. The goal

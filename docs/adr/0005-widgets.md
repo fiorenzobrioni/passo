@@ -113,6 +113,97 @@ part in the style of Chiaro's «Colpo d'occhio».
     `WidgetCard`, the settings preview and `widget_preview_card`) instead of decision 3's fixed
     24 dp: the same on stock Android 16, and the launcher's own wherever a phone sets another.
 
+16. **A finish over the ground** (amendment of 30 Nov 2026, owner, from the family's design
+    review of the widgets' backgrounds: "less flat, livelier, keeping a premium, clean design").
+    A card's ground can be finished, per widget, on any background: **flat** (the default, and
+    every card placed before), **Glow** (a light in the upper-left corner, fuller in colour,
+    over a ground that deepens toward the lower right: the launcher icon's light, made a
+    source), **Glass** (light from above, a one-dp thread along the top edge; along the foot,
+    dark, on a light card) or **Aurora** (two hues washed in from opposite corners). Five were
+    drawn and compared on a design canvas (Alone, a glow behind the ring, and Grana, a grain,
+    were set aside). **A finish must be seen, and told from the others**: the first Glow and
+    Aurora, gradients of a few points of lightness and hues turned by 14 to 36 degrees, could
+    not be told from a flat card on the owner's phone (1 Dec 2026), nor from each other in the
+    settings; each now has a shape of its own (a source, a pane, two hues) and moves the card's
+    colour by at least 0.06 in OKLab (`WidgetFinishTest`). That is the reach of its palette, a
+    colour that may stand in one corner only: what the whole card shows is measured on the
+    painted bitmap, where every finish stands 0.03 from the flat card on average, pixel by
+    pixel, and as far from each of the others, and Glow and Aurora 0.06 apart on a colour
+    (`GroundPainterTest`; review of 1 Dec 2026).
+
+    - **Computed, never a table.** `widgetGround` (`:core:designsystem`, `WidgetFinish.kt`) moves
+      the card's colour in OKLCH and brings it back into sRGB by chroma, so the same rule serves
+      the seven colours, both dresses' surfaces and the wallpaper's colours. Every colour painted
+      keeps every ink the card writes with (the count, the quiet lines, the status) at 4.6:1 or
+      more (`WidgetFinishTest`), the inks of the ground at full solidity, whatever the card's
+      opacity: a finish is one picture, which the opacity only thins (computed for the inks of
+      a see-through card, which bind nothing, it changed colours as the opacity crossed 50%,
+      and no longer matched its tile). An ink the flat card itself carries under the bar is
+      owed what the flat card gives it. White has 1 to 6 points of OKLCH lightness to give on the seven
+      colours, so a finish is seen by other means: the dark side, which costs a light ink
+      nothing, and colour (Glow's light is fuller, not paler; Aurora turns its hues by 45 to 50
+      degrees, chroma half again). A warm colour turns toward red as it darkens (an ochre
+      darkened in place goes olive, a terracotta brown); Aurora's turns stay off yellow-olive,
+      and on the colours from red to green, where a turn either way could reach it, one corner
+      turns (away from olive, a green's as far as a sea blue; a terracotta's toward amber,
+      where a red has room before it) and the other is the card's own colour as a light, fuller
+      and as light as the inks allow, so a green card stays green. An aurora deepens nothing:
+      depth is Glow's shape, and with a deeper second corner the aurora on green, terracotta
+      and ochre was Glow with a tint (0.05 from it, card for card, and on the default green
+      the faintest of the three; 0.10 now). A white or dark card's tints take the dress's own
+      hue, never grey (a white card deepening to grey reads as a shadow), the foot of a white
+      pane of glass included.
+    - **Painted, as the ring is** (`GroundPainter`): a `RemoteViews` takes no gradient built at
+      run time. The ground is gradients only, so it is painted at a quarter of the card's pixels
+      and enlarged by the launcher's filtering (about 110 KB for a four-by-two card, against
+      1.8 MB at full size, sent at every repaint); the glass's thread, which must stay one pixel
+      sharp, is painted at full size in a strip as tall as the launcher's corner, which it
+      follows. A card carries the strip's two ends and a sliver of its run, stretched between
+      them, three bitmaps in a row: the whole strip weighed more than the ground under it
+      (about 275 KB against 110 KB on a four-by-two card, at 2.6 density and a 28 dp corner),
+      and a sixth of it draws the same thread to within a level of alpha. Where a card reads
+      right to left a row would set each end in the other's corner: there it carries the whole
+      strip, which reads the same from both sides (`cardReadsRightToLeft`). A flat card is
+      painted exactly as before, and so is a card at no opacity, which has no ground to finish.
+    - **The notch's gap is cut, not painted** (`RingPainter`): its halo was the card's colour,
+      which on a gradient would be a patch; the gap is now cleared from the ring's bitmap, so
+      whatever ground the card has shows through, flat or finished.
+    - The settings offer it as a group of its own after the background: four tiles side by
+      side, each the card's own ground so finished and large enough to show it, the name under
+      it (four in a row from a 360 dp phone at the default text size, a tile keeping 64 dp
+      times the text size; two over two beyond); a 44 by 30 dp swatch was
+      too small to tell a gradient from a flat colour (`WidgetConfigScreen`). The ink rule
+      (`widgetInk`) does not change: a finish never decides an ink.
+
+17. **A card's settings are carried out by the process, and the card settles as they close**
+    (amendment of 1 Dec 2026, owner: after a change to a card's settings or to its size, "it
+    does not always update the widget at once; often I wait many seconds, or the wake from
+    standby. Is the redraw code right or not?"). Read against the source of Glance 1.2.0, not
+    tried on a phone here. Every choice was already saved and repainted as it was made, and that
+    much was right. What was not robust:
+
+    - **The save and the repaint ran in the settings screen's own scope**, which ends with the
+      screen: a choice followed at once by «Done» or back could be saved and never repainted,
+      or not saved at all. They are now the process's work (`SettingsWork`,
+      `PassoWidgets.applyLook`): the saves one at a time in the order asked, each followed by
+      its repaint, off the main thread, and no save waiting for a repaint (the first draft
+      queued the two as one piece; reread on 1 Dec 2026, before the sister apps took it).
+    - **Nothing repainted as the screen closed.** One request that did not get through left
+      the card as it was until the tracking service's next repaint, which comes at the next
+      screen-on or within a minute of counted steps: what the owner saw. The card is now
+      repainted once more as the reader leaves (`onPause`: «Done», back, the home gesture), if
+      the visit changed it.
+    - **A repaint that fails is caught and says nothing.** Left so for now: asked how a log
+      would be kept from growing, before deciding. The answer given: one line to the system's
+      own log, a ring kept in memory and never a file, and only when a repaint fails.
+
+    What this does not reach, and the owner is told. A card is drawn by a Glance session, a
+    WorkManager job that lives 45 seconds: a new one takes a second or a few to draw, and Glance
+    takes a session whose job is only queued for one that is running, hands it the request and
+    draws nothing until the job runs (`SessionManager.isSessionRunning`: RUNNING or ENQUEUED).
+    A resize is all Glance's: with `SizeMode.Exact` every new size is a new composition, by the
+    same road, and no line of Passo asks for it.
+
 ## Consequences
 
 - PLANNING.md §7 describes the two cards; the single-widget table is superseded.

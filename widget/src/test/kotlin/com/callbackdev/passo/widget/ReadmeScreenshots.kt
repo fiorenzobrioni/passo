@@ -57,7 +57,12 @@ class ReadmeScreenshots {
         board.draw().saveTo(File(checkNotNull(output)), "widgets")
     }
 
+    /**
+     * Taller than the other pictures' phone by as much as the finishes need: at 852 dp the page
+     * was cut through their tiles, with none of their names.
+     */
     @Test
+    @Config(qualifiers = "en-rUS-w393dp-h916dp-xhdpi")
     fun widgetSettings() {
         compose.setContent {
             PassoTheme {

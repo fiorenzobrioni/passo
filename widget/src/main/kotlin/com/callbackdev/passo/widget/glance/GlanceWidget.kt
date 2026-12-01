@@ -210,7 +210,7 @@ private fun Ring(parts: CardParts, side: Dp, dot: Boolean = false) {
         track = palette.track,
         goal = palette.goal,
         notch = palette.primary,
-        halo = palette.halo,
+        cutNotch = palette.opaque,
     )
     val bitmap = remember(side, density, spec, inks) { RingPainter.paint(side, density, spec, inks) }
     Box(modifier = GlanceModifier.size(side), contentAlignment = Alignment.Center) {
