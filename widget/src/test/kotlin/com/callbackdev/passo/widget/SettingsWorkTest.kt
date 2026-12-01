@@ -10,6 +10,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -22,9 +23,13 @@ import org.junit.Test
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class SettingsWorkTest {
+    private fun TestScope.process(onFailure: (Throwable) -> Unit = { throw it }) = CoroutineScope(
+        SupervisorJob() + StandardTestDispatcher(testScheduler) + CoroutineExceptionHandler { _, e -> onFailure(e) },
+    )
+
     @Test
     fun `a choice made as the screen closes is still carried out`() = runTest {
-        val process = CoroutineScope(SupervisorJob() + StandardTestDispatcher(testScheduler))
+        val process = process()
         val work = SettingsWork(process)
         val screen = CoroutineScope(Job() + StandardTestDispatcher(testScheduler))
         val done = mutableListOf<String>()
@@ -37,11 +42,13 @@ class SettingsWorkTest {
         }
         // As it does now: handed to the process.
         screen.launch {
-            work.run {
-                done += "saved"
-                delay(50)
-                done += "repainted"
-            }
+            work.apply(
+                save = {
+                    delay(50)
+                    done += "saved"
+                },
+                repaint = { done += "repainted" },
+            )
         }
         runCurrent()
         screen.cancel()
@@ -53,47 +60,86 @@ class SettingsWorkTest {
     }
 
     @Test
-    fun `the work is done one piece at a time, in the order it was asked`() = runTest {
-        val process = CoroutineScope(SupervisorJob() + StandardTestDispatcher(testScheduler))
+    fun `the saves are done in the order asked, and none waits for a repaint`() = runTest {
+        val process = process()
         val work = SettingsWork(process)
         val done = mutableListOf<String>()
 
-        // A slow first choice, a quick second one, and the repaint as the screen closes.
-        work.run {
-            done += "blue saved"
-            delay(100)
-            done += "blue repainted"
-        }
-        work.run {
-            done += "green saved"
-            delay(10)
-            done += "green repainted"
-        }
-        work.run { done += "settled" }
+        // A first choice whose repaint is slow, and a second one made at once.
+        work.apply(
+            save = { done += "blue saved" },
+            repaint = {
+                delay(1_000)
+                done += "blue repainted"
+            },
+        )
+        work.apply(save = { done += "green saved" }, repaint = { done += "green repainted" })
         advanceUntilIdle()
 
+        // The first draft queued a save with its repaint: green was saved a second late.
         assertThat(done)
-            .containsExactly("blue saved", "blue repainted", "green saved", "green repainted", "settled")
+            .containsExactly("blue saved", "green saved", "green repainted", "blue repainted")
             .inOrder()
         process.cancel()
     }
 
     @Test
-    fun `a piece that fails does not hold up what was asked after it`() = runTest {
-        val failures = mutableListOf<Throwable>()
-        val process = CoroutineScope(
-            SupervisorJob() + StandardTestDispatcher(testScheduler) +
-                CoroutineExceptionHandler { _, e -> failures += e },
-        )
+    fun `a slow save keeps its turn before the one asked after it`() = runTest {
+        val process = process()
         val work = SettingsWork(process)
-        var settled = false
+        val saved = mutableListOf<String>()
 
-        work.run { error("the look could not be written") }
-        work.run { settled = true }
+        work.apply(
+            save = {
+                delay(100)
+                saved += "blue"
+            },
+            repaint = {},
+        )
+        work.apply(save = { saved += "green" }, repaint = {})
+        advanceUntilIdle()
+
+        // The last look asked is the last one written.
+        assertThat(saved).containsExactly("blue", "green").inOrder()
+        process.cancel()
+    }
+
+    @Test
+    fun `the repaint as the screen closes comes after every save asked before it`() = runTest {
+        val process = process()
+        val work = SettingsWork(process)
+        val done = mutableListOf<String>()
+
+        work.apply(
+            save = {
+                delay(200)
+                done += "saved"
+            },
+            repaint = { done += "repainted" },
+        )
+        // The reader leaves while the choice is still being written.
+        work.settle { done += "settled" }
+        advanceUntilIdle()
+
+        assertThat(done.indexOf("settled")).isGreaterThan(done.indexOf("saved"))
+        assertThat(done).containsExactly("saved", "repainted", "settled")
+        process.cancel()
+    }
+
+    @Test
+    fun `a save that fails does not hold up what was asked after it`() = runTest {
+        val failures = mutableListOf<Throwable>()
+        val process = process { failures += it }
+        val work = SettingsWork(process)
+        val done = mutableListOf<String>()
+
+        work.apply(save = { error("the look could not be written") }, repaint = { done += "never" })
+        work.apply(save = { done += "saved" }, repaint = { done += "repainted" })
+        work.settle { done += "settled" }
         advanceUntilIdle()
 
         assertThat(failures.map { it.message }).containsExactly("the look could not be written")
-        assertThat(settled).isTrue()
+        assertThat(done).containsExactly("saved", "repainted", "settled")
         process.cancel()
     }
 }

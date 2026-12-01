@@ -185,7 +185,9 @@ part in the style of Chiaro's «Colpo d'occhio».
     - **The save and the repaint ran in the settings screen's own scope**, which ends with the
       screen: a choice followed at once by «Done» or back could be saved and never repainted,
       or not saved at all. They are now the process's work (`SettingsWork`,
-      `PassoWidgets.applyLook`), one piece at a time and in the order asked.
+      `PassoWidgets.applyLook`): the saves one at a time in the order asked, each followed by
+      its repaint, off the main thread, and no save waiting for a repaint (the first draft
+      queued the two as one piece; reread on 1 Dec 2026, before the sister apps took it).
     - **Nothing repainted as the screen closed.** One request that did not get through left
       the card as it was until the tracking service's next repaint, which comes at the next
       screen-on or within a minute of counted steps: what the owner saw. The card is now

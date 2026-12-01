@@ -19,6 +19,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** The two cards, as the settings screen and the previews need to tell them apart. */
 enum class WidgetKind {
@@ -68,10 +69,10 @@ object PassoWidgets {
      */
     fun applyLook(context: Context, appWidgetId: Int, look: WidgetLook) {
         val app = context.applicationContext
-        fromSettings.run {
-            app.widgetEntryPoint().looks().set(appWidgetId, look)
-            runCatching { updateOne(app, appWidgetId) }
-        }
+        fromSettings.apply(
+            save = { app.widgetEntryPoint().looks().set(appWidgetId, look) },
+            repaint = { repaintFromSettings(app, appWidgetId) },
+        )
     }
 
     /**
@@ -81,7 +82,15 @@ object PassoWidgets {
      */
     fun settle(context: Context, appWidgetId: Int) {
         val app = context.applicationContext
-        fromSettings.run { runCatching { updateOne(app, appWidgetId) } }
+        fromSettings.settle { repaintFromSettings(app, appWidgetId) }
+    }
+
+    /**
+     * Off the main thread, as every other repaint is: asking which cards are placed is a call
+     * to the system, and the settings ask as the reader leaves, in the middle of the way out.
+     */
+    private suspend fun repaintFromSettings(app: Context, appWidgetId: Int) {
+        withContext(Dispatchers.Default) { runCatching { updateOne(app, appWidgetId) } }
     }
 
     private suspend fun update(context: Context, which: (Int) -> Boolean) {

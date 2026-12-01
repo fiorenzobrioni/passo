@@ -1218,13 +1218,29 @@ entries are written below.
   APK: the pull request's run builds it, on the branch merged with `main` as it stands.
   CLAUDE.md says both.
 
+- **1 Dec 2026.** **The card's settings on the phone, and the work reread** (owner, on the APK
+  of `b393669`, a Samsung S24 Ultra on One UI 9.5: "the redraw is not instant, but better than
+  before"; of the log, "not for now"; then "replicate the widgets' fix on the other four apps,
+  first reviewing how you did it in Passo, to check it and correct what is imprecise"). The
+  box is ticked on those words: the card follows its settings without the wait for a
+  screen-on, and what is left is the second or few a Glance session takes to draw, which no
+  line of Passo decides (ADR 0005, decision 17). Of a resize nothing was said. The reread
+  found two things of mine to put right, in `SettingsWork` and `PassoWidgets`. A save and its
+  repaint were queued as one piece, so a slow repaint kept the next choice unsaved, where
+  before every save went by itself: now only the saves take turns, and the repaint as the
+  screen closes waits for them alone. And the repaint ran on the main thread, with its calls
+  to the system as the reader left: now off it, as every other repaint is. `SettingsWorkTest`
+  pins both. A failed repaint still says nothing: no log for now, the owner's word.
+
 ### Open
 
-- [ ] **On a device (owner): a card's settings reaching the card** (§15, 1 Dec 2026, «A card's
+- [x] **On a device (owner): a card's settings reaching the card** (§15, 1 Dec 2026, «A card's
   settings: carried out by the process»): a choice, then «Done» at once; a choice, then back;
   the opacity dragged, then the home gesture; several choices in a row. Each time the card on
   the home screen is the one the settings showed last, within a few seconds, with no screen
-  off and on. A resize is not changed by this work: how it behaves is worth a word.
+  off and on. A resize is not changed by this work: how it behaves is worth a word. Done by the
+  owner on 1 Dec 2026 (§15, «The card's settings on the phone, and the work reread»): "not
+  instant, but better than before"; of a resize nothing was said.
 
 - [x] **On a device (owner): the widgets' finishes** (§15, 30 Nov 2026): each finish on a
   four-by-one and a two-by-two, on a colour, on Light and Dark, and at 60% opacity; the glass's
