@@ -1237,6 +1237,13 @@ entries are written below.
   (`CoroutineStart.UNDISPATCHED`), so the order of the calls is the order of the saves on any
   dispatcher, and a test says so.
 
+- **1 Dec 2026.** **The reread settings' work tried on the phone** (owner, on the APK of
+  `9b3721c`: "all tried, but for Saldo", and "close the open points of the tests of all the
+  apps, apart from Saldo"). The box of a card's settings was ticked on the APK before the reread
+  (`b393669`); the three corrections that followed it are tried with this one, and nothing of
+  this work is open here. The sister apps took the reread form and were tried the same day,
+  all but the one the owner cannot try now. The pull request is ready for the owner's merge.
+
 ### Open
 
 - [x] **On a device (owner): a card's settings reaching the card** (§15, 1 Dec 2026, «A card's
