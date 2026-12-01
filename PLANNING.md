@@ -1173,15 +1173,22 @@ entries are written below.
     none of their names. ADR 0005, decision 16, as it now is. Glow's own tweak (the colour held
     for a third of the diagonal) was tried on a mock and set aside: too little to see.
 
+- **1 Dec 2026.** **The finishes checked on the phone** (owner, on the APK of PR #81's last
+  commit: "I tried the APK and everything is fine", then, asked whether that covered the first
+  box's own checks too, the thread on the Samsung's corner, the ring's notch and the repaint
+  when the screen comes on: "it covers the original box's items too"). The box is ticked. The
+  same review goes to the sister apps, one branch each.
+
 ### Open
 
-- [ ] **On a device (owner): the widgets' finishes** (§15, 30 Nov 2026): each finish on a
+- [x] **On a device (owner): the widgets' finishes** (§15, 30 Nov 2026): each finish on a
   four-by-one and a two-by-two, on a colour, on Light and Dark, and at 60% opacity; the glass's
   thread following the launcher's corner (on the Samsung too, whose corner is its own); the
   ring's notch, a gap and not a patch; a repaint after the screen comes on, no slower than a flat
   card's. After the review of 1 Dec 2026: the aurora on green, terracotta and ochre, told from
   Glow at a glance; the glass's thread with no seam where its three pieces meet; a card under
-  50% opacity, the same finish, thinner; the tiles in one row.
+  50% opacity, the same finish, thinner; the tiles in one row. Done by the owner on 1 Dec 2026
+  (§15, «The finishes checked on the phone»).
 
 - [x] **On a device (owner): the shortcuts after an update** (archive 04, 15 Nov 2026, «The shortcuts
   written again at every start of the service»): install the build over the old one, then a long
