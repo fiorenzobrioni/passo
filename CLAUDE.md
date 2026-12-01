@@ -64,7 +64,8 @@ minSdk 34, compile/targetSdk 37. Java 21.
 - **Maven Central answers HTTP 429** (Too Many Requests; it happens in the Claude Code cloud
   sandbox): add `--init-script gradle/google-maven-mirror.init.gradle.kts` to any command. It
   puts Google's mirror of Maven Central first, and points Robolectric's own `android-all`
-  download at it, for that run only; nothing in the build changes.
+  download at it, for that run only; nothing in the build changes. CI's workflows apply it to
+  every run of theirs by themselves (the script copied into Gradle's `init.d`).
 
 **Convention plugins** (`build-logic/convention`): `passo.android.application`,
 `passo.android.library`, `passo.android.compose`, `passo.android.feature`, `passo.android.hilt`,
@@ -241,7 +242,8 @@ sandbox). Two standing rules (owner's):
   `KEY_ALIAS`, `KEY_PASSWORD` (the same names as Chiaro's); `release.yml` decodes the
   keystore into the runner's temp folder and fails by name if one is missing. Never commit
   the real key (`keystore/README.md`).
-- **CI** (`.github/workflows/android-ci.yml`, every push and PR): formatting, forbidden
+- **CI** (`.github/workflows/android-ci.yml`, every pull request and every push to `main`; by
+  hand, from the Actions page, on a branch with no pull request): formatting, forbidden
   permissions, unit tests and lint run *before* the APKs; a red suite must never produce an
   installable artifact. **Release** (`release.yml`, on `v*` tags): the same gates, then the
   signed APK, its SHA-256 and the R8 mapping on a GitHub Release, with the body taken from

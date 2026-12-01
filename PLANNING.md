@@ -1201,6 +1201,23 @@ entries are written below.
   job is queued and taken for running, and a resize, which no line of Passo asks for. The
   sister apps follow once this one is tried.
 
+- **1 Dec 2026.** **The CI goes through Google's mirror, and runs once for a push** (owner,
+  after a run of PR #81 stopped on Maven Central's 429 before a test had started: "do those
+  changes, so we close that annoying problem at the root. Do it for all the repos"). Twice in
+  one day in the family: Robolectric's Android image on a sister's run, then here
+  `nativeruntime-dist-compat-1.0.19.jar` (`2bc11cd`, the pull request's run; the push's run of
+  the same commit was not touched). Two changes to the workflows. **Every Gradle run asks
+  Google's mirror of Maven Central first**: `gradle/google-maven-mirror.init.gradle.kts`,
+  written for the cloud sandbox, is copied into Gradle's `init.d` by a step of `android-ci.yml`
+  and of `release.yml`, so no command can forget it. Tried here before the push: one
+  resolution, refreshed, sent 364 requests to the mirror and none to `repo.maven.apache.org`,
+  with the flag and from `init.d` alike, and the mirror serves the jar that failed. **Only
+  `main` runs on a push**: a branch with a pull request open ran twice for every push, once
+  for each event, and the two fetched the same jars at the same moment. A branch with no pull
+  request is run by hand (`workflow_dispatch`, already there). What changes for a branch's
+  APK: the pull request's run builds it, on the branch merged with `main` as it stands.
+  CLAUDE.md says both.
+
 ### Open
 
 - [ ] **On a device (owner): a card's settings reaching the card** (§15, 1 Dec 2026, «A card's
