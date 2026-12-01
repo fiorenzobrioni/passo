@@ -666,7 +666,7 @@ Two widgets since Phase 4 (owner's request), in Chiaro's dress so a Passo card a
 ### Rendering
 
 - Colours are resolved at render time against the ground the card really has (Chiaro's ink rule, `widgetInk`), never left to the launcher's day/night resolution: white inks on one of Chiaro's six card colours, the dress's own inks on light or dark, and below 50% solidity the wallpaper's hint decides. Material 3 dynamic color when the reader turned wallpaper colours on in the app.
-- **A finish over the ground** (owner, 30 Nov 2026; ADR 0005, decision 16): flat by default, or Glow, Glass or Aurora, per widget and on any background, computed from the card's colour so that every ink keeps 4.6:1 (`widgetGround`, `WidgetFinishTest`) and painted as a bitmap at a quarter of the card's pixels (`GroundPainter`), the glass's thread at full size along the launcher's corner. The ring's notch cuts its gap through to the ground.
+- **A finish over the ground** (owner, 30 Nov 2026; ADR 0005, decision 16): flat by default, or Glow, Glass or Aurora, per widget and on any background, computed from the card's colour so that every ink keeps 4.6:1 (`widgetGround`, `WidgetFinishTest`) and painted as a bitmap at a quarter of the card's pixels (`GroundPainter`), the glass's thread at full size along the launcher's corner, carried as its two ends and a stretched sliver of its run. A finish is one picture at every opacity, computed for the inks of the ground at full solidity; a card at no opacity has none. The ring's notch cuts its gap through to the ground.
 - **The ring is a bitmap** painted at the size shown, capped at 416 px a side (at most 0.7 MB, about 50 KB in a row), one per card: far under the Android 17 RemoteViews bitmap cap. Vector levels were rejected (5% steps for the arc and the notch). The bars are boxes.
 - Previews: a static `previewLayout` of the default card, and generated previews on Android 15+ (`providePreview`), published once per app version.
 - Tapping a card opens the Today screen. A paused card opens the app asking it to resume (the service is started from the activity). A card without the permission or stopped by the system opens the app, which fixes or restarts it.
@@ -1117,13 +1117,71 @@ entries are written below.
   44 by 30 dp swatch could not. ADR 0005, decision 16, describes them as they now are; the
   settings' README picture regenerated.
 
+- **1 Dec 2026.** **The finishes reviewed: the aurora two lights, and the small things** (owner:
+  "a review of the implementations, of the code, its correctness and any bugs, and of how the
+  new backgrounds are drawn: whether you find them right or whether they can be better and more
+  incisive, keeping a premium, clean design", then "apply the new Aurora, the glass's foot and
+  points 1 to 3, and fix in the best way every small thing you found, to keep the app premium
+  and cared for in every detail"). No bug that stops a merge. Measured on the gallery's own
+  pictures, pixel by pixel against the flat card (OKLab, the content left out): Glow 0.06 on
+  every colour, Glass 0.04, **Aurora 0.034 on the default green and 0.037 on ochre**, the
+  faintest of the three where it is called the liveliest, and 0.05 from Glow, the two the owner
+  could hardly tell apart. The cause: from orange to green its second corner was the card's own
+  colour made deeper, «deeper and fuller» where sRGB has no fuller green or ochre to give, so on
+  those cards the aurora was Glow with a tint. What changed:
+  - **Aurora, two lights.** First tried as proposed in the review (the turned corner further, a
+    green's to a sea blue, and the other deeper still, 0.10): 0.055 from the flat card, but 0.04
+    and 0.03 from Glow, nearer to it than before, since depth in the lower right is Glow's own
+    shape. So the second corner is now the card's own colour as a light, fuller and as light as
+    the inks allow (Glow's source, in the opposite corner), and an aurora deepens nothing: 0.10
+    from Glow on green, terracotta and ochre, 0.04 to 0.05 from the flat card, the level of
+    blue's. A terracotta's first corner turns toward amber, where a red has room before olive,
+    rather than away from it to a rose no warm card has, and its own light leans to red. The
+    other colours, the surfaces and Glow are as they were: the gallery's flat and Glow pictures
+    are the same pixel for pixel.
+  - **The foot of a white pane of glass** takes the app's hue (it was the surface's own grey a
+    tenth darker, #DADEE3, a shadow; ADR 0005 already said «never grey» of Glow).
+  - **The glass's thread in three pieces**: the strip painted at full width weighed more than
+    the ground under it (about 275 KB against 110 KB on a four-by-two card, at 2.6 density and
+    a 28 dp corner), which the quarter-size ground was there to avoid. A card now carries the
+    strip's two ends and a sliver of its run, stretched between them: a sixth of the weight, the
+    same thread to within a level of alpha. Where a card reads right to left (the phone's
+    language, or the app's) a row is laid out from the right and would set each end in the
+    other's corner, turned the wrong way (seen so in a card composed in Arabic, before it
+    reached a phone): there the card carries the whole strip, which reads the same from both
+    sides.
+  - **One picture at every opacity.** A finish was computed for the inks the card wrote with,
+    and a see-through card bound none: at 49% a Glow's light jumped (+0.035 to +0.12 of
+    lightness on azure) under the reader's finger, and no longer matched its tile. It is now
+    computed for the inks of the ground at full solidity, whatever the opacity, which only thins
+    it. At no opacity a card has no finish (it sent bitmaps of nothing at every repaint).
+  - **An ink under the bar is owed what the flat card gives it** (`Shades`): one such ink used
+    to free every colour of every ink. No dress has such a card; a wallpaper's scheme may.
+  - **The settings' tiles**: keyed by what they paint, not by the dress (with wallpaper colours
+    on, its schemes are new objects at every composition and all four were repainted each
+    time); four in a row from a 360 dp phone (a tile keeps 64 dp at the default text size, was
+    72, which a 360 dp phone missed by two), two over two at a larger text.
+  - **Tests**: `GroundPainterTest`, on the painted bitmap (every finish 0.03 from the flat card
+    on average, and from each of the others; Glow and Aurora 0.06 apart on a colour; one picture
+    at every opacity; the thread's pieces against the whole strip, and their weight); in
+    `WidgetFinishTest` the aurora never deepens a colour and turns no hue to olive, whatever
+    the colour, the glass's foot, the ink that is owed; in `WidgetConfigScreenTest` every finish
+    has its tile, a tile is picked and kept, one row at 360 dp, two over two at twice the text.
+    `WidgetFinishTest`'s 0.06 is now said for what it is, the reach of the palette, a colour
+    that may stand in one corner only.
+  - The settings' README picture is 916 dp tall, not 852: it was cut through the tiles, with
+    none of their names. ADR 0005, decision 16, as it now is. Glow's own tweak (the colour held
+    for a third of the diagonal) was tried on a mock and set aside: too little to see.
+
 ### Open
 
 - [ ] **On a device (owner): the widgets' finishes** (§15, 30 Nov 2026): each finish on a
   four-by-one and a two-by-two, on a colour, on Light and Dark, and at 60% opacity; the glass's
   thread following the launcher's corner (on the Samsung too, whose corner is its own); the
   ring's notch, a gap and not a patch; a repaint after the screen comes on, no slower than a flat
-  card's.
+  card's. After the review of 1 Dec 2026: the aurora on green, terracotta and ochre, told from
+  Glow at a glance; the glass's thread with no seam where its three pieces meet; a card under
+  50% opacity, the same finish, thinner; the tiles in one row.
 
 - [x] **On a device (owner): the shortcuts after an update** (archive 04, 15 Nov 2026, «The shortcuts
   written again at every start of the service»): install the build over the old one, then a long
