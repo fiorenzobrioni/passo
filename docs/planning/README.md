@@ -264,3 +264,19 @@ reference by name and read from the right place. The current log is not here: it
   - L1995: 21 Nov 2026. Phase 23.1 built: the doors that lead where they say
   - L2077: 21 Nov 2026. Phase 23.2 built: Your outings
   - L2159: 21 Nov 2026. The phone checks up to Phase 23 done
+
+## [06-towards-1.2.0.md](06-towards-1.2.0.md): PLANNING, archive 06: towards 1.2.0, the decisions log, §15, 21 Nov to 9 Dec 2026
+
+- L15: 15. Decisions log: 21 Nov to 9 Dec 2026
+  - L17: 21 Nov 2026. The plan archived, with the phases done
+  - L26: 22 Nov 2026. Phase 20 dropped
+  - L36: 30 Nov 2026. A finish for the widgets' ground
+  - L59: 1 Dec 2026. The widgets' Glow and Aurora made distinct
+  - L80: 1 Dec 2026. The finishes reviewed: the aurora two lights, and the small things
+  - L136: 1 Dec 2026. The finishes checked on the phone
+  - L142: 1 Dec 2026. A card's settings: carried out by the process, and settled as they close
+  - L163: 1 Dec 2026. The CI goes through Google's mirror, and runs once for a push
+  - L180: 1 Dec 2026. The card's settings on the phone, and the work reread
+  - L199: 1 Dec 2026. The reread settings' work tried on the phone
+  - L206: 9 Dec 2026. The figures of the two measures, written
+  - L235: 9 Dec 2026. 1.2.0, prepared

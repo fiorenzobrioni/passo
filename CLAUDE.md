@@ -40,11 +40,12 @@ Source of truth:
 Work one phase at a time, starting from the phase's section in PLANNING.md §11; where the work
 stands is PLANNING.md «State». The location phases (`docs/adr/0016-location.md`) each name what
 to read first and hold «The bar» their work is measured against: read the ADR and the phase's
-section before planning. **Phases 15, 16, 17, 21 and 23 are done**, on `main`, not released
-(archive 05; ADR 0016's decisions and the first build of 15 and 16 in archive 04); before any
-release, the box of the figures still to be written in PLANNING.md «Open». **Phases 19 and 20 are dropped**
-(owner, 19 and 22 Nov 2026). **18**, a city walk measured with GPS, is next only if the owner
-decides to build it; 22, the walk already begun, later.
+section before planning. **Phases 15, 16, 17, 21 and 23 are done**, on `main`, in 1.2.0,
+prepared on 9 Dec 2026 and not yet tagged: the owner tags it (archive 05; ADR 0016's decisions
+and the first build of 15 and 16 in archive 04; their figures and 1.2.0's preparation in archive
+06). **Phases 19 and 20 are dropped** (owner, 19 and 22 Nov 2026). **18**, a city walk
+measured with GPS, is next only if the owner decides to build it; 22, the walk already begun,
+later.
 
 ## Build and commands
 

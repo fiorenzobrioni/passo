@@ -158,7 +158,8 @@
     <string name="editor_measure">Measure</string>
     <string name="editor_gps">Measure with GPS</string>
     <string name="editor_gps_gives">A measured distance, your pace and the route you walked.</string>
-    <string name="editor_gps_costs">More battery, only while you walk.</string>
+    <!-- The cost as the owner measured it on a phone (docs/battery/2026-12-09-outings-with-gps.md). -->
+    <string name="editor_gps_costs" formatted="false">About 1 to 2% of the battery an hour, only while you walk.</string>
     <string name="editor_gps_asks">Passo asks for your location when the outing starts.</string>
     <string name="editor_gps_not_allowed">Passo is not allowed to read your precise location, so this outing counts from your steps. Turn this off and on again, and Passo asks when the outing starts.</string>
     <!-- On a phone whose counter cannot wake it, an outing with GPS and no signal: why it is kept awake (ADR 0016, decision 5). -->
