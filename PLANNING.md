@@ -31,23 +31,21 @@ so they are uniform"):
 
 ## State
 
-- **Released**: 1.0.0 (1 Oct 2026, `v1.0.0`) and **1.1.0** (2 Nov 2026, `v1.1.0`, tagged by the
-  owner on `main` after the device checks below): its notes in `CHANGELOG.md`, its record in
-  `docs/CHANGELOG-1.1.0.md`. What comes after it goes in `CHANGELOG.md`, `[Unreleased]`.
-- **1.2.0 prepared** (9 Dec 2026): `passo.versionName` 1.2.0, its notes in `CHANGELOG.md` and its
-  record in `docs/CHANGELOG-1.2.0.md`; tagged `v1.2.0` by the owner once the branch is on `main`
-  and the update from 1.1.0 (below, «Open») is checked.
+- **Released**: 1.0.0 (1 Oct 2026, `v1.0.0`), 1.1.0 (2 Nov 2026, `v1.1.0`) and **1.2.0** (9 Dec
+  2026, `v1.2.0`, tagged on `main` at the owner's word, after the merge of PR #82): its notes in
+  `CHANGELOG.md`, its record in `docs/CHANGELOG-1.2.0.md`. What comes after it goes in
+  `CHANGELOG.md`, `[Unreleased]`.
 - **Done since 1.0.0**: Phase 11 (the Ways and the city walks), Phase 13 (the interval walk), Phase
   14 (more ways, beyond Europe), in archive 01 with Phases 0 to 8 and 10; Phase 12 in archive 03.
 - **Done on 2 Nov 2026**: Phase 12, Your year on foot (archive 03), checked on a device by the owner.
 - **Not started**: Phase 9, Google Play (optional, later; §11, below).
 - **Done on 21 Nov 2026**, checked on a phone by the owner (archive 05, «The phone checks up to
-  Phase 23 done»), on `main` and not released: the first of the location's phases
+  Phase 23 done»), released in 1.2.0 (9 Dec 2026): the first of the location's phases
   (`docs/adr/0016-location.md`; archive 04, from «Location, for an outing that asks for it» on),
   Phase 15, the measured outing, and Phase 16, the outing's page, released together or not at
   all; Phase 17, the step that learns; Phase 21, the open outing, in three steps; Phase 23, the
   doors, with Your outings. All five in archive 05, with the log that built them; the figures of
-  the measures written on 9 Dec 2026, and all five prepared for 1.2.0 with the widgets' finish
+  the measures written on 9 Dec 2026, and all five released in 1.2.0 with the widgets' finish
   (archive 06).
 - **Next: 18**, a city walk measured with GPS (re-planned on 19 Nov 2026), not started, and to
   be weighed by the owner before it is (22 Nov 2026). Phases 19 and 20 dropped; Phase 22, the
@@ -65,11 +63,6 @@ and closes here, naming the one that closes it. Phase 12's own boxes stay in its
   over it, with the data kept (archive 01, «Phase 8»). Done by the owner on 2 Nov 2026, 1.0.0 to
   1.1.0, before the tag («I did the tests and everything works»); the database's road from schema
   3 to 6 is also tested (`UpgradeFromFirstReleaseTest`).
-- [ ] **On a device (owner): 1.1.0 to 1.2.0, the update path** (archive 01, «Phase 8»; archive
-  06, «1.2.0, prepared», 9 Dec 2026). Before tagging 1.2.0: install `v1.1.0`'s APK, walk a little,
-  then install 1.2.0's over it, with the data kept. The database's road from 1.1.0 (schema 6) to
-  1.2.0 (11) is tested (`UpgradeFromFirstReleaseTest`, from 1.0.0's 3); the device check is the
-  owner's.
 - [x] **On a device (owner): the new icon** (archive 04, «The new icon: two prints on the green», 9 Nov
   2026): the launcher icon in the phone's own mask, the themed icon, the status-bar icon and the
   Quick Settings tile, the Outing shortcut and the walker on an outing's bar. Done by the owner on
@@ -245,7 +238,9 @@ Profiles, and the figures of the two measures.
 Read again on 9 Dec 2026, at archive 06, with 1.2.0 prepared: the figures of the two measures
 are written and their box ticked (archive 06, «The figures of the two measures, written»); no
 phase was done since archive 05, so none moves. Open: Phase 7's Baseline Profiles, R8 full mode
-and startup check, and the update from 1.1.0 to 1.2.0 on a phone, before the tag.
+and startup check. The update from 1.1.0 to 1.2.0 needs no box of its own on a phone (owner, 9 Dec
+2026): the data kept was seen in the debug builds through the work, and the database's road from
+1.1.0's schema 6 to 1.2.0's 11 is tested (`UpgradeFromFirstReleaseTest`).
 
 ---
 
@@ -734,7 +729,7 @@ Two widgets since Phase 4 (owner's request), in Chiaro's dress so a Passo card a
    - Doze simulation: `adb shell dumpsys deviceidle force-idle`
    - Battery Historian for the longer field tests
 7. **The one exception (Phase 10, `docs/adr/0009-sessions.md`):** while an outing the reader started is counting, the wake-up step counter (if the phone has one besides the usual one) reports within 30 s, and 2 s in the 40 s before a change of an interval outing (Phase 13, `docs/adr/0013-interval-walks.md`), so its signals reach a phone in a pocket on time: about two brief wakes a minute while walking, a few more in each of an interval outing's last 40 s before a change, none while still, no wake lock or timer of the app's own. Paused, over or with no outing, the registration is the usual one. An outing ends by itself (goal, 15 min still, 1 h paused, 4 h), noticed at a step or a screen-on, never by a timer.
-   *Amended 4 Oct 2026 (owner, after the first interval walk; `docs/adr/0013-interval-walks.md`):* on a phone with **no** wake-up step counter, an outing that tells its signals (vibration or voice, and the outings' channel on) holds a partial wake lock while it counts, so the counter's steps arrive as they are taken and every signal with them; the screen stays off; let go at a pause, the end or the service's, bounded at 4 h 10 min; logged when taken and let go. No timer: the signals still ride on the steps. An outing with no signal, a paused one, and every phone with a wake-up counter never hold it. About 1 to 3% of a battery an hour, an estimate, not measured on its own: on the owner's phone (a Samsung Galaxy S24 Ultra) outings with signals and GPS together came to 1 to 2% of a battery an hour, the signals told over music in the headphones, and no wake-lock problem was seen (owner, 9 Dec 2026; `docs/battery/2026-12-09-outings-with-gps.md`). No signal's delay was read from the log.
+   *Amended 4 Oct 2026 (owner, after the first interval walk; `docs/adr/0013-interval-walks.md`):* on a phone with **no** wake-up step counter, an outing that tells its signals (vibration or voice, and the outings' channel on) holds a partial wake lock while it counts, so the counter's steps arrive as they are taken and every signal with them; the screen stays off; let go at a pause, the end or the service's, bounded at 4 h 10 min; logged when taken and let go. No timer: the signals still ride on the steps. An outing with no signal, a paused one, and every phone with a wake-up counter never hold it. About 1 to 3% of a battery an hour, an estimate, not measured on its own: on the owner's phone (a Samsung Galaxy S24 Ultra, the phone of 4 and 5 Oct, owner, 9 Dec 2026: its step counter has no wake-up variant, so its outings hold this wake lock) outings with signals and GPS together, the wake lock included, came to 1 to 2% of a battery an hour, the signals told over music in the headphones, and no wake-lock problem was seen (owner, 9 Dec 2026; `docs/battery/2026-12-09-outings-with-gps.md`). No signal's delay was read from the log.
    *Amended 2 Nov 2026 (owner, after a review):* that wake lock is also let go once the outing has been still for 15 minutes (`SignalWake.letGoAt`), when it is over and has nothing left to tell on time; it is closed at the next step or look, as on every phone. A forgotten outing had kept the processor awake until the screen came on, up to the 4 h 10 min bound. The moment is kept by a timer in the service, the one timer that runs with the screen off, and only while the wake lock already keeps the processor awake: it shortens a wake and never makes one.
 8. OEM task killers: onboarding shows a battery tip, with a button to the app's own settings page, only when `Build.MANUFACTURER` is on a known list (`OemTips`). Samsung is not on it (§15).
 
@@ -1074,6 +1069,18 @@ measures, 1.2.0 prepared) in
 index, [`docs/planning/README.md`](docs/planning/README.md), lists each by its title).
 
 This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written below.
+
+- **9 Dec 2026.** **1.2.0 released** (owner, 9 Dec 2026: "tagga tu i repo"). `v1.2.0` tagged on
+  `main` at the merge of PR #82; `release.yml` green in every step, and the published APK checked:
+  its `.sha256` matches, `versionCode` 10200 and `versionName` 1.2.0, signed by the release key
+  (`CN=callbackdev`, the fingerprint in the README), no `INTERNET` permission, location the only
+  one added; the release's page is `CHANGELOG.md`'s section, every link absolute. Two answers of
+  the owner's the same day: **the S24 Ultra of the GPS measure is the phone of 4 and 5 Oct**,
+  with no wake-up step counter, so the 1 to 2% an hour includes §9.7's wake lock
+  (`docs/battery/2026-12-09-outings-with-gps.md` and §9's rule 7 say it); and **the update from
+  1.1.0 to 1.2.0 needs no box on a phone**: the data kept was seen in the debug builds through
+  the work, and the database's road from schema 6 to 11 is tested
+  (`UpgradeFromFirstReleaseTest`). The box archive 06 had opened for it is gone from «Open».
 
 ### Open
 

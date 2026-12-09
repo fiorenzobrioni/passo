@@ -29,9 +29,10 @@ The owner closed the points of both measures on these words.
 - **The battery an hour is one range, 1 to 2%, for all three lengths**, with GPS and signals and
   music together: not one figure per outing, and not the signals' wake on its own. How it was
   read (Passo's line on the system's battery page, or the phone's level) is not in the report.
-- **Whether the outings held the wake lock of §9.7** was not read from the log. The owner's
-  Samsung of 4 and 5 Oct has no wake-up step counter (`2026-10-04-interval-walk.md`), and on such
-  a phone an outing with signals or with GPS holds it; the 1 to 2% would then include it.
+- **The wake lock of §9.7 is in the figure**: the S24 Ultra is the phone of 4 and 5 Oct (owner,
+  9 Dec 2026), whose step counter has no wake-up variant (`2026-10-04-interval-walk.md`), and on
+  it an outing with signals or with GPS holds the wake lock; the 1 to 2% includes it. When it was
+  taken and let go on these outings was not read from the log.
 - **No delay of a signal was read from the log**: neither a kilometre's nor an interval walk's
   change. The owner heard them come; the 2 s ahead of 5 Oct (`2026-10-05-interval-walk.md`) is
   still the only timing measured.
@@ -46,5 +47,6 @@ The owner closed the points of both measures on these words.
 - The outing editor's line under «Measure with GPS»: about 1 to 2% of the battery an hour, only
   while you walk. The CHANGELOG says the same, measured on a phone.
 - PLANNING.md §9, rule 9: the figure, with this file. Rule 7: the wake lock's own cost is still
-  the estimate it was (about 1 to 3% an hour), not measured apart; on this phone an outing with
-  signals and GPS together came to 1 to 2%, with no wake-lock problem seen.
+  the estimate it was (about 1 to 3% an hour), not measured apart; on this phone, which holds it,
+  an outing with signals and GPS together came to 1 to 2%, the wake lock included, with no
+  wake-lock problem seen.
