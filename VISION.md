@@ -177,9 +177,9 @@ Asked for by the owner after the v1.0.0 release (1 Oct 2026); the phases are in 
 
 Asked for and approved by the owner on 18 Nov 2026, after weighing it a second time
 (`docs/adr/0016-location.md`; the phases are in PLANNING §11, 15 to 20). **Phases 15, 16 and
-17 are built** and checked on a phone (21 Nov 2026), not released: 15 goes out with 16 or not at
-all. With 15 the principles, the non-goals and the success criteria above were amended, each
-where it changed. Phase 18 is planned, to be weighed by the owner before it starts; Phases 19
+17 are built** and checked on a phone (21 Nov 2026), and go out together in 1.2.0 (prepared on
+9 Dec 2026), with the open outing and the doors (Phases 21 and 23). With 15 the principles, the
+non-goals and the success criteria above were amended, each where it changed. Phase 18 is planned, to be weighed by the owner before it starts; Phases 19
 and 20 were dropped (owner, 19 and 22 Nov 2026).
 
 Location enters as a measuring tape, never as a tracker: it is read only inside an outing the

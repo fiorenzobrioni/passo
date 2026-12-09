@@ -34,6 +34,9 @@ so they are uniform"):
 - **Released**: 1.0.0 (1 Oct 2026, `v1.0.0`) and **1.1.0** (2 Nov 2026, `v1.1.0`, tagged by the
   owner on `main` after the device checks below): its notes in `CHANGELOG.md`, its record in
   `docs/CHANGELOG-1.1.0.md`. What comes after it goes in `CHANGELOG.md`, `[Unreleased]`.
+- **1.2.0 prepared** (9 Dec 2026): `passo.versionName` 1.2.0, its notes in `CHANGELOG.md` and its
+  record in `docs/CHANGELOG-1.2.0.md`; tagged `v1.2.0` by the owner once the branch is on `main`
+  and the update from 1.1.0 (below, «Open») is checked.
 - **Done since 1.0.0**: Phase 11 (the Ways and the city walks), Phase 13 (the interval walk), Phase
   14 (more ways, beyond Europe), in archive 01 with Phases 0 to 8 and 10; Phase 12 in archive 03.
 - **Done on 2 Nov 2026**: Phase 12, Your year on foot (archive 03), checked on a device by the owner.
@@ -43,9 +46,9 @@ so they are uniform"):
   (`docs/adr/0016-location.md`; archive 04, from «Location, for an outing that asks for it» on),
   Phase 15, the measured outing, and Phase 16, the outing's page, released together or not at
   all; Phase 17, the step that learns; Phase 21, the open outing, in three steps; Phase 23, the
-  doors, with Your outings. All five in archive 05, with the log that built them. Left: the
-  figures of Phase 15's measure, written where they are said (the box in «Open»), before any
-  release.
+  doors, with Your outings. All five in archive 05, with the log that built them; the figures of
+  the measures written on 9 Dec 2026, and all five prepared for 1.2.0 with the widgets' finish
+  (archive 06).
 - **Next: 18**, a city walk measured with GPS (re-planned on 19 Nov 2026), not started, and to
   be weighed by the owner before it is (22 Nov 2026). Phases 19 and 20 dropped; Phase 22, the
   walk already begun, later, when the owner asks.
@@ -62,6 +65,11 @@ and closes here, naming the one that closes it. Phase 12's own boxes stay in its
   over it, with the data kept (archive 01, «Phase 8»). Done by the owner on 2 Nov 2026, 1.0.0 to
   1.1.0, before the tag («I did the tests and everything works»); the database's road from schema
   3 to 6 is also tested (`UpgradeFromFirstReleaseTest`).
+- [ ] **On a device (owner): 1.1.0 to 1.2.0, the update path** (archive 01, «Phase 8»; §15,
+  «1.2.0, prepared», 9 Dec 2026). Before tagging 1.2.0: install `v1.1.0`'s APK, walk a little,
+  then install 1.2.0's over it, with the data kept. The database's road from 1.1.0 (schema 6) to
+  1.2.0 (11) is tested (`UpgradeFromFirstReleaseTest`, from 1.0.0's 3); the device check is the
+  owner's.
 - [x] **On a device (owner): the new icon** (archive 04, «The new icon: two prints on the green», 9 Nov
   2026): the launcher icon in the phone's own mask, the themed icon, the status-bar icon and the
   Quick Settings tile, the Outing shortcut and the walker on an outing's bar. Done by the owner on
@@ -1277,6 +1285,26 @@ entries are written below.
     all three lengths, not one per outing, and how it was read is not in the report.
   The box «The figures of the two measures, written» is closed on the owner's word. Nothing in
   the code changes but the editor's line and its test.
+
+- **9 Dec 2026.** **1.2.0, prepared** (owner, 9 Dec 2026: "prepare release 1.2.0"; the version
+  approved by the owner). **1.2.0, a minor**: everything since 1.1.0 is new or mended, and
+  nothing the reader has breaks (the database migrates by itself from 1.1.0's schema 6 to 11,
+  tested from 1.0.0's 3 in `UpgradeFromFirstReleaseTest`; the routes have a database of their
+  own, made at the first route). One permission is added, location, asked only in context for
+  an outing with «Measure with GPS» on (§10, ADR 0016), which semantic versioning does not
+  count as a break. `passo.versionName` is 1.2.0 (`versionCode` 10200). As for 1.0.0 and 1.1.0,
+  the release notes are a short section in `CHANGELOG.md` (what is new, what is better, still
+  private and light, with the figure of an outing with GPS), which `release.yml` takes as the
+  release's page (checked with its own `awk`), and the entry-by-entry record of the period moved
+  to `docs/CHANGELOG-1.2.0.md`. VISION says Phases 15, 16 and 17 go out in 1.2.0; «State» and
+  CLAUDE.md say it is prepared, «released» waiting for the tag. The plan archived at the
+  release, as «How it is made» says (archive 06: the log from 21 Nov 2026 to this entry; no
+  phase was done in the period, so none moves). «Open» keeps Phase 7's Baseline Profiles, R8
+  full mode and startup check, which are work, not a check, and gains the update from 1.1.0 to
+  1.2.0 on a phone. To publish: merge this branch into `main` (CI green), install 1.1.0 and
+  update over it on a phone (Open), then tag `v1.2.0` on `main` and push the tag:
+  `release.yml` checks the tag against the version, runs the gates, signs the APK with the
+  release key and publishes it with its SHA-256 and the R8 mapping.
 
 ### Open
 
