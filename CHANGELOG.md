@@ -117,7 +117,8 @@ All notable changes to Passo are documented here. The format follows
 - **What GPS costs.** The satellite receiver uses more battery than anything else in Passo,
   only while an outing with GPS counts and you walk. On a phone whose step counter cannot wake
   it, such an outing also keeps the phone awake while it counts, as an outing with signals
-  does. The figure an hour will be written beside the switch once it is measured on a phone.
+  does. Measured on a phone, an outing with GPS costs about 1 to 2% of a battery an hour, and
+  the switch says so.
 
 ### Better
 

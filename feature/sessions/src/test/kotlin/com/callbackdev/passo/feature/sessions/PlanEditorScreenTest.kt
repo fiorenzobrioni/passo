@@ -573,7 +573,7 @@ class PlanEditorScreenTest {
         compose.onNodeWithTag(EditorTags.LIST).performScrollToNode(hasTestTag(EditorTags.GPS))
         compose.onNodeWithText("Measure with GPS").assertIsDisplayed()
         compose.onNodeWithText("A measured distance, your pace", substring = true).assertIsDisplayed()
-        compose.onNodeWithText("More battery, only while", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("About 1 to 2% of the battery an hour", substring = true).assertIsDisplayed()
         assertThat(editor.draft.gps).isFalse()
 
         compose.onNodeWithTag(EditorTags.GPS).performClick()

@@ -254,6 +254,11 @@ to be proven on a device in Phase 15):
     outing with GPS counts (decision 5). And the receiver while an ended outing can still be
     taken back (decision 14): 15 minutes at most, asleep 2 minutes after the reader stops,
     off when the card is put away.
+    *Measured (owner, 9 Dec 2026; PLANNING.md §15, «The figures of the two measures,
+    written»):* about 1 to 2% of a battery an hour, on a Samsung Galaxy S24 Ultra, outings of
+    30 minutes, 1 hour and 2 hours with signals on (`docs/battery/2026-12-09-outings-with-gps.md`,
+    which says what was not measured as a number). Under the few percent expected; the editor
+    says it beside the switch.
 
 11. **A route is drawn in code, with no tiles.** There is no network to fetch a map with, and
     no map pack to carry. A route is a line on Passo's own canvas with its scale, north, start,

@@ -204,7 +204,7 @@ and closes here, naming the one that closes it. Phase 12's own boxes stay in its
   - in both themes, at a large text size, on the open foldable, with TalkBack (a row read whole,
     the months as headings).
 
-- [ ] **The figures of the two measures, written** (archive 05, «The phone checks up to Phase 23
+- [x] **The figures of the two measures, written** (archive 05, «The phone checks up to Phase 23
   done», 21 Nov 2026). The owner made both measures, Phase 15's and Phase 13's 30-minute interval outing;
   their numbers are not written yet, and no figure is written without them:
   - Phase 15's, in `docs/battery/`: the phone and whether it held the wake lock of §9.7, the
@@ -215,6 +215,11 @@ and closes here, naming the one that closes it. Phase 12's own boxes stay in its
   - Phase 13's, in `docs/battery/` beside the outings of 4 and 5 Oct: each change's delay
     read from the log, the battery an hour; then §9's rule 7 says it («About 1 to 3% of a
     battery an hour, to be measured»).
+  Done by the owner (confirmed on 9 Dec 2026; §15, «The figures of the two measures, written»):
+  about 1 to 2% of a battery an hour with GPS, on a Samsung Galaxy S24 Ultra, in
+  `docs/battery/2026-12-09-outings-with-gps.md`, and said by the editor, §9's rules 9 and 7 and
+  the CHANGELOG. What was not measured as a number (each delay, the share, the distances) is
+  said there, and not written as a figure.
 
 Read again on 2 Nov 2026, at archive 01 and 02: the boxes above are the ones the phases done had
 left open, and the review's device check. Read again at 1.1.0's tag: the owner's checks of the
@@ -716,11 +721,11 @@ Two widgets since Phase 4 (owner's request), in Chiaro's dress so a Passo card a
    - Doze simulation: `adb shell dumpsys deviceidle force-idle`
    - Battery Historian for the longer field tests
 7. **The one exception (Phase 10, `docs/adr/0009-sessions.md`):** while an outing the reader started is counting, the wake-up step counter (if the phone has one besides the usual one) reports within 30 s, and 2 s in the 40 s before a change of an interval outing (Phase 13, `docs/adr/0013-interval-walks.md`), so its signals reach a phone in a pocket on time: about two brief wakes a minute while walking, a few more in each of an interval outing's last 40 s before a change, none while still, no wake lock or timer of the app's own. Paused, over or with no outing, the registration is the usual one. An outing ends by itself (goal, 15 min still, 1 h paused, 4 h), noticed at a step or a screen-on, never by a timer.
-   *Amended 4 Oct 2026 (owner, after the first interval walk; `docs/adr/0013-interval-walks.md`):* on a phone with **no** wake-up step counter, an outing that tells its signals (vibration or voice, and the outings' channel on) holds a partial wake lock while it counts, so the counter's steps arrive as they are taken and every signal with them; the screen stays off; let go at a pause, the end or the service's, bounded at 4 h 10 min; logged when taken and let go. No timer: the signals still ride on the steps. An outing with no signal, a paused one, and every phone with a wake-up counter never hold it. About 1 to 3% of a battery an hour, to be measured.
+   *Amended 4 Oct 2026 (owner, after the first interval walk; `docs/adr/0013-interval-walks.md`):* on a phone with **no** wake-up step counter, an outing that tells its signals (vibration or voice, and the outings' channel on) holds a partial wake lock while it counts, so the counter's steps arrive as they are taken and every signal with them; the screen stays off; let go at a pause, the end or the service's, bounded at 4 h 10 min; logged when taken and let go. No timer: the signals still ride on the steps. An outing with no signal, a paused one, and every phone with a wake-up counter never hold it. About 1 to 3% of a battery an hour, an estimate, not measured on its own: on the owner's phone (a Samsung Galaxy S24 Ultra) outings with signals and GPS together came to 1 to 2% of a battery an hour, the signals told over music in the headphones, and no wake-lock problem was seen (owner, 9 Dec 2026; `docs/battery/2026-12-09-outings-with-gps.md`). No signal's delay was read from the log.
    *Amended 2 Nov 2026 (owner, after a review):* that wake lock is also let go once the outing has been still for 15 minutes (`SignalWake.letGoAt`), when it is over and has nothing left to tell on time; it is closed at the next step or look, as on every phone. A forgotten outing had kept the processor awake until the screen came on, up to the 4 h 10 min bound. The moment is kept by a timer in the service, the one timer that runs with the screen off, and only while the wake lock already keeps the processor awake: it shortens a wake and never makes one.
 8. OEM task killers: onboarding shows a battery tip, with a button to the app's own settings page, only when `Build.MANUFACTURER` is on a known list (`OemTips`). Samsung is not on it (§15).
 
-9. **The second exception (Phase 15, `docs/adr/0016-location.md` decisions 5, 10 and 14):** the satellite receiver, for an outing the reader started with «Measure with GPS» on. On while it counts and the reader walks (a fix a second; with the screen off the fixes are held up to 60 s and asked for by each step batch, in the wake that batch already made); asleep 2 minutes after the last step, awake at the next (`GpsDuty`); off at a pause and at the end; for at most 15 minutes after an end that can be taken back, steered the same way, and off when the card is put away. Never for the day's count, never with no outing, never by a timer or a geofence; every part rides on a step batch, a batch of fixes, a touch or the screen. Its cost is to be measured on a phone and written in `docs/battery/` (expected: a few percent of a battery an hour while walking).
+9. **The second exception (Phase 15, `docs/adr/0016-location.md` decisions 5, 10 and 14):** the satellite receiver, for an outing the reader started with «Measure with GPS» on. On while it counts and the reader walks (a fix a second; with the screen off the fixes are held up to 60 s and asked for by each step batch, in the wake that batch already made); asleep 2 minutes after the last step, awake at the next (`GpsDuty`); off at a pause and at the end; for at most 15 minutes after an end that can be taken back, steered the same way, and off when the card is put away. Never for the day's count, never with no outing, never by a timer or a geofence; every part rides on a step batch, a batch of fixes, a touch or the screen. Its cost, measured on the owner's phone (a Samsung Galaxy S24 Ultra; outings of 30 minutes, 1 hour and 2 hours, with signals): **about 1 to 2% of a battery an hour** (owner, 9 Dec 2026; `docs/battery/2026-12-09-outings-with-gps.md`). The outing editor says it under the switch.
    *Rule 7, amended with it (18 Nov 2026):* its wake lock is also held by an outing with GPS, with signals or without, on a phone with no wake-up step counter: there the steps steer the receiver, and nothing else could bring the step that wakes it. Its bound is ten minutes past the outing's own cap, which «Keep going» moves, no longer 4 h 10 min from when it is taken.
 
 ---
@@ -1243,6 +1248,35 @@ entries are written below.
   (`b393669`); the three corrections that followed it are tried with this one, and nothing of
   this work is open here. The sister apps took the reread form and were tried the same day,
   all but the one the owner cannot try now. The pull request is ready for the owner's merge.
+
+- **9 Dec 2026.** **The figures of the two measures, written** (owner, of the outings with GPS
+  walked before 21 Nov 2026, in Italian: "I did several walks with GPS on a Samsung Galaxy S24
+  Ultra, and the consumption with GPS on was only 1–2% of the battery an hour (outings of 30
+  minutes, 1 hour and 2 hours tried). Excellent. Walks with headphones listening to music and
+  with signals on (they interrupted the music to give me a signal). No wake-lock problem seen.
+  GPS distances checked afterwards on Maps by exporting the route. One day I stopped about 10
+  minutes to talk with a friend met on the way: the pause was not counted and it came back on
+  after the pause. The known distance was checked and was right. I close all these points").
+  The report is `docs/battery/2026-12-09-outings-with-gps.md`, in the owner's words, beside the
+  interval walks of 4 and 5 Oct; one figure was given, and none is written that was not.
+  - **Phase 15's**: about 1 to 2% of a battery an hour, with GPS, for outings of 30 minutes, 1
+    and 2 hours. The editor's line under «Measure with GPS» says it («About 1 to 2% of the
+    battery an hour, only while you walk», «Circa l’1–2% della batteria all’ora, solo mentre
+    cammini»; `editor_gps_costs`, which `PlanEditorScreenTest` reads), and so do §9's rule 9,
+    ADR 0016's decision 10 and the CHANGELOG's «What GPS costs» («Measured on a phone»). The
+    receiver asleep at a stop and back after it, and the known distance, were seen and checked,
+    not timed or written as figures.
+  - **Phase 13's**: the signals were told over music, through the headphones, on those outings,
+    and no wake-lock problem was seen. §9's rule 7 keeps «about 1 to 3% of a battery an hour»,
+    now said to be an estimate not measured on its own, with the owner's 1 to 2% for signals
+    and GPS together beside it; the notes that say «about 1 to 3%» (the editor's, a city walk's,
+    the guide's) stay as they are, the measure inside them.
+  - **Not measured, and said so in the file**: no signal's delay was read from the log (the 2 s
+    ahead of 5 Oct is still the only timing), nor whether the wake lock of §9.7 was held; the
+    measured share and the distances were not given as numbers; the battery is one range for
+    all three lengths, not one per outing, and how it was read is not in the report.
+  The box «The figures of the two measures, written» is closed on the owner's word. Nothing in
+  the code changes but the editor's line and its test.
 
 ### Open
 
