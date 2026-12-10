@@ -1123,10 +1123,10 @@ This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written 
   9.8.2, which is where this stops. **WorkManager** stays at the version proven on the phone under
   the widgets. **Room 3** is a new package and a migration of its own, not a version. Hilt 2.61
   turns two validations on by default (duplicate keys of a map multibinding, `@AssistedInject`): a
-  compile error if the code had one, which the run tells. Nothing was compiled on the owner's
+  compile error if the code had one, and the run found none. Nothing was compiled on the owner's
   machine, at his word for this session ("lasciamo che compili sempre la CI"): the pull request's
   run is the proof of the build, the tests and lint. It is not the proof of the app: a new R8 and
-  three months of Compose are in the APK, and no run starts it. Hence the box in «Open».
+  three months of Compose are in the APK, and no run starts it. The README's pictures were drawn on a runner from `main` and from this branch and compared byte for byte: 32 of 32 the same before and after. (`widgets.png` differs from the committed one on both sides alike: a runner's drawing against the machine's that made it, not this work; none is committed again.) Hence the box in «Open».
 
 ### Open
 
