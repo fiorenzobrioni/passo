@@ -14,7 +14,9 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
  */
 internal fun Project.configureKotlinAndroid(android: CommonExtension) {
     android.apply {
-        compileSdk = PassoSdk.COMPILE
+        compileSdk {
+            version = release(PassoSdk.COMPILE) { minorApiLevel = PassoSdk.COMPILE_MINOR }
+        }
         defaultConfig.minSdk = PassoSdk.MIN
         defaultConfig.testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
