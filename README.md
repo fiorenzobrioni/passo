@@ -183,7 +183,7 @@ README screenshots: `./gradlew test -PupdateScreenshots`.
 
 ## Tech stack
 
-- **Kotlin** 2.4, **Jetpack Compose** with Material 3, Gradle 9.8 and AGP 9.4, minSdk **34**
+- **Kotlin** 2.4, **Jetpack Compose** with Material 3, Gradle 9.8 and AGP 9.5, minSdk **34**
   (Android 14), target and compile SDK **37**
 - **Room** (steps, outings), **DataStore** (settings, profile), **Hilt**, **Coroutines** and **Flow**
 - A foreground service of type `health` for the step counter, **Glance** for the widgets

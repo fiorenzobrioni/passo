@@ -50,7 +50,7 @@ later.
 ## Build and commands
 
 Stack: Kotlin 2.4 (compiled by AGP 9's built-in Kotlin), Compose Material 3, Hilt, Room,
-DataStore, Glance; Gradle 9.8 / AGP 9.4, version catalog in `gradle/libs.versions.toml`,
+DataStore, Glance; Gradle 9.8 / AGP 9.5, version catalog in `gradle/libs.versions.toml`,
 convention plugins in `build-logic/`. Package/applicationId: `com.callbackdev.passo`.
 minSdk 34, compile/targetSdk 37. Java 21.
 
