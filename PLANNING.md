@@ -1099,7 +1099,11 @@ This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written 
   `RouteRepositoryTest`'s five-second wait on real threads, never seen to fail. Nothing was compiled
   on the owner's machine, at his word ("non eseguire compilazioni qui […] le proviamo direttamente
   su CI"): the proof is the pull request's run, where the copy must be written, and read back by the
-  run after it.
+  run after it. The pull request's run (10 Dec 2026) is green and wrote no copy: nothing the tests
+  are built from had changed, so every test task came from Gradle's build cache and no image was
+  asked for. The first copy is written by the first run whose tests really run. The whole round,
+  written and then restored by the next run, was seen the same day on Tetto's pull request, which
+  has the same steps.
 
 ### Open
 
