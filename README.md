@@ -184,7 +184,7 @@ README screenshots: `./gradlew test -PupdateScreenshots`.
 ## Tech stack
 
 - **Kotlin** 2.4, **Jetpack Compose** with Material 3, Gradle 9.8 and AGP 9.5, minSdk **34**
-  (Android 14), target and compile SDK **37**
+  (Android 14), target SDK **37**, compile SDK **37.2**
 - **Room** (steps, outings), **DataStore** (settings, profile), **Hilt**, **Coroutines** and **Flow**
 - A foreground service of type `health` for the step counter, **Glance** for the widgets
 - **Navigation 3**, and charts drawn on a Compose canvas rather than by a charting library

@@ -1113,13 +1113,17 @@ This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written 
   publishes), AGP 9.4.1 to **9.5.3**, Kotlin 2.4.20 to **2.4.21**, KSP 2.3.12 to **2.3.15**, the
   Compose BOM 2026.09.00 to **2026.12.00** (Compose 1.13.1, Material 3 1.5.0), lifecycle 2.11.1,
   Navigation 3 1.2.2, DataStore 1.3.0, Hilt 2.61, kotlinx.serialization 1.13.0, Robolectric 4.18.1,
-  Spotless 8.12.0. Every number was read that day from Google's Maven, Maven Central and Gradle's
-  own list. Left where it is, on purpose: **Kotlin 2.5.0** (2 Dec 2026): its own table of tested
-  versions stops at AGP 9.4.1 and Gradle 9.8.1, and neither KSP nor Hilt names it yet; it is for its
-  first patch. **Gradle 9.9.4**, the newest: AGP 9.5 asks for 9.6.0 and AGP 9.6 will ask for 9.8.2,
-  which is where this stops. **WorkManager** stays at the version proven on the phone under the
-  widgets. **Room 3** is a new package and a migration of its own, not a version. Hilt 2.61 turns
-  two validations on by default (duplicate keys of a map multibinding, `@AssistedInject`): a compile error if the code had one, which the run tells. Nothing was compiled on the owner's
+  Spotless 8.12.0; **compileSdk 37 to 37.2**, Android 17's second minor platform and the newest
+  stable one: Compose 1.13 asks for 37.1 at least (the pull request's first run stopped on it, at
+  `checkDebugAarMetadata`), and 37.2 is the level AGP 9.5.3 itself names. The target stays 37: a
+  target has no minor. Every number was read that day from Google's Maven, Maven Central and
+  Gradle's own list. Left where it is, on purpose: **Kotlin 2.5.0** (2 Dec 2026): its own table of
+  tested versions stops at AGP 9.4.1 and Gradle 9.8.1, and neither KSP nor Hilt names it yet; it is
+  for its first patch. **Gradle 9.9.4**, the newest: AGP 9.5 asks for 9.6.0 and AGP 9.6 will ask for
+  9.8.2, which is where this stops. **WorkManager** stays at the version proven on the phone under
+  the widgets. **Room 3** is a new package and a migration of its own, not a version. Hilt 2.61
+  turns two validations on by default (duplicate keys of a map multibinding, `@AssistedInject`): a
+  compile error if the code had one, which the run tells. Nothing was compiled on the owner's
   machine, at his word for this session ("lasciamo che compili sempre la CI"): the pull request's
   run is the proof of the build, the tests and lint. It is not the proof of the app: a new R8 and
   three months of Compose are in the APK, and no run starts it. Hence the box in «Open».
