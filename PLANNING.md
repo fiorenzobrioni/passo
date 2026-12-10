@@ -1082,6 +1082,29 @@ This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written 
   the work, and the database's road from schema 6 to 11 is tested
   (`UpgradeFromFirstReleaseTest`). The box archive 06 had opened for it is gone from «Open».
 
+- **10 Dec 2026.** **CI runs that fail and pass on a re-run** (owner, 10 Dec 2026: "in questi 5 repo
+  capita ogni tanto che la CI generi questo errore ma che se riavvio tutto termina con successo […]
+  vorrei risolverlo una volta per tutte"; the five are the family's, this is Passo's part). The logs
+  read: the two runs re-run and then green (18 Nov, 1 Dec 2026) and two left red (2 and 19 Nov) all
+  failed on a download from Maven Central, answered 429 or not answered: two on the Android image
+  Robolectric fetches by itself, two on a jar of Robolectric's that Gradle resolves
+  (`nativeruntime-dist-compat`), which Gradle's own cache and the mirror cover. Since CI resolves
+  through Google's mirror (1 Dec 2026) it has not happened again, in ten days. Robolectric downloads
+  the Android image its tests run on while they run, into `~/.m2`, outside Gradle's cache, so every
+  run fetched it again. The workflows now keep that folder between runs (`actions/cache`): the copy
+  is named after the images it holds, so a new one is written only when the tests asked for an image
+  that was missing, and only after tests that passed; a branch reads its own or `main`'s;
+  `release.yml` only reads. Without a copy the images are downloaded as before, through the mirror:
+  the cache removes nearly every download, the mirror stays underneath. Left as it is:
+  `RouteRepositoryTest`'s five-second wait on real threads, never seen to fail. Nothing was compiled
+  on the owner's machine, at his word ("non eseguire compilazioni qui […] le proviamo direttamente
+  su CI"): the proof is the pull request's run, where the copy must be written, and read back by the
+  run after it. The pull request's run (10 Dec 2026) is green and wrote no copy: nothing the tests
+  are built from had changed, so every test task came from Gradle's build cache and no image was
+  asked for. The first copy is written by the first run whose tests really run. The whole round,
+  written and then restored by the next run, was seen the same day on Tetto's pull request, which
+  has the same steps.
+
 ### Open
 
 - [x] **On a device (owner): a card's settings reaching the card** (archive 06, 1 Dec 2026, «A card's
