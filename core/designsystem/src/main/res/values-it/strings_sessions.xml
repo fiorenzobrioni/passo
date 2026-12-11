@@ -206,18 +206,22 @@
     <string name="session_shape_running">%1$s di corsa</string>
     <plurals name="session_shape_brisk">
         <item quantity="one">%1$d a passo svelto</item>
+        <item quantity="many">%1$d a passo svelto</item>
         <item quantity="other">%1$d a passo svelto</item>
     </plurals>
     <plurals name="session_shape_vigorous">
         <item quantity="one">%1$d a passo sostenuto</item>
+        <item quantity="many">%1$d a passo sostenuto</item>
         <item quantity="other">%1$d a passo sostenuto</item>
     </plurals>
     <plurals name="session_shape_run">
         <item quantity="one">%1$d a ritmo di corsa</item>
+        <item quantity="many">%1$d a ritmo di corsa</item>
         <item quantity="other">%1$d a ritmo di corsa</item>
     </plurals>
     <plurals name="session_shape_pauses">
         <item quantity="one">una pausa</item>
+        <item quantity="many">%1$d pause</item>
         <item quantity="other">%1$d pause</item>
     </plurals>
     <string name="session_shape_goal">l’obiettivo raggiunto al minuto %1$d</string>

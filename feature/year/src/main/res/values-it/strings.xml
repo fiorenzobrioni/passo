@@ -56,7 +56,6 @@
     <!-- 2. I mesi -->
     <string name="year_months_title">%1$s è stato il tuo mese migliore</string>
     <string name="year_months_chart">I tuoi passi mese per mese nel %1$d</string>
-    <string name="year_months_bar">%1$s: %2$s</string>
     <string name="year_months_detail">Ogni barra sono i passi di un mese.</string>
 
     <!-- 3. Il giorno migliore -->
@@ -108,7 +107,6 @@
         <item quantity="many">città percorse</item>
         <item quantity="other">città percorse</item>
     </plurals>
-    <string name="year_way_line">%1$s: %2$s</string>
     <plurals name="year_way_stamps">
         <item quantity="one">%1$d timbro</item>
         <item quantity="many">%1$d timbri</item>

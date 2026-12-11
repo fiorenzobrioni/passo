@@ -17,7 +17,6 @@
     <string name="today_ring_description">%1$s passi su %2$s, %3$s dell’obiettivo</string>
     <string name="today_ring_description_reached">Obiettivo raggiunto.</string>
     <string name="today_ring_description_usual">Una giornata tipica a quest’ora è a %1$s.</string>
-    <string name="today_ring_description_estimates">Stima finora: %1$s e %2$s.</string>
     <!-- Sotto il conteggio nell’anello: distanza e calorie attive del giorno, «≈» perché sono stime. -->
 
     <!-- La frase che apre la schermata -->

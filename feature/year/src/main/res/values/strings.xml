@@ -51,7 +51,6 @@
     <!-- 2. The months -->
     <string name="year_months_title">%1$s was your best month</string>
     <string name="year_months_chart">Your steps month by month in %1$d</string>
-    <string name="year_months_bar">%1$s: %2$s</string>
     <string name="year_months_detail">Each bar is a month’s steps.</string>
 
     <!-- 3. The best day -->
@@ -99,7 +98,6 @@
         <item quantity="one">city walked</item>
         <item quantity="other">cities walked</item>
     </plurals>
-    <string name="year_way_line">%1$s: %2$s</string>
     <plurals name="year_way_stamps">
         <item quantity="one">%1$d stamp</item>
         <item quantity="other">%1$d stamps</item>

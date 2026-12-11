@@ -26,7 +26,6 @@
     <string name="outing_no_fix_yet">Nessun satellite ha ancora risposto. I tuoi passi stanno contando l’uscita, e il percorso comparirà qui appena uno risponde.</string>
     <string name="outing_bead">%1$s · %2$s</string>
 
-    <string name="outing_numbers">I numeri</string>
     <string name="outing_steps">Passi</string>
     <string name="outing_steps_meaning">Contati dal contapassi del telefono.</string>
     <string name="outing_distance">Distanza</string>
@@ -47,7 +46,6 @@
     <string name="outing_climb_meaning">Circa %1$s in discesa. Una stima, dalla pressione dell’aria e dai satelliti.</string>
     <string name="outing_climb_meaning_satellites">Circa %1$s in discesa. Una stima approssimativa, dai soli satelliti: questo telefono non ha un sensore di pressione.</string>
     <string name="outing_tile_spoken">%1$s: %2$s. %3$s</string>
-    <string name="outing_at_pace">Al tuo ritmo</string>
 
     <string name="outing_splits_km">Chilometro per chilometro</string>
     <string name="outing_splits_mile">Miglio per miglio</string>
@@ -88,6 +86,7 @@
     <string name="outing_shape_run">La forma della corsa</string>
     <plurals name="outing_shape_legend">
         <item quantity="one">Una barra per ogni minuto, colorata da %2$d passi al minuto in su.</item>
+        <item quantity="many">Una barra ogni %1$d minuti, colorata da %2$d passi al minuto in su.</item>
         <item quantity="other">Una barra ogni %1$d minuti, colorata da %2$d passi al minuto in su.</item>
     </plurals>
     <string name="outing_shape_gaps">I vuoti sono le tue pause.</string>
