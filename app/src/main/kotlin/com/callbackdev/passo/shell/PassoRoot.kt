@@ -139,7 +139,7 @@ private fun MainPages(outings: OutingStarter, door: AppDoor?, onDoorOpened: () -
         val unasked = askedWhereSilent && !precise && activity != null && !activity.wouldExplainLocation()
         askedWhereSilent = false
         scope.launch { outings.answered(preciseGranted = precise) }
-        if (unasked && activity != null) runCatching { activity.startActivity(Gps.appSettingsIntent(activity)) }
+        if (unasked) runCatching { activity.startActivity(Gps.appSettingsIntent(activity)) }
     }
     // A record in Insights, or the weekly summary, opens its day, week or month in History, once.
     var historyTarget by remember { mutableStateOf<HistoryTarget?>(null) }

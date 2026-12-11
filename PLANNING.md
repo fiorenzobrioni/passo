@@ -1164,6 +1164,45 @@ This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written 
   sessions on it, so what could change is how a card is drawn and redrawn, which no run sees.
   Hence the box in «Open», beside the one of 10 Dec.
 
+- **11 Dec 2026.** **The cleaning after the new build environment** (owner, 11 Dec 2026, the second
+  of the list above). One rule kept it narrow: **only what changes nothing of what the reader sees
+  or does**.
+  - **The tests' Compose rule, v2.** Compose deprecates `createComposeRule` for its twin in
+    `androidx.compose.ui.test.junit4.v2`, which runs the composition on a
+    `StandardTestDispatcher`: a coroutine is queued, not started at once, as in `runTest`.
+    Thirty-one test files change one line, the import. The risk was a test that leaned, unsaid,
+    on a coroutine started at once: measured on a throwaway run before this, **all 1,618 tests
+    green at the first go**, none touched, and the README's 32 pictures drawn on the new rule
+    **the same, pixel for pixel**, as those drawn on the old one by the same runner.
+  - **The two sliders** (`ValueStepper`, a card's opacity) move to the form with a `SliderState`,
+    with the body the deprecated function had inside it, read in Material 3 1.5.0's source: the
+    state remembered on the range and the steps, the value told to it at every composition. The
+    thumb still stands where the caller says, not where the finger left it.
+  - **The three lines Kotlin sees as needless**: a safe call on a shape already known not to be
+    null (`SessionCard`), `activity != null` asked twice (`PassoRoot`: the first answer is in
+    `unasked`), and a `Unit` as the body of the loop that empties the calibration's channel
+    (`CalibrationViewModel`), now a block that says why it is empty. None changes what the code
+    does.
+  - **Five strings nobody reads**, in English and Italian, each searched by name in the whole
+    repo first: `today_ring_description_estimates`, `year_months_bar`, `year_way_line`,
+    `outing_numbers` (its name lives on as a test tag, not as a string), `outing_at_pace`.
+
+  - **Five Italian plurals given their `many`** (lint's `MissingQuantity`: the outing's shape, in
+    minutes and pauses), the same words as their `other`, as the file's other plurals have it.
+    Italian uses that form from a million on, and without it Android falls back to `other`: the
+    same words either way.
+
+  **Left as it is, and why.** The fields the tests read on purpose (a scheduled alarm's `type`
+  and `addResolveInfoForIntent` in Robolectric's shadows, and its `ShadowSensor`, which 4.18
+  deprecates with no other way yet to build the sensor) and the one in the app,
+  `KEY_FEATURE_NETWORK_SYNTHESIS`, set to refuse the speech engine's network voice. Lint's
+  `UseKtx`, `ModifierParameter` and the hint on the shortcuts: style, not a fault. Lint's two
+  `LocalContextResourcesRead` in `YearPages` are worth a look of their own, with the page in
+  front: not here, where nothing a reader sees may change.
+
+  **The compiler's warnings after this step** are read from the pull request's run, not
+  computed: of the 46, the 31 of the rule, the 2 sliders and the 3 lines should be gone.
+
 ### Open
 
 - [x] **On a device (owner): a card's settings reaching the card** (archive 06, 1 Dec 2026, «A card's

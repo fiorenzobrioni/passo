@@ -267,7 +267,9 @@ constructor(
         val stoppedAt = SystemClock.elapsedRealtime()
         measuring.value = true
         viewModelScope.launch {
-            while (flushes.tryReceive().isSuccess) Unit
+            while (flushes.tryReceive().isSuccess) {
+                // Emptied: only what the sensor hands over after this flush counts.
+            }
             if (probe.flush()) withTimeoutOrNull(FLUSH_WAIT_MILLIS) { flushes.receive() }
             change { it.copy(endCount = latest.value ?: started, stoppedAt = stoppedAt) }
             measuring.value = false

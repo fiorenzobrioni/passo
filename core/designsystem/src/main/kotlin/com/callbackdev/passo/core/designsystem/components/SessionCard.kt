@@ -299,7 +299,7 @@ fun SessionCard(
                     if (!finished || share != null) {
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             if (!finished) OpenRow(session, now, format)
-                            if (share != null) DayShareLine(share, shape?.dayShare(session.totals.steps) ?: 0.0)
+                            if (share != null) DayShareLine(share, shape.dayShare(session.totals.steps) ?: 0.0)
                         }
                     }
                 }

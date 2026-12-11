@@ -10,8 +10,10 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -65,10 +67,13 @@ fun ValueStepper(
                 textAlign = TextAlign.Center,
             )
         }
+        // The thumb stands where the caller says, not where the finger left it: the state is told
+        // the value at every composition.
+        val slider = remember(range) { SliderState(trackRange = range) }
+        slider.value = value.coerceIn(range)
         Slider(
-            value = value.coerceIn(range),
+            state = slider,
             onValueChange = onValueChange,
-            valueRange = range,
             // The accent for the value, a neutral for the rest: Material's default paints the rest
             // in the secondary container, which in the vivid dress is amber beside a blue thumb.
             colors = SliderDefaults.colors(inactiveTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest),

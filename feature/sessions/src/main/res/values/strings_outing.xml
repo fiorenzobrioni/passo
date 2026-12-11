@@ -35,7 +35,6 @@
     <string name="outing_bead">%1$s · %2$s</string>
 
     <!-- The numbers, each with the line that says what it means. -->
-    <string name="outing_numbers">The numbers</string>
     <string name="outing_steps">Steps</string>
     <string name="outing_steps_meaning">Counted by the phone’s step counter.</string>
     <string name="outing_distance">Distance</string>
@@ -59,8 +58,6 @@
     <string name="outing_climb_meaning_satellites">About %1$s down. A rough estimate, from the satellites alone: this phone has no pressure sensor.</string>
     <!-- A tile as TalkBack says it: «Distance: 5.20 km. Measured by satellite…». -->
     <string name="outing_tile_spoken">%1$s: %2$s. %3$s</string>
-    <!-- At the pace it was to keep: «17 of 20 min at the pace you set». -->
-    <string name="outing_at_pace">At your pace</string>
 
     <!-- The splits. -->
     <string name="outing_splits_km">Kilometre by kilometre</string>
