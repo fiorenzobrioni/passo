@@ -1142,7 +1142,7 @@ This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written 
     none of the other things Material 3 1.5 deprecates (no `ListItem`, no bottom sheet, no swipe
     to dismiss);
   - **lint**: 20 warnings and a hint. Five strings nobody reads, five Italian plurals with no
-    `many`, five newer versions (the four below and Gradle's);
+    `many`, five newer versions (Gradle's, WorkManager's and Kotlin's for its three plugins);
   - **the libraries**: every one in the catalog is the newest stable of the day, read from
     Google's Maven and Maven Central, but the four left on purpose on 10 Dec. Kotlin 2.5.0 is
     still at its `.0`, Gradle 9.9.4 and Room 3 stay where that entry left them, for its reasons;
