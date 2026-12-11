@@ -1203,6 +1203,49 @@ This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written 
   **The compiler's warnings after this step** are read from the pull request's run, not
   computed: of the 46, the 31 of the rule, the 2 sliders and the 3 lines should be gone.
 
+- **11 Dec 2026.** **The tests on Android 17's image** (owner, 11 Dec 2026, the third of the list
+  above; of the Italian count he keeps what the phone's own rules say). Robolectric's tests ran
+  on Android 15's image (`sdk=35`) while the app targets 37 and the owner's phone has Android 17:
+  they now run on Android 17's (`sdk=37` in the fifteen `robolectric.properties`). Tried first on
+  throwaway runs, image by image: on Android 16's twelve tests failed, on Android 17's thirteen.
+  None was a fault of the app's.
+  - **The outing's notification has two builds, and the tests saw one.** From Android 16
+    `SessionNotifications.ongoing` gives the system's own bar (its segments, a point at each
+    signal, the walker riding it) and puts its lines in the notification's text, where a style
+    takes the place of a big text; up to Android 15, a big text over the plain bar. The tests
+    read the big text, so on Android 15's image they never ran the build a phone of today shows:
+    the twelve failures. `SessionNotificationsTest` now runs on both images (`sdk = [35, 37]`),
+    reads the lines where each build puts them, and a new test says what each build is: on
+    Android 17's the bar filled to 600 of 1,000 at 12 minutes of 20, its one point at the half
+    (500), the walker's icon and no big text; on Android 15's the plain bar's maximum and the
+    lines in the big text. Twenty-seven tests, each on the two images. Nothing in the app
+    changed: both builds did what their tests now say.
+  - **The widget's short count in Italian.** «7855» on Android 15's and 16's images, «7,9K» on
+    Android 17's. It is not Passo's doing: the one-cell card asks the phone for the language's
+    own short form (`CompactDecimalFormat`), and the rule changed. Read in CLDR's own files
+    (`common/main/it.xml`): the short pattern for a thousand is «0» up to release 47 and «0K» in
+    release 48, which Android 17 carries. The owner keeps it: the locale's own rule, not an
+    abbreviation invented here, and the same card says «7.9K» in English already. The test names
+    both answers, each on its image, and `compactCount`'s comment says the same. Drawn by
+    `WidgetGalleryTest` on both images, «7,9K» fits the ring as «7855» did; on a phone it is a
+    box in «Open».
+  - **The README's 32 pictures drawn again**, by a runner, on Android 17's image. The text sits
+    a little taller: between 2% and 11% of a picture's pixels change, nothing is cut and nothing
+    moves that a reader would name (each one looked at). `widgets.png` is drawn again with the
+    rest, which changes the entry of 10 Dec («none is committed again»): all 32 now come from
+    one image and one machine.
+  - **A touch leaves its ripple.** On Android 17's image a `performClick` leaves the platform's
+    ripple half faded in the picture taken after it, and not the same at every run: the «Start
+    this way» button of `way-start.png` came out a lighter blue. That picture is now opened by
+    the button's semantics action, which presses nothing (`CLAUDE.md` has the rule). Two runs on
+    Android 17's image after it, compared picture by picture: 32 of 32 the same.
+
+  **The run**, with no cache, on this branch with the cleaning under it: formatting, 1,647 tests
+  and none failed (1,618 before: the notification's twenty-seven and the Italian count, each on a
+  second image). **The compiler's warnings are 10, from 46**: the ten the cleaning's entry left
+  on purpose (the alarm's `type` four times, `addResolveInfoForIntent` three, `ShadowSensor` and
+  its `newInstance`, `KEY_FEATURE_NETWORK_SYNTHESIS`), and no other.
+
 ### Open
 
 - [x] **On a device (owner): a card's settings reaching the card** (archive 06, 1 Dec 2026, «A card's
@@ -1259,3 +1302,9 @@ This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written 
   stays on the loading spinner (what 2.7.1 did on this phone, ADR 0005); it follows the count
   while the screen is on, and is right after a night; a card's settings reach the card; the two
   forms, after a restart of the phone.
+
+- [ ] **On a device (owner): the one-cell card in Italian on Android 17** («Decided», 11 Dec 2026,
+  «The tests on Android 17's image»): on the phone with Android 17, in Italian, the one-cell «At a
+  glance» card past a thousand steps reads «7,9K» where it read «7855», inside its ring and not
+  cut, and past ten thousand its short form too. If the short form reads worse than the figure did,
+  that is a decision to take again, with the card in front.

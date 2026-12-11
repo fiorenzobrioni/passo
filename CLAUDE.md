@@ -57,6 +57,11 @@ minSdk 34, compileSdk 37.2, targetSdk 37. Java 21.
 - Build debug APK: `./gradlew :app:assembleDebug` (output: `app/build/outputs/apk/debug/app-debug.apk`)
 - All unit tests: `./gradlew test`
 - One module: `./gradlew :core:domain:test`; one class: `--tests "com.callbackdev.passo.core.domain.tracking.StepAccountantTest"`
+- Robolectric's tests run on the Android 17 image (`sdk=37` in each module's
+  `robolectric.properties`, since 11 Dec 2026). Two classes name a second image, Android 15's,
+  because what they test is not the same thing on the two: `SessionNotificationsTest` (the
+  outing's notification has one build up to Android 15 and another from Android 16) and the
+  Italian short count of `WidgetTextTest` (the language's own rule changes with Android 17).
 - Lint (every module, via `checkDependencies`): `./gradlew :app:lintDebug`
 - Format: `./gradlew spotlessApply` (CI runs `spotlessCheck`; rules in `.editorconfig`)
 - Permission check on the merged manifests (an allowlist): `./gradlew :app:checkForbiddenPermissions`
@@ -224,6 +229,10 @@ sandbox). Two standing rules (owner's):
   before committing.
 - **Add one** when a phase brings something worth showing (a new screen, the widget), with its
   caption in the README's table; keep the set small, the meaningful views only.
+
+A picture is opened by a semantics action (`performSemanticsAction(SemanticsActions.OnClick)`),
+not by `performClick`: a touch leaves the platform's ripple half faded in the picture, and not
+the same at every run.
 
 ## Signing and CI
 

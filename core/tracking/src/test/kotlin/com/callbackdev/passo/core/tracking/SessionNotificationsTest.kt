@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.pm.ResolveInfo
+import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -32,8 +33,13 @@ import org.robolectric.annotation.Config
 import java.time.Instant
 import java.time.ZoneId
 
+/**
+ * On two Android images, because the counting notification of an outing has two builds: up to
+ * Android 15 a big text over the platform's plain bar, from Android 16 the system's own bar, with
+ * its points and the walker riding it, and the same lines as the notification's text.
+ */
 @RunWith(AndroidJUnit4::class)
-@Config(qualifiers = "en-rUS")
+@Config(qualifiers = "en-rUS", sdk = [35, 37])
 class SessionNotificationsTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
     private val notifications = TrackingNotifications(context)
@@ -62,6 +68,40 @@ class SessionNotificationsTest {
         NotificationContent(6_000, session = SessionNotice(session, cadence, UnitPreference.METRIC)),
     )
 
+    /** Whether this Android draws an outing's bar itself, as a style of the notification. */
+    private val systemBar get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA
+
+    /** The system's bar, as the notification carries it. */
+    private fun barOf(notification: Notification) =
+        Notification.Builder.recoverBuilder(context, notification).style as Notification.ProgressStyle
+
+    /** How far the bar is filled, of a thousand. */
+    private fun filled(notification: Notification): Int =
+        if (systemBar) barOf(notification).progress else notification.extras.getInt(Notification.EXTRA_PROGRESS)
+
+    /** The sentence, the first line of the notification's text: its only line where the rest is a big text. */
+    private fun sentence(notification: Notification): String =
+        NotificationCompat.getContentText(notification).toString().lineSequence().first()
+
+    @Test
+    fun `from Android 16 the bar is the system's, a point at each signal - before, the plain bar under a big text`() {
+        val notification = ongoing(session)
+        val bigText = notification.extras.getCharSequence(Notification.EXTRA_BIG_TEXT)
+        if (systemBar) {
+            val bar = barOf(notification)
+            assertThat(bar.progress).isEqualTo(600)
+            assertThat(bar.progressPoints.map { it.position }).containsExactly(500)
+            assertThat(bar.progressTrackerIcon).isNotNull()
+            // A style takes the place a big text would: the lines are the notification's own text.
+            assertThat(bigText).isNull()
+            assertThat(NotificationCompat.getContentText(notification).toString()).contains("Estimated: 0.86 km")
+        } else {
+            assertThat(notification.extras.getInt(Notification.EXTRA_PROGRESS_MAX)).isEqualTo(1_000)
+            assertThat(bigText.toString()).contains("Estimated: 0.86 km")
+            assertThat(NotificationCompat.getContentText(notification).toString()).doesNotContain("Estimated")
+        }
+    }
+
     @Test
     fun `under way, the counting notification is the outing's`() {
         val notification = ongoing(session)
@@ -69,10 +109,10 @@ class SessionNotificationsTest {
         assertThat(NotificationCompat.getContentTitle(notification).toString()).isEqualTo("Brisk walk")
         assertThat(NotificationCompat.getContentText(notification).toString()).startsWith("Past halfway: 8 min to go.")
         assertThat(NotificationCompat.getSubText(notification).toString()).isEqualTo("12 of 20 min")
-        val expanded = notification.extras.getCharSequence(Notification.EXTRA_BIG_TEXT).toString()
-        assertThat(expanded).contains("108 steps/min: on pace · 1,240 steps")
-        assertThat(expanded).contains("Estimated: 0.86 km · 31 kcal")
-        assertThat(notification.extras.getInt(Notification.EXTRA_PROGRESS)).isEqualTo(600)
+        val lines = expanded(notification)
+        assertThat(lines).contains("108 steps/min: on pace · 1,240 steps")
+        assertThat(lines).contains("Estimated: 0.86 km · 31 kcal")
+        assertThat(filled(notification)).isEqualTo(600)
         assertThat(notification.actions.map { it.title.toString() }).containsExactly("Pause", "Stop").inOrder()
         assertThat(notification.category).isEqualTo(Notification.CATEGORY_WORKOUT)
         assertThat(NotificationCompat.getOngoing(notification)).isTrue()
@@ -147,23 +187,22 @@ class SessionNotificationsTest {
 
     @Test
     fun `below the outing's cadence it says so`() {
-        val expanded = ongoing(session, cadence = 92).extras.getCharSequence(Notification.EXTRA_BIG_TEXT).toString()
-        assertThat(expanded).contains("92 steps/min: below your pace")
+        val lines = expanded(ongoing(session, cadence = 92))
+        assertThat(lines).contains("92 steps/min: below your pace")
     }
 
     @Test
     fun `paused, it offers to resume and states no pace`() {
         val notification = ongoing(session.copy(state = SessionState.PAUSED, pausedAtMillis = 1))
 
-        assertThat(NotificationCompat.getContentText(notification).toString())
-            .isEqualTo("Paused. Resume when you are ready.")
+        assertThat(sentence(notification)).isEqualTo("Paused. Resume when you are ready.")
         assertThat(notification.actions.map { it.title.toString() }).containsExactly("Resume", "Stop").inOrder()
-        val expanded = notification.extras.getCharSequence(Notification.EXTRA_BIG_TEXT).toString()
-        assertThat(expanded).doesNotContain("steps/min")
+        val lines = expanded(notification)
+        assertThat(lines).doesNotContain("steps/min")
 
         // Paused after "Keep going": the pause, and the goal already behind it.
         val pastGoal = ongoing(session.copy(state = SessionState.PAUSED, pausedAtMillis = 1, reachedAtMillis = 1))
-        assertThat(NotificationCompat.getContentText(pastGoal).toString()).isEqualTo("Paused, with the goal reached.")
+        assertThat(sentence(pastGoal)).isEqualTo("Paused, with the goal reached.")
         assertThat(pastGoal.actions.map { it.title.toString() }).containsExactly("Resume", "Stop").inOrder()
     }
 
@@ -180,8 +219,8 @@ class SessionNotificationsTest {
 
         assertThat(NotificationCompat.getContentTitle(notification).toString()).isEqualTo("Brisk walk: goal reached")
         assertThat(NotificationCompat.getContentText(notification).toString()).isEqualTo("20 min at a brisk pace")
-        val expanded = notification.extras.getCharSequence(Notification.EXTRA_BIG_TEXT).toString()
-        assertThat(expanded).contains("2,140 steps · 17 of 20 min at the pace you set")
+        val lines = expanded(notification)
+        assertThat(lines).contains("2,140 steps · 17 of 20 min at the pace you set")
         assertThat(notification.actions.single().title.toString()).isEqualTo("Keep going")
         assertThat(sessions.goalReached(done, UnitPreference.METRIC, withKeepGoing = false).actions).isNull()
     }
@@ -196,8 +235,8 @@ class SessionNotificationsTest {
             .isEqualTo("Brisk walk: ended after a long stop")
         assertThat(NotificationCompat.getContentText(notification).toString())
             .isEqualTo("Ended by itself at 60% of the goal, after a long stop.")
-        val expanded = notification.extras.getCharSequence(Notification.EXTRA_BIG_TEXT).toString()
-        assertThat(expanded).contains("1,240 steps")
+        val lines = expanded(notification)
+        assertThat(lines).contains("1,240 steps")
         assertThat(notification.actions.single().title.toString()).isEqualTo("Resume")
         assertThat(sessions.ended(still, UnitPreference.METRIC, canReopen = false).actions).isNull()
     }
@@ -303,10 +342,10 @@ class SessionNotificationsTest {
 
         assertThat(NotificationCompat.getContentTitle(notification).toString()).isEqualTo("Fast · 1:40")
         assertThat(NotificationCompat.getSubText(notification).toString()).isEqualTo("Set 1 of 5")
-        val expanded = notification.extras.getCharSequence(Notification.EXTRA_BIG_TEXT).toString()
-        assertThat(expanded).contains("Japanese walking")
-        assertThat(expanded).contains("Fast: 1:40 left.")
-        assertThat(expanded).contains("112 steps/min: on pace")
+        val lines = expanded(notification)
+        assertThat(lines).contains("Japanese walking")
+        assertThat(lines).contains("Fast: 1:40 left.")
+        assertThat(lines).contains("112 steps/min: on pace")
     }
 
     /** The same walk measured with GPS: 1.19 km in twelve minutes of motion, 10:05 a kilometre. */
@@ -321,8 +360,14 @@ class SessionNotificationsTest {
         NotificationContent(6_000, session = SessionNotice(session, 108, UnitPreference.METRIC, measure = measure)),
     )
 
-    private fun expanded(notification: Notification) =
-        notification.extras.getCharSequence(Notification.EXTRA_BIG_TEXT).toString()
+    /**
+     * What the notification says under its title: its big text, and where the bar is the system's
+     * and there is none, its own text, which then holds the same lines.
+     */
+    private fun expanded(notification: Notification): String = (
+        notification.extras.getCharSequence(Notification.EXTRA_BIG_TEXT)
+            ?: notification.extras.getCharSequence(Notification.EXTRA_TEXT)
+        ).toString()
 
     @Test
     fun `an outing with GPS says the same as its card, in words - measured, the pace and the pace now`() {
@@ -423,9 +468,9 @@ class SessionNotificationsTest {
         val notification = notifications.build(
             NotificationContent(6_000, session = SessionNotice(slow, 88, UnitPreference.METRIC, nowMillis = 70_000)),
         )
-        val expanded = notification.extras.getCharSequence(Notification.EXTRA_BIG_TEXT).toString()
+        val lines = expanded(notification)
         assertThat(NotificationCompat.getContentTitle(notification).toString()).isEqualTo("Slow · 2:00")
-        assertThat(expanded).contains("88 steps/min, relaxed")
-        assertThat(expanded).doesNotContain("below your pace")
+        assertThat(lines).contains("88 steps/min, relaxed")
+        assertThat(lines).doesNotContain("below your pace")
     }
 }

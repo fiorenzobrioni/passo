@@ -1,6 +1,7 @@
 package com.callbackdev.passo.widget
 
 import android.content.Context
+import android.os.Build
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.callbackdev.passo.core.domain.format.MeasureFormatter
@@ -110,8 +111,11 @@ class WidgetTextTest {
     }
 
     @Test
-    @Config(qualifiers = "it-rIT")
-    fun `Italian does not shorten thousands, so the figure stays whole`() {
-        assertThat(compactCount(context, 7_855)).isEqualTo("7855")
+    @Config(qualifiers = "it-rIT", sdk = [35, 37])
+    fun `in Italian the short count is what the phone's own rules for the language say`() {
+        // Android 17 carries CLDR 48, where Italian shortens its thousands; before it the
+        // language's short pattern for them was the plain figure.
+        val expected = if (Build.VERSION.SDK_INT >= 37) "7,9K" else "7855"
+        assertThat(compactCount(context, 7_855)).isEqualTo(expected)
     }
 }
