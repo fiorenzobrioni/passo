@@ -52,11 +52,11 @@ fun StepCurveChart(
     inUse: StepLengths,
     lengthLabel: (Double) -> String,
     lengthTick: Double,
-    topLengthLabel: (Double) -> String = lengthLabel,
     curveName: String,
     inUseName: String,
     description: String,
     modifier: Modifier = Modifier,
+    topLengthLabel: (Double) -> String = lengthLabel,
 ) {
     val colors = MaterialTheme.colorScheme
     val line = colors.primary

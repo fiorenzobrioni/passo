@@ -19,7 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -131,7 +131,7 @@ internal fun pageWords(page: YearPage, review: YearInReview, format: MeasureForm
             page.outing?.let { outing ->
                 stringResource(
                     R.string.year_best_outing,
-                    LocalContext.current.resources.sessionName(outing),
+                    LocalResources.current.sessionName(outing),
                     stepsCount(outing.totals.steps.toLong(), format),
                 )
             },
@@ -188,7 +188,7 @@ internal fun pageWords(page: YearPage, review: YearInReview, format: MeasureForm
             stringResource(R.string.year_outings_moving, duration(page.movingMillis)),
             stringResource(
                 R.string.year_outings_longest,
-                LocalContext.current.resources.sessionName(page.longest).held(),
+                LocalResources.current.sessionName(page.longest).held(),
                 duration(page.longest.totals.movingMillis),
             ),
             page.intervals.takeIf { it > 0 }?.let {

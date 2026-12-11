@@ -5,6 +5,7 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Rect
 import android.graphics.Typeface
+import androidx.core.graphics.createBitmap
 import java.io.OutputStream
 
 /**
@@ -25,7 +26,7 @@ object ShareImage {
 
     /** [drawn] fitted into the image, on [ground], with [signature] at the foot in [ink]. */
     fun compose(drawn: Bitmap, ground: Int, ink: Int, signature: String): Bitmap {
-        val image = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)
+        val image = createBitmap(WIDTH, HEIGHT)
         val canvas = Canvas(image)
         canvas.drawColor(ground)
         val room = Rect(MARGIN, MARGIN, WIDTH - MARGIN, HEIGHT - FOOT)
