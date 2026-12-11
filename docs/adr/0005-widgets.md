@@ -89,6 +89,9 @@ part in the style of Chiaro's «Colpo d'occhio».
     `WAKE_LOCK` (held by the job while a card is drawn) and `ACCESS_NETWORK_STATE` (nothing can
     leave the phone without `INTERNET`) stay as WorkManager declares them, as in Chiaro: the
     first version removed the second, the one change nothing on a phone had run with.
+    **Since 11 Dec 2026 the pin is 2.12.0** (PLANNING §15, «After the new build environment:
+    the code checked, and WorkManager 2.12.0»): the same two permissions and no other, read by
+    the build's own gate; what a phone has to say of it is a box in PLANNING's «Open».
 12. **A card never waits forever.** Glance keeps its loading spinner until `provideContent` is
     reached, so the read is bounded (10 s) and cannot throw: a failure is logged under the tag
     `PassoWidget` and drawn as a card that says the day could not be read, and the next repaint
