@@ -1289,22 +1289,26 @@ This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written 
   the hint, the snackbar); a way kept on the Ways page; TalkBack on the averages and on a page.
   Done by the owner (confirmed on 21 Nov 2026).
 
-- [ ] **On a device (owner): the build after the new build environment** («Decided», 10 Dec 2026,
+- [x] **On a device (owner): the build after the new build environment** («Decided», 10 Dec 2026,
   «The build environment at the day's level»): the release APK of CI's run on `main`, installed over
   the one in use, before the next tag. The pages open and scroll, the widgets redraw, a card's
   settings reach the card, nothing is lost of what was saved. What to look for is a crash only the
   minified build has (R8 is AGP 9.5's) and a Material component that changed its look (Material 3
-  1.5.0).
+  1.5.0). Done by the owner on 11 Dec 2026, with the three pull requests of that day merged: "Ho
+  installato l'apk release e funziona. I widget si ridisegnano. Conteggio funziona."
 
 - [ ] **On a device (owner): the widgets on WorkManager 2.12.0** («Decided», 11 Dec 2026, «After
   the new build environment: the code checked, and WorkManager 2.12.0»): with the same release
   APK as the box above, once this is on `main`. A card added to the home screen draws and never
   stays on the loading spinner (what 2.7.1 did on this phone, ADR 0005); it follows the count
   while the screen is on, and is right after a night; a card's settings reach the card; the two
-  forms, after a restart of the phone.
+  forms, after a restart of the phone. Seen by the owner on 11 Dec 2026, the day it was
+  installed: the cards redraw and the count is right. Still to see, and the box stays open for
+  them: a card after a night, and the two forms after a restart of the phone.
 
-- [ ] **On a device (owner): the one-cell card in Italian on Android 17** («Decided», 11 Dec 2026,
+- [x] **On a device (owner): the one-cell card in Italian on Android 17** («Decided», 11 Dec 2026,
   «The tests on Android 17's image»): on the phone with Android 17, in Italian, the one-cell «At a
   glance» card past a thousand steps reads «7,9K» where it read «7855», inside its ring and not
   cut, and past ten thousand its short form too. If the short form reads worse than the figure did,
-  that is a decision to take again, with the card in front.
+  that is a decision to take again, with the card in front. Done by the owner on 11 Dec 2026: the
+  short form is there, in the one-cell card ("Cella con x.xK si vede in widget 1x1").
