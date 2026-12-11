@@ -2,13 +2,14 @@ package com.callbackdev.passo.feature.ways
 
 import android.graphics.Bitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.callbackdev.passo.core.designsystem.theme.PassoTheme
 import com.callbackdev.passo.core.model.WayId
@@ -65,7 +66,9 @@ class ReadmeScreenshots {
         compose.setContent {
             PassoTheme { WayScreen(state, WayId.VIA_FRANCIGENA, null, onBack = {}, actions = WayActions()) }
         }
-        compose.onNodeWithTag(WaysTags.START).performClick()
+        // By its action, not by a touch: a touch leaves the platform's ripple half faded on the
+        // button, on a clock the test does not hold, and the picture differs from run to run.
+        compose.onNodeWithTag(WaysTags.START).performSemanticsAction(SemanticsActions.OnClick)
         save("way-start")
     }
 

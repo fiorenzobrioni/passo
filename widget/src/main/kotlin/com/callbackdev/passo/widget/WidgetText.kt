@@ -209,9 +209,10 @@ internal fun axisHour(context: Context, hour: Int): String {
 }
 
 /**
- * The count where a card has one cell for it: «8.4K» in English, and in Italian the plain
- * figure, because the language does not shorten thousands (CLDR's short pattern for it is «0»).
- * The locale's own rule, not an abbreviation invented here. Below a thousand it is the number.
+ * The count where a card has one cell for it: «8.4K» in English, and in Italian what the phone's
+ * own rules for the language say: the plain figure up to Android 16 (CLDR's short pattern for
+ * its thousands was «0»), «8,4K» from Android 17, whose CLDR 48 shortens them. The locale's own
+ * rule, not an abbreviation invented here. Below a thousand it is the number.
  */
 internal fun compactCount(context: Context, steps: Int): String =
     CompactDecimalFormat.getInstance(context.widgetLocale(), CompactDecimalFormat.CompactStyle.SHORT)
