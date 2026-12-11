@@ -1128,6 +1128,42 @@ This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written 
   run is the proof of the build, the tests and lint. It is not the proof of the app: a new R8 and
   three months of Compose are in the APK, and no run starts it. The README's pictures were drawn on a runner from `main` and from this branch and compared byte for byte: 32 of 32 the same before and after. (`widgets.png` differs from the committed one on both sides alike: a runner's drawing against the machine's that made it, not this work; none is committed again.) Hence the box in «Open».
 
+- **11 Dec 2026.** **After the new build environment: the code checked, and WorkManager 2.12.0**
+  (owner, 11 Dec 2026: "un controllo se è necessario intervenire sul codice dopo l'upgrade
+  dell'ambiente di sviluppo. Verifica se ci sono upgrade, o altro consigliate da fare"; then, to the
+  list: "Ok parti come consigliato da te"). Nothing was compiled on the owner's machine: every
+  figure here is a run on a throwaway branch, deleted after. **Nothing had to be fixed**: the code
+  compiles with no error, the 1,618 tests pass, lint has no error, and Gradle with
+  `--warning-mode all` names no deprecated feature. What the check measured:
+  - **the compiler's warnings**: 45 before the new environment, 46 after. Of the 46, 31 are
+    `createComposeRule`, which Compose deprecates for its twin in `junit4.v2`; 2 are new, the
+    `Slider` overload Material 3 1.5 deprecates (`ValueStepper`, a card's opacity); 3 are lines
+    Kotlin sees as needless; the rest are platform fields the tests read on purpose. Passo has
+    none of the other things Material 3 1.5 deprecates (no `ListItem`, no bottom sheet, no swipe
+    to dismiss);
+  - **lint**: 20 warnings and a hint. Five strings nobody reads, five Italian plurals with no
+    `many`, five newer versions (the four below and Gradle's);
+  - **the libraries**: every one in the catalog is the newest stable of the day, read from
+    Google's Maven and Maven Central, but the four left on purpose on 10 Dec. Kotlin 2.5.0 is
+    still at its `.0`, Gradle 9.9.4 and Room 3 stay where that entry left them, for its reasons;
+  - **the tests on newer Android images** (they run on Android 15's, `sdk=35`, and the app
+    targets 37): on Android 16's and 17's the twelve tests of the outing's notification fail,
+    and on Android 17's one more, the widget's short count in Italian. Neither is a fault of the
+    app's; both are the third step of this work, and are written in its entry.
+
+  The list the owner agreed to, in order, a pull request each: WorkManager 2.12.0; the cleaning
+  that changes nothing on a screen (the three warnings, the two sliders, the strings nobody
+  reads, the tests' rules v2); the tests on Android 17's image.
+
+  **WorkManager 2.10.5 to 2.12.0**, the first. It changes one thing the 10 Dec entry had left: the
+  pin was the version proven under Glance on the owner's phone (ADR 0005, decision 11), and 2.12.0
+  is not proven there yet. Tried alone before it entered: the permissions' gate (the merged
+  manifest asks for exactly the allowlist, so 2.12.0 brings no permission and drops none), the
+  tests, lint and the minified APK all green; the APK is 17 KB lighter (7,838,464 bytes against
+  7,855,400 for `main`'s run). Passo's own code names WorkManager nowhere: Glance runs its
+  sessions on it, so what could change is how a card is drawn and redrawn, which no run sees.
+  Hence the box in «Open», beside the one of 10 Dec.
+
 ### Open
 
 - [x] **On a device (owner): a card's settings reaching the card** (archive 06, 1 Dec 2026, «A card's
@@ -1177,3 +1213,10 @@ This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written 
   settings reach the card, nothing is lost of what was saved. What to look for is a crash only the
   minified build has (R8 is AGP 9.5's) and a Material component that changed its look (Material 3
   1.5.0).
+
+- [ ] **On a device (owner): the widgets on WorkManager 2.12.0** («Decided», 11 Dec 2026, «After
+  the new build environment: the code checked, and WorkManager 2.12.0»): with the same release
+  APK as the box above, once this is on `main`. A card added to the home screen draws and never
+  stays on the loading spinner (what 2.7.1 did on this phone, ADR 0005); it follows the count
+  while the screen is on, and is right after a night; a card's settings reach the card; the two
+  forms, after a restart of the phone.
