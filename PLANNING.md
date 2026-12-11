@@ -1246,6 +1246,27 @@ This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written 
   on purpose (the alarm's `type` four times, `addResolveInfoForIntent` three, `ShadowSensor` and
   its `newInstance`, `KEY_FEATURE_NETWORK_SYNTHESIS`), and no other.
 
+- **11 Dec 2026.** **Lint's three hints of style, done after all** (owner, 11 Dec 2026, asked what
+  of the things left he would do now: "Si aggiungile"). It changes «Left as it is» in the
+  cleaning's entry above, which had kept them out. Three lines, none of which a reader sees:
+  - `YearPages` reads the outings' names from `LocalResources.current`, as every other composable
+    of the repo does, and no longer from `LocalContext.current.resources`. The entry above wanted
+    a look with the page in front: read in the code, there was no stale word to find, because
+    the same function calls `stringResource` and is composed again at every change of
+    configuration anyway. It is the repo's one way of reading resources, kept.
+  - `StepCurveChart`'s `modifier` is its first optional parameter (Compose's own rule); its one
+    caller names every argument.
+  - `ShareImage` makes its bitmap with core-ktx's `createBitmap`, whose default is the same
+    `ARGB_8888`.
+
+  Tried on a throwaway run first: formatting, the 1,647 tests, and **lint at 5 warnings and a
+  hint, from 20 and a hint** before the three pull requests of the day. What is left is left on
+  purpose: the newer versions (Kotlin 2.5.0 for its three plugins, Gradle 9.9.4), read again that
+  day and where the 10 Dec entry left them, for its reasons (Kotlin still at its `.0`, KSP and
+  Hilt unchanged, AGP 9.5.3 still the newest); `Typos` on «spostato via via che il castello
+  cresceva», which is Italian as it is written; and the hint to tell the launcher when a
+  shortcut is used, a small feature and not a cleaning, of little use with four fixed shortcuts.
+
 ### Open
 
 - [x] **On a device (owner): a card's settings reaching the card** (archive 06, 1 Dec 2026, «A card's
