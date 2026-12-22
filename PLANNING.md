@@ -679,7 +679,7 @@ Two widgets since Phase 4 (owner's request), in Chiaro's dress so a Passo card a
 ### Rendering
 
 - Colours are resolved at render time against the ground the card really has (Chiaro's ink rule, `widgetInk`), never left to the launcher's day/night resolution: white inks on one of Chiaro's six card colours, the dress's own inks on light or dark, and below 50% solidity the wallpaper's hint decides. Material 3 dynamic color when the reader turned wallpaper colours on in the app.
-- **A finish over the ground** (owner, 30 Nov 2026; ADR 0005, decision 16): flat by default, or Glow, Glass or Aurora, per widget and on any background, computed from the card's colour so that every ink keeps 4.6:1 (`widgetGround`, `WidgetFinishTest`) and painted as a bitmap at a quarter of the card's pixels (`GroundPainter`), the glass's thread at full size along the launcher's corner, carried as its two ends and a stretched sliver of its run. A finish is one picture at every opacity, computed for the inks of the ground at full solidity; a card at no opacity has none. The ring's notch cuts its gap through to the ground.
+- **A finish over the ground** (owner, 30 Nov 2026; ADR 0005, decision 16): flat by default, or Glow, Glass or Aurora, per widget and on any background, computed from the card's colour so that every ink keeps 4.6:1 (`widgetGround`, `WidgetFinishTest`) and painted as a bitmap at the card's own pixels, with grain, where one update's grounds fit in 3 MB (`GroundPainter`, `groundScale`; 22 Dec 2026), the glass's thread at full size along the launcher's corner, carried as its two ends and a stretched sliver of its run. A finish is one picture at every opacity, computed for the inks of the ground at full solidity; a card at no opacity has none. The ring's notch cuts its gap through to the ground.
 - **The ring is a bitmap** painted at the size shown, capped at 416 px a side (at most 0.7 MB, about 50 KB in a row), one per card: far under the Android 17 RemoteViews bitmap cap. Vector levels were rejected (5% steps for the arc and the notch). The bars are boxes.
 - Previews: a static `previewLayout` of the default card, and generated previews on Android 15+ (`providePreview`), published once per app version.
 - Tapping a card opens the Today screen. A paused card opens the app asking it to resume (the service is started from the activity). A card without the permission or stopped by the system opens the app, which fixes or restarts it.
@@ -1266,6 +1266,33 @@ This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written 
   Hilt unchanged, AGP 9.5.3 still the newest); `Typos` on «spostato via via che il castello
   cresceva», which is Italian as it is written; and the hint to tell the launcher when a
   shortcut is used, a small feature and not a cleaning, of little use with four fixed shortcuts.
+- **22 Dec 2026.** **The widgets' grounds without bands** (owner, 22 Dec 2026).
+
+  **The request.** On the owner's phone the Glass finish showed bands ("mi sembra che la sfumatura
+  non sia omogenea ma si vedano delle bande"), seen first on Saldo's card; the code is the family's,
+  and he asked for the correction here too.
+
+  **Two causes, both in the shared code.** Glass had four stops joined by straight runs, the second
+  paler than the ones around it: a greyish stripe a third of the way down. And every ground was
+  painted at a quarter of the card's pixels with the platform's dither, whose pattern came out as
+  rows once enlarged.
+
+  **Built** (ADR 0005, decision 16, «No bands»): one curve for Glass, a smooth fall for the washes
+  of Glow and Aurora, the ground at the card's own pixels with grain. Changes the painting decided
+  on 30 Nov 2026 (archive 06, «Decided»). The grounds of an update share 3 MB (`groundScale`), since
+  Android crashes an app whose update weighs too much and Glance sends every size of a card at once.
+
+  **The cost.** A finished four-by-two card carries about 1.8 MB where it carried 110 KB, at each
+  redraw. When a card is redrawn does not change, and a flat card is as before. Passo's cards are
+  redrawn at most once a minute, and only with the screen on (§7).
+
+  **Verified here**: the tests of `:widget` and `:core:designsystem`, the gallery of the finishes
+  looked at, `widget-settings.png` drawn again: its three tiles change, nothing else.
+  `GroundPainterTest` has three new measures: no stripe down a pane, every row of the painted card
+  at its own colour in all three channels at 100% and at 60%, and the weight the sizes of an update
+  share. The whole suite, lint and the minified build are CI's run on the branch.
+
+  **Not seen here**: a phone. A box in Open.
 
 ### Open
 
@@ -1333,3 +1360,8 @@ This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written 
   cut, and past ten thousand its short form too. If the short form reads worse than the figure did,
   that is a decision to take again, with the card in front. Done by the owner on 11 Dec 2026: the
   short form is there, in the one-cell card ("Cella con x.xK si vede in widget 1x1").
+
+- [ ] **On a device (owner): the finishes without bands** («Decided», 22 Dec 2026, «The widgets'
+  grounds without bands»): Glass on a four-by-two, on a colour and on Dark, at 100% and at 60%: no
+  stripe and no steps; Glow and Aurora the same; the card still there after a redraw and after
+  turning the phone.

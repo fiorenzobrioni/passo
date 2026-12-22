@@ -10,6 +10,12 @@ All notable changes to Passo are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- **The widgets' finishes without bands.** Glass had a greyish stripe a third of the way down, and
+  every finish showed faint steps in its shading. The light now runs in one smooth curve and is
+  painted at the card's own pixels.
+
 ## [1.2.0] - 2026-12-09
 
 **Measure a walk, if you ask.** Passo still counts every step on your phone and sends nothing;
