@@ -1702,9 +1702,6 @@ class StepTrackingService : Service() {
             notifyNow()
             return
         }
-        // A new outing ends the last one's "Keep going".
-        tracker = null
-        sessionNotifications.cancelEnd()
         // Everything walked until now is the day's, not the outing's.
         flushSensor()
         persist()
@@ -1727,6 +1724,10 @@ class StepTrackingService : Service() {
         val miles = measureFormatter(current.settings.units).units == UnitSystem.IMPERIAL
         val session = SessionPlans.start(plan, now, day, todaySteps, current.settings.dailyGoalSteps, withGps, miles)
             ?: return
+        // A new outing ends the last one's "Keep going": only now, when there is one. A plan deleted
+        // since, or a day's goal already met, starts nothing, and must take nothing away.
+        tracker = null
+        sessionNotifications.cancelEnd()
         val saved = persistMutex.withLock { sessions.insert(session) }
         if (plan.id != 0L) sessions.markPlanUsed(plan.id, now)
         tracker = newTracker(saved, current.profile)

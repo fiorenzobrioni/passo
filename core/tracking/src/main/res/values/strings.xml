@@ -232,4 +232,7 @@
     <string name="spoken_mark_distance_about">About %1$s, in %2$s.</string>
     <!-- Ten minutes in motion: «20 minutes, 2,300 steps.» -->
     <string name="spoken_mark_time">%1$s, %2$s.</string>
+
+    <!-- Said by the launcher at a touch on a pinned shortcut whose outing is gone. -->
+    <string name="shortcut_deleted">This outing was deleted</string>
 </resources>

@@ -1359,8 +1359,23 @@ This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written 
   for from outside (the weekly summary's week) is that page. Four tests, one of them the page
   brought back on another day.
 
+  **To weigh, not bugs** (owner, 23 Dec 2026: noted here on purpose and not in Open, so that a
+  session closing bugs does not take them up; each needs a measure or a decision first):
+  - *The import of a very long history.* `BackupCodec.decode` holds the whole file in memory. A rough
+    estimate, never measured, puts the trouble at some ten years of days. Worth work only after a
+    file of that size has been tried on a phone and has failed.
+  - *One city walk under way on two phones.* `WalkDays.of` counts every outing on the walk since the
+    journey began, so an import can move this phone's walk forward by the other's outings. They were
+    walked, and which of the two readings is right is a choice, not a fault.
+
   **Left as it is**: a clock set *forward* by more than a quarter of an hour ends an outing as a
   stillness would, and «Resume» takes it back: from a step alone the two look the same.
+- **23 Dec 2026.** **A shortcut whose outing is gone** (owner, 23 Dec 2026: "Correggi il punto 3"). A
+  shortcut pinned to the home screen outlives its plan. Touched, it started nothing, and took away
+  the «Keep going» of an outing just ended. Now a deleted plan's pinned shortcut is switched off, and
+  the launcher says why at a touch (`SessionShortcuts`, at every write of the list, so one pinned
+  before this is mended at the service's next start); and a start that comes to nothing (the plan
+  gone, the day's goal already met) leaves the ended outing as it was. The first has a test.
 
 ### Open
 
