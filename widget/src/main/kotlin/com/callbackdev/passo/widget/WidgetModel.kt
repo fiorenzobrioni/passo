@@ -91,7 +91,8 @@ constructor(
     private var typicalKey: Pair<Long, ZoneId>? = null
     private var typical: TypicalDay? = null
 
-    suspend fun load(appWidgetId: Int): WidgetModel {
+    /** @param everyPanel the last seven days too, whichever panel the card shows: its settings offer both. */
+    suspend fun load(appWidgetId: Int, everyPanel: Boolean = false): WidgetModel {
         val stored = preferences.current()
         val settings = stored.settings
         val look = looks.lookFor(appWidgetId)
@@ -123,7 +124,7 @@ constructor(
         // The service's outing when it runs (ahead of what it wrote); the stored one otherwise.
         val session = liveSession.current.value?.session?.takeIf { it.live } ?: sessions.liveSession()
         // The last seven days, read only for a card that shows them: six stored rows and today.
-        val week = if (look.showHours && look.panel == WidgetPanel.WEEK) {
+        val week = if (everyPanel || (look.showHours && look.panel == WidgetPanel.WEEK)) {
             lastWeek(day, overview.steps, settings.dailyGoalSteps)
         } else {
             emptyList()

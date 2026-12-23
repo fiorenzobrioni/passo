@@ -1,5 +1,6 @@
 package com.callbackdev.passo.feature.guide
 
+import android.content.res.Resources
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -49,7 +50,6 @@ import com.callbackdev.passo.core.designsystem.components.MetricTrack
 import com.callbackdev.passo.core.designsystem.components.ProgressRing
 import com.callbackdev.passo.core.designsystem.components.TilePair
 import com.callbackdev.passo.core.designsystem.format.annotated
-import com.callbackdev.passo.core.designsystem.format.currentLocale
 import com.callbackdev.passo.core.designsystem.format.rememberMeasureFormatter
 import com.callbackdev.passo.core.designsystem.format.text
 import com.callbackdev.passo.core.designsystem.format.weekdayShort
@@ -349,7 +349,8 @@ private fun MetricSample(format: MeasureFormatter) {
  */
 @Composable
 private fun WeekSample(state: GuideUiState, format: MeasureFormatter) {
-    val locale = currentLocale()
+    // The region's, as History reads it, not the language the app is shown in.
+    val locale = Resources.getSystem().configuration.locales[0]
     val start = LocalDate.now()
         .minusWeeks(1)
         .with(TemporalAdjusters.previousOrSame(firstDayOfWeek(state.firstDayOfWeek, locale)))

@@ -168,6 +168,20 @@ class GoalNotifierTest {
     }
 
     @Test
+    fun `the goal met leaves a weekly summary already due where it is`() = runTest {
+        settings { it.copy(weeklySummary = true) }
+        notifier().reschedule()
+        val due = alarms.scheduledAlarms.single()
+        live(8_100)
+
+        notifier().tellGoalReached(today)
+
+        // The very alarm, not one like it: armed again between nine and its delivery, it would be
+        // next week's.
+        assertThat(alarms.scheduledAlarms.single()).isSameInstanceAs(due)
+    }
+
+    @Test
     fun `the reminder speaks below the goal, and only while the count is live`() = runTest {
         settings { it.copy(eveningReminder = true) }
 

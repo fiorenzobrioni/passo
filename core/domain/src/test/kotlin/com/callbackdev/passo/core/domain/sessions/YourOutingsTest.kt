@@ -48,6 +48,20 @@ class YourOutingsTest {
     private fun routeOf(session: Session, points: Int = 1_800) = RouteKey(session.id, session.startedAtMillis, points)
 
     @Test
+    fun `over a date line a month comes once, its outings together`() {
+        // 1 December in Tokyo, then, hours later, 30 November in San Francisco.
+        val tokyo = outing(LocalDate.of(2026, 12, 1), hour = 0)
+        val home = outing(LocalDate.of(2026, 12, 1), hour = 20)
+            .copy(localEpochDay = LocalDate.of(2026, 11, 30).toEpochDay())
+        val before = outing(LocalDate.of(2026, 11, 28))
+
+        val list = YourOutings.of(listOf(before, tokyo, home), emptyList(), LocalDate.of(2026, 12, 2))
+
+        assertThat(list.all.map { it.month })
+            .containsExactly(YearMonth.of(2026, 12), YearMonth.of(2026, 11)).inOrder()
+    }
+
+    @Test
     fun `the outings come by month, newest first, and newest first within each`() {
         val march = outing(LocalDate.of(2026, 3, 14))
         val novemberEarly = outing(LocalDate.of(2026, 11, 2))

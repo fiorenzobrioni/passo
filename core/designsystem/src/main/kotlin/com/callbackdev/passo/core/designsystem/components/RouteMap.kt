@@ -79,6 +79,7 @@ class RouteBead(val at: GeoPoint, val label: String)
  * back. A touch on a bead names its kilometre and its pace. To TalkBack it is one sentence,
  * [contentDescription]: the splits under it are its words.
  *
+ * @param viewport how the reader has zoomed: a caller whose route grows keeps one across its shapes.
  * @param still for an image to share: no gesture, no button, the whole route.
  */
 @Composable
@@ -108,7 +109,7 @@ fun RouteMapView(
     val reduced = reducedMotion()
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
-    var touched by remember(shape) { mutableStateOf<Int?>(null) }
+    var touched by remember(viewport) { mutableStateOf<Int?>(null) }
     var mapSize by remember { mutableStateOf(Size.Zero) }
     // The gestures outlive a recomposition: they read the route and its beads as they are now.
     val currentShape by rememberUpdatedState(shape)

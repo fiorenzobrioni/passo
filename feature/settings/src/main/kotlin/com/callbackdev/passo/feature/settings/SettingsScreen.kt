@@ -1089,7 +1089,7 @@ private fun StepperDialog(
     onDismiss: () -> Unit,
     note: String? = null,
 ) {
-    var value by remember { mutableDoubleStateOf(scale.snap(initial)) }
+    var value by rememberSaveable { mutableDoubleStateOf(scale.snap(initial)) }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
@@ -1219,12 +1219,12 @@ private fun LengthDialog(
     learned: Double? = null,
     learnedInUse: Boolean = learned != null,
 ) {
-    var learnt by remember { mutableStateOf(learned != null && learnedInUse) }
-    var mine by remember { mutableStateOf(!learnt && own != null) }
-    var value by remember { mutableDoubleStateOf(scale.snap(own ?: estimate)) }
+    var learnt by rememberSaveable { mutableStateOf(learned != null && learnedInUse) }
+    var mine by rememberSaveable { mutableStateOf(!learnt && own != null) }
+    var value by rememberSaveable { mutableDoubleStateOf(scale.snap(own ?: estimate)) }
     // A length of the reader's own that the stepper was not moved from is saved as it is, not
     // rounded to the stepper's centimetre: a measured 72.6 cm stays 72.6.
-    var moved by remember { mutableStateOf(false) }
+    var moved by rememberSaveable { mutableStateOf(false) }
     val pick: (Double) -> Unit = {
         value = it
         moved = true

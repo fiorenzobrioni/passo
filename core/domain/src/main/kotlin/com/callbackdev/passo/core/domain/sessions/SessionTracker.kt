@@ -345,6 +345,35 @@ class SessionTracker(
     fun cutRoute(atMillis: Long) = cutLine(atMillis)
 
     /**
+     * The phone's clock may have been set back, to [nowMillis]: an outing whose last moments are
+     * still to come would see no time pass until the clock caught up with them. It goes on from
+     * now, with as long to its cap as it had, and the line of one with GPS is cut there. The
+     * network's own small corrections ([CLOCK_SLACK_MILLIS]) are not worth a cut. Returns whether
+     * the clock had moved under it.
+     */
+    fun clockSetTo(nowMillis: Long): Boolean {
+        val last = maxOf(session.lastEventAtMillis, session.lastStepAtMillis, session.pausedAtMillis ?: 0L)
+        val back = last - nowMillis
+        if (!session.live || back <= CLOCK_SLACK_MILLIS) return false
+        cutLine(nowMillis)
+        route?.clockSetBack()
+        // Its last metres may have reached the goal: the outing ended there, as at a pause.
+        val current = session
+        if (!current.live) return true
+        val cap = current.capMillis - back
+        session = current.copy(
+            lastEventAtMillis = minOf(current.lastEventAtMillis, nowMillis),
+            lastStepAtMillis = minOf(current.lastStepAtMillis, nowMillis),
+            pausedAtMillis = current.pausedAtMillis?.let { minOf(it, nowMillis) },
+            capAtMillis = cap,
+            capAskedForMillis = if (current.capAskedForMillis == current.capMillis) cap else current.capAskedForMillis,
+        )
+        window.clear()
+        windowFrom = nowMillis
+        return true
+    }
+
+    /**
      * What the last cut of the line crossed, as the metres it settled are told: a milestone, a
      * walk's place, the goal, which ends the outing there. Taken once.
      */
@@ -742,6 +771,9 @@ class SessionTracker(
     private companion object {
         const val MILLIS_PER_MINUTE = 60_000L
         const val METERS_PER_KM = 1_000.0
+
+        /** A clock back by less is the network setting it right: the outing catches up by itself. */
+        const val CLOCK_SLACK_MILLIS = 5_000L
     }
 }
 

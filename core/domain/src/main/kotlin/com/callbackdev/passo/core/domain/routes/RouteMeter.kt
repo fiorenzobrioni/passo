@@ -240,6 +240,14 @@ class RouteMeter(private val allowMock: Boolean = false) {
     }
 
     /**
+     * The phone's clock was set back: what comes next is timed before what was settled. The line
+     * is cut by the caller ([close]) first; this forgets how far the old clock had got.
+     */
+    fun clockSetBack() {
+        settledThroughMillis = Long.MIN_VALUE
+    }
+
+    /**
      * The pace of the last [PACE_METERS], in seconds in motion a kilometre; null before that
      * much has been walked.
      */
@@ -256,7 +264,9 @@ class RouteMeter(private val allowMock: Boolean = false) {
         var walked = 0.0
         var walkedSteps = 0.0
         var walkedEstimate = 0.0
-        val pending = ArrayList<RoutePoint>()
+        // The batch's points as they are found, in order: the measured ones stand only if its
+        // steps could have walked them, which is known at its end.
+        val drawn = ArrayList<Drawn>()
 
         while (fixes.isNotEmpty() && fixes.first().atMillis <= batch.toMillis) {
             val fix = fixes.removeFirst()
@@ -281,7 +291,7 @@ class RouteMeter(private val allowMock: Boolean = false) {
                 // The first fix of a stretch: what was walked before it is the steps'.
                 end == null -> {
                     out.add(carryMeters - carryCounted, measured = false, batch.cadence)
-                    place(fix, RoutePointKind.START, out.points)
+                    drawn += Drawn(place(fix, RoutePointKind.START))
                 }
 
                 // The far side of a hole the reader walked through: no fix for long, or steps
@@ -290,12 +300,12 @@ class RouteMeter(private val allowMock: Boolean = false) {
                     val line = Geodesy.meters(end, fix)
                     if (line <= walkable(carrySteps)) {
                         out.add(maxOf(line, carryMeters) - carryCounted, measured = false, batch.cadence)
-                        carried(end)?.let { out.points += it }
-                        place(fix, RoutePointKind.LAID, out.points)
+                        carried(end)?.let { drawn += Drawn(it) }
+                        drawn += Drawn(place(fix, RoutePointKind.LAID))
                     } else {
                         // Farther than those steps could take them: carried part of the way.
                         out.add(carryMeters - carryCounted, measured = false, batch.cadence)
-                        place(fix, RoutePointKind.START, out.points)
+                        drawn += Drawn(place(fix, RoutePointKind.START))
                     }
                 }
 
@@ -318,15 +328,15 @@ class RouteMeter(private val allowMock: Boolean = false) {
                         carrySteps * MAX_METERS_PER_STEP + (fix.accuracyMeters ?: 0f) + (end.accuracyMeters ?: 0f)
                     if (moved > reach) {
                         out.add(carryMeters - carryCounted, measured = false, batch.cadence)
-                        place(fix, RoutePointKind.START, out.points)
+                        drawn += Drawn(place(fix, RoutePointKind.START))
                     } else if (moved >= grain || slow) {
                         walked += moved
                         walkedSteps += carrySteps - tailSteps
                         walkedEstimate += carryMeters - tailMeters
-                        carried(end)?.let { pending += it }
+                        carried(end)?.let { drawn += Drawn(it, measured = true) }
                         anchor = fix
                         lastKept = fix
-                        pending += point(fix, RoutePointKind.MEASURED)
+                        drawn += Drawn(point(fix, RoutePointKind.MEASURED), measured = true)
                         // The steps after a late fix are still to measure, from it.
                         carrySteps = tailSteps
                         carryMeters = tailMeters
@@ -348,13 +358,16 @@ class RouteMeter(private val allowMock: Boolean = false) {
         if (walked > 0) {
             if (walked <= walkable(walkedSteps)) {
                 out.add(walked, measured = true, batch.cadence)
-                out.points += pending
+                drawn.mapTo(out.points) { it.point }
             } else {
                 // The fixes say more than those steps could cover: the reader was carried. The
                 // steps keep their own estimate, and the line starts anew where they are now.
                 out.add(walkedEstimate, measured = false, batch.cadence)
+                drawn.filter { !it.measured }.mapTo(out.points) { it.point }
                 anchor?.let { out.points += point(it, RoutePointKind.START) }
             }
+        } else {
+            drawn.mapTo(out.points) { it.point }
         }
         // A hole: no fix for long while the reader walks. The steps' estimate counts as it grows.
         val seen = lastFix
@@ -378,12 +391,12 @@ class RouteMeter(private val allowMock: Boolean = false) {
     /** Whether [fix] comes after too long with no fix for the stretch to it to count as measured. */
     private fun beyondHole(seen: Fix?, fix: Fix): Boolean = seen != null && fix.atMillis - seen.atMillis > HOLE_MILLIS
 
-    /** Moves the line's end to [fix], keeping it as a point: what was provisional is settled. */
-    private fun place(fix: Fix, kind: RoutePointKind, points: MutableList<RoutePoint>) {
+    /** Moves the line's end to [fix], and is the point to keep there: what was provisional is settled. */
+    private fun place(fix: Fix, kind: RoutePointKind): RoutePoint {
         anchor = fix
         lastKept = fix
-        points += point(fix, kind)
         clearCarry()
+        return point(fix, kind)
     }
 
     /**
@@ -513,6 +526,9 @@ class RouteMeter(private val allowMock: Boolean = false) {
 
         fun settlement() = RouteSettlement(stretches, points, samples, pieces)
     }
+
+    /** A point found in a batch; [measured] ones are drawn only where its steps could walk them. */
+    private class Drawn(val point: RoutePoint, val measured: Boolean = false)
 
     private companion object {
         const val MILLIS_PER_SECOND = 1_000L

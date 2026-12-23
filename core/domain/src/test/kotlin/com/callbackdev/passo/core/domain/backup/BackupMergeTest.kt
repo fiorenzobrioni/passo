@@ -7,6 +7,7 @@ import com.callbackdev.passo.core.domain.backup.BackupFixtures.minutes
 import com.callbackdev.passo.core.domain.backup.BackupFixtures.session
 import com.callbackdev.passo.core.domain.metrics.DaySummaries
 import com.callbackdev.passo.core.domain.metrics.MinuteChange
+import com.callbackdev.passo.core.domain.sessions.SessionPlans
 import com.callbackdev.passo.core.model.DailySummary
 import com.callbackdev.passo.core.model.MinuteSteps
 import com.callbackdev.passo.core.model.Profile
@@ -14,6 +15,7 @@ import com.callbackdev.passo.core.model.Route
 import com.callbackdev.passo.core.model.RoutePoint
 import com.callbackdev.passo.core.model.RoutePointKind
 import com.callbackdev.passo.core.model.SessionEnd
+import com.callbackdev.passo.core.model.SessionMarks
 import com.callbackdev.passo.core.model.SessionState
 import com.callbackdev.passo.core.model.UserSettings
 import com.google.common.truth.Truth.assertThat
@@ -193,6 +195,18 @@ class BackupMergeTest {
 
         assertThat(merge.matched).containsExactly(BackupFixtures.plan.id, 31L)
         assertThat(merge.toAdd).containsExactly(measured)
+    }
+
+    @Test
+    fun `an open outing with another mark is another plan, the reader's choice kept`() {
+        val preset = SessionPlans.OPEN_WALK.copy(id = 31)
+        val same = SessionPlans.OPEN_WALK.copy(id = 5)
+        val silent = SessionPlans.OPEN_WALK.copy(id = 6, marks = SessionMarks.NONE)
+
+        val merge = BackupMerge.plans(local = listOf(preset), incoming = listOf(same, silent))
+
+        assertThat(merge.matched).containsExactly(5L, 31L)
+        assertThat(merge.toAdd).containsExactly(silent)
     }
 
     @Test

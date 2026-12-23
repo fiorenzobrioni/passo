@@ -122,6 +122,7 @@
     <string name="glance_form_wide">A wide row: the day\'s sentence too, at the far edge.</string>
     <string name="glance_form_tall">Two rows and up: the ring at the top, then the steps, the sentence and the goal.</string>
     <string name="glance_form_panel">Wide and tall: the row on top, and under it the day hour by hour.</string>
+    <string name="glance_form_panel_week">Wide and tall: the row on top, and under it the last seven days.</string>
     <string name="words_form_line">One or two cells: today\'s steps and, where it fits, the goal. From three cells the day\'s sentence joins them.</string>
     <string name="words_form_row">One row: today\'s steps on the left, the day\'s sentence and the facts at the far edge.</string>
     <string name="words_form_stack">Narrow and tall: the steps large, the sentence and the goal under them. With more height, the day in figures.</string>

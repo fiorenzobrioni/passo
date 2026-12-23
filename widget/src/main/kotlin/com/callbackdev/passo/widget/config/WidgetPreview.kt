@@ -35,6 +35,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -48,6 +49,7 @@ import com.callbackdev.passo.widget.R
 import com.callbackdev.passo.widget.WidgetCornerRes
 import com.callbackdev.passo.widget.WidgetKind
 import com.callbackdev.passo.widget.WidgetModel
+import com.callbackdev.passo.widget.WidgetPanel
 import com.callbackdev.passo.widget.glance.GlanceForm
 import com.callbackdev.passo.widget.glance.GlanceWidgetContent
 import com.callbackdev.passo.widget.glance.glanceForm
@@ -87,23 +89,34 @@ internal fun placedWidgetSize(context: Context, appWidgetId: Int): DpSize? {
 }
 
 /** One sentence saying what a card of [kind] carries at [size], read off the same functions the card lays itself out with. */
-internal fun formNote(kind: WidgetKind, size: DpSize, showHours: Boolean, showSentence: Boolean = true): Int =
-    when (kind) {
-        WidgetKind.GLANCE -> when (glanceForm(size, showHours, sentence = showSentence)) {
-            GlanceForm.DOT -> R.string.glance_form_dot
-            GlanceForm.NARROW -> R.string.glance_form_narrow
-            GlanceForm.WIDE -> R.string.glance_form_wide
-            GlanceForm.TALL -> R.string.glance_form_tall
-            GlanceForm.PANEL -> R.string.glance_form_panel
-        }
+internal fun formNote(
+    kind: WidgetKind,
+    size: DpSize,
+    showHours: Boolean,
+    showSentence: Boolean = true,
+    fontScale: Float = 1f,
+    panel: WidgetPanel = WidgetPanel.HOURS,
+): Int = when (kind) {
+    WidgetKind.GLANCE -> when (glanceForm(size, showHours, fontScale, showSentence)) {
+        GlanceForm.DOT -> R.string.glance_form_dot
 
-        WidgetKind.WORDS -> when (wordsForm(size)) {
-            WordsForm.LINE -> R.string.words_form_line
-            WordsForm.ROW -> R.string.words_form_row
-            WordsForm.STACK -> R.string.words_form_stack
-            WordsForm.PANEL -> R.string.words_form_panel
-        }
+        GlanceForm.NARROW -> R.string.glance_form_narrow
+
+        GlanceForm.WIDE -> R.string.glance_form_wide
+
+        GlanceForm.TALL -> R.string.glance_form_tall
+
+        GlanceForm.PANEL ->
+            if (panel == WidgetPanel.WEEK) R.string.glance_form_panel_week else R.string.glance_form_panel
     }
+
+    WidgetKind.WORDS -> when (wordsForm(size)) {
+        WordsForm.LINE -> R.string.words_form_line
+        WordsForm.ROW -> R.string.words_form_row
+        WordsForm.STACK -> R.string.words_form_stack
+        WordsForm.PANEL -> R.string.words_form_panel
+    }
+}
 
 /**
  * The card as it will look, on a ground that stands in for a wallpaper, with the sizes it can
@@ -148,7 +161,16 @@ internal fun WidgetPreviewSection(kind: WidgetKind, model: WidgetModel?, placed:
         }
     }
     Text(
-        text = stringResource(formNote(kind, size, model?.look?.showHours ?: true, model?.look?.showSentence ?: true)),
+        text = stringResource(
+            formNote(
+                kind,
+                size,
+                showHours = model?.look?.showHours ?: true,
+                showSentence = model?.look?.showSentence ?: true,
+                fontScale = LocalDensity.current.fontScale,
+                panel = model?.look?.panel ?: WidgetPanel.HOURS,
+            ),
+        ),
         style = MaterialTheme.typography.bodyMedium,
         modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp),
     )

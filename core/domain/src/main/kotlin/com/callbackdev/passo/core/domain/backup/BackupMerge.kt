@@ -255,6 +255,8 @@ object BackupMerge {
         voice == other.voice &&
         // The same walk measured with GPS and without are two plans: the reader keeps both.
         gps == other.gps &&
+        // An open outing's signal on the way is its mark: «Each km» and «None» are two plans too.
+        (goalKind != SessionGoalKind.OPEN || marksInForce == other.marksInForce) &&
         (goalKind != SessionGoalKind.INTERVALS || intervals == other.intervals)
 }
 

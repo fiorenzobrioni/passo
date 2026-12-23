@@ -247,13 +247,16 @@ private fun MainPages(outings: OutingStarter, door: AppDoor?, onDoorOpened: () -
             // remembered, and nothing starts.
             val leave = {
                 outings.cancelled()
-                nav.goBack()
+                nav.close(GpsIntroKey)
             }
+            // Brought back with the pages after a stopped process, but not the outing it was asked
+            // for, which waited in memory: with nothing to start, it goes.
+            LaunchedEffect(Unit) { if (outings.waiting.value == null) nav.close(GpsIntroKey) }
             BackHandler(onBack = leave)
             GpsIntroScreen(
                 onContinue = { locationRequest.launch(Gps.PERMISSIONS) },
                 onNotNow = {
-                    nav.goBack()
+                    nav.close(GpsIntroKey)
                     scope.launch { outings.declined() }
                 },
                 onBack = leave,

@@ -1300,7 +1300,7 @@ This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written 
   secondo giro").
 
   **The review.** Every module read, its findings traced in the code; none seen on a phone.
-  Twenty-eight, in two rounds: the twelve that matter and the words now, the minor ones after.
+  Twenty-eight, in two rounds: the twelve that matter and the words here, the minor ones after.
 
   **Corrected**, each with a test unless it says otherwise:
   - **The sensor's flush** (§4.6, a new row): one that timed out was waited for by every later one,
@@ -1333,34 +1333,49 @@ This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written 
   **Test-only**: Room and DataStore, already the app's, on the test classpath of `:feature:onboarding`,
   `:feature:settings` and `:feature:sessions`, for their view models' tests.
 
-  **The second round, not started**: a box in Open.
+  **The second round**: the entry below.
+- **23 Dec 2026.** **The review's second round, the minor corrections** (owner, 23 Dec 2026, after the
+  first round's pull request, #91: "Poi puoi partire con la correzione dei bug minori").
+
+  **With a test**: the route's points of one batch in the order they were found (`RouteMeter`); an
+  open plan's mark, one of the things that tell two plans apart in an import; a goal of whole
+  quarter miles reading as them; the clock set back during an outing, which goes on from now, its
+  cap moved with it and its line cut (`SessionTracker.clockSetTo`; under five seconds it is the
+  network's own touch, and nothing is done); Your outings by the reader's day, then the start, so no
+  month comes twice; a city walk walked to its end saying so from every door, its voice still to be
+  chosen for the next; the goal met, which moves the evening reminder and no longer the weekly
+  summary; the note under a widget's preview, of the panel chosen and at the reader's text size.
+
+  **With none**, seen in the code only: Today after an import (`TrackingRepository.imported`); the
+  year's image drawn again after the phone is turned in the picker; the outing's map keeping its
+  zoom; the preview's seven days and the bars' ink in the widget's settings; a card's inks at a
+  change of theme; a paused outing's minutes (`cardClock`, by the minute while the card is shown);
+  the note of the step measured; the dialogs' values; the GPS page with no outing behind it; the
+  guide's first day of the week.
+
+  **Decided** (owner, 23 Dec 2026: "Si, aggiungila alla seconda PR"): **History follows the day.** Left
+  on the latest page, it is on today after midnight, and on the new week, month or year once one
+  begins; left on an earlier page, it stays there, since the reader went back to it. A page asked
+  for from outside (the weekly summary's week) is that page. Four tests, one of them the page
+  brought back on another day.
+
+  **Left as it is**: a clock set *forward* by more than a quarter of an hour ends an outing as a
+  stillness would, and «Resume» takes it back: from a step alone the two look the same.
 
 ### Open
 
-- [ ] **The review's second round** («Decided», 23 Dec 2026, «The whole code reviewed»), the minor
-  findings:
-  - `RouteMeter`: a hole or a jump inside one batch writes its point before those measured earlier
-    in the batch, and the line is drawn there and back;
-  - `BackupMerge.sameAs` ignores an open plan's `marks`; an import with steps of today shows on
-    Today only at the service's next write;
-  - Your year's «Save image» leaves an empty file if the phone is turned in the picker;
-  - a city walk walked to its end reads as not begun, unless opened from Your ways;
-  - in miles a goal of one mile reads «0.99 mi»;
-  - the clock set back during an outing stops its time in motion;
-  - an outing's map loses its zoom at each write of the route;
-  - the widget's settings: the preview ignores «The last 7 days» and the text size, the system bars
-    follow the phone's theme and not the app's;
-  - the weekly summary is skipped if something arms the alarms again between nine and its delivery;
-  - rare: a month twice in Your outings (a crash) after a date line; a card's inks at a change of
-    theme; a paused outing's time on its card; the «measured step» note after the step is changed;
-    a dialog's value lost to a rotation; the GPS page after a stopped process; the guide's first
-    day of the week.
-  For the owner: whether History, left on today, should follow the day at midnight.
+- [x] **The review's second round** («Decided», 23 Dec 2026, «The whole code reviewed»), the minor
+  findings. Done the same day («The review's second round, the minor corrections»).
 
 - [ ] **On a device (owner): the review's first round** («Decided», 23 Dec 2026): TalkBack on a
   switch in Settings; the outing editor turned with a change not saved; «Measure your step» left
   halfway and opened again; an outing's notification touched from another outing's page; the log
   after some days, for «flush timed out».
+
+- [ ] **On a device (owner): the review's second round** («Decided», 23 Dec 2026): the phone turned
+  in the picker while a page of the year is saved; an outing with GPS, its map zoomed while it
+  counts; a widget's settings on «The last 7 days», and with the app's theme other than the phone's;
+  a backup with today's steps brought in, and Today; History left on today overnight.
 
 - [x] **On a device (owner): a card's settings reaching the card** (archive 06, 1 Dec 2026, «A card's
   settings: carried out by the process»): a choice, then «Done» at once; a choice, then back;

@@ -27,6 +27,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
@@ -201,16 +202,7 @@ fun SessionCard(
     val container = if (reached) PassoTheme.colors.goalContainer else MaterialTheme.colorScheme.primaryContainer
     val mark = if (reached) PassoTheme.colors.goal else MaterialTheme.colorScheme.onPrimaryContainer
     val name = res.sessionName(session)
-    // An interval outing under way counts down its interval while the card is on screen: a
-    // ticker of the screen's own, which stops with it (PLANNING.md §9.4).
-    val ticking = session.intervals != null && session.state == SessionState.ACTIVE
-    val now by produceState(System.currentTimeMillis(), ticking, session) {
-        value = System.currentTimeMillis()
-        while (ticking) {
-            delay(COUNTDOWN_TICK_MILLIS - System.currentTimeMillis() % COUNTDOWN_TICK_MILLIS)
-            value = System.currentTimeMillis()
-        }
-    }
+    val now by cardClock(session)
     val sentence = res.sessionHeadline(session, format, now)
     val interval = session.intervalAt(now)
     val state = when (session.state) {
@@ -513,6 +505,28 @@ private fun GoalTrack(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.End,
             )
+        }
+    }
+}
+
+/**
+ * The time an outing's card is read at, as it passes while the card is on screen: by the second
+ * for an interval outing under way, which counts down its interval; by the minute for any other
+ * not yet over, whose pause or whose last minutes before the cap are told in minutes with no step
+ * to bring them. A ticker of the screen's own, which stops with it (PLANNING.md §9.4).
+ */
+@Composable
+fun cardClock(session: Session): State<Long> {
+    val tick = when {
+        session.state == SessionState.FINISHED -> null
+        session.intervals != null && session.state == SessionState.ACTIVE -> COUNTDOWN_TICK_MILLIS
+        else -> MILLIS_PER_MINUTE
+    }
+    return produceState(System.currentTimeMillis(), tick, session) {
+        value = System.currentTimeMillis()
+        while (tick != null) {
+            delay(tick - System.currentTimeMillis() % tick)
+            value = System.currentTimeMillis()
         }
     }
 }

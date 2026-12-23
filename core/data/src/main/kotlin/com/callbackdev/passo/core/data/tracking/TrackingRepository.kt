@@ -30,6 +30,9 @@ import com.callbackdev.passo.core.model.Session
 import com.callbackdev.passo.core.model.TrackerState
 import com.callbackdev.passo.core.model.UserSettings
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -69,6 +72,11 @@ constructor(
     // process that died would come back with holes in its splits. Lost with the process, so the
     // first batch after it writes them all.
     private var writtenLegs: Pair<Long, List<SessionLegEntity>>? = null
+
+    private val importedDays = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
+    /** A backup's days have just come in: whoever holds today's stored count reads it again. */
+    val imported: SharedFlow<Unit> = importedDays.asSharedFlow()
 
     suspend fun trackerState(): TrackerState? = dao.trackerState()?.let {
         TrackerState(
@@ -213,6 +221,7 @@ constructor(
             minutes = plan.minutes.map { MinuteStepsEntity(it.epochMinute, it.localEpochDay, it.steps) },
             summaries = plan.summaries.map { it.toEntity() },
         )
+        importedDays.tryEmit(Unit)
         plan
     }
 

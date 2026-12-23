@@ -119,6 +119,7 @@
     <string name="glance_form_wide">Una riga larga: anche la frase del giorno, al bordo opposto.</string>
     <string name="glance_form_tall">Due righe e più: l\'anello in alto, sotto i passi, la frase e l\'obiettivo.</string>
     <string name="glance_form_panel">Larga e alta: la riga in alto e sotto la giornata ora per ora.</string>
+    <string name="glance_form_panel_week">Larga e alta: la riga in alto e sotto gli ultimi sette giorni.</string>
     <string name="words_form_line">Una o due celle: i passi di oggi e, dove ci sta, l\'obiettivo. Da tre celle arriva anche la frase del giorno.</string>
     <string name="words_form_row">Una riga: i passi di oggi a sinistra, la frase del giorno e i fatti al bordo opposto.</string>
     <string name="words_form_stack">Stretta e alta: i passi in grande, sotto la frase e l\'obiettivo. Con più altezza, la giornata in cifre.</string>

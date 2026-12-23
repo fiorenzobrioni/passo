@@ -41,7 +41,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -78,6 +77,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.callbackdev.passo.core.designsystem.components.ClimbProfile
 import com.callbackdev.passo.core.designsystem.components.DayShareLine
 import com.callbackdev.passo.core.designsystem.components.IntervalBars
+import com.callbackdev.passo.core.designsystem.components.MapViewport
 import com.callbackdev.passo.core.designsystem.components.MetricTile
 import com.callbackdev.passo.core.designsystem.components.MinuteStrip
 import com.callbackdev.passo.core.designsystem.components.PlaceText
@@ -92,6 +92,7 @@ import com.callbackdev.passo.core.designsystem.components.StatStrip
 import com.callbackdev.passo.core.designsystem.components.StripStat
 import com.callbackdev.passo.core.designsystem.components.TilePair
 import com.callbackdev.passo.core.designsystem.components.WayMapView
+import com.callbackdev.passo.core.designsystem.components.cardClock
 import com.callbackdev.passo.core.designsystem.components.duration
 import com.callbackdev.passo.core.designsystem.components.minuteStripBars
 import com.callbackdev.passo.core.designsystem.format.annotated
@@ -341,7 +342,7 @@ private fun OutingPage(state: OutingUiState, format: MeasureFormatter, actions: 
         // with its way out, «Still walking?» before its cap.
         if (session.live) {
             item(key = "notices") {
-                val now by produceState(System.currentTimeMillis(), session) { value = System.currentTimeMillis() }
+                val now by cardClock(session)
                 Column(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.padding(horizontal = ScreenMargin),
@@ -367,6 +368,8 @@ private fun OutingPage(state: OutingUiState, format: MeasureFormatter, actions: 
                         units = format.units,
                         contentDescription = routeSpoken(route.shape, session, format, resources),
                         modifier = Modifier.fillMaxWidth(),
+                        // The route grows while the outing counts: the reader's zoom stays.
+                        viewport = remember(session.id) { MapViewport() },
                     )
                     // A dash is an estimate drawn among measures: said wherever there is one.
                     // Why the ground is plain is the guide's to say, once, not every page's.

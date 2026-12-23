@@ -32,12 +32,13 @@ class MeasureFormatter(private val locale: Locale, val units: UnitSystem) {
 
     /**
      * Kilometres or miles: two decimals under 10, one under 100, none above. The value is
-     * rounded down, so a goal distance is never shown as reached before it is.
+     * rounded down, so a goal distance is never shown as reached before it is; a goal in miles is
+     * kept in whole metres, and reads as the quarter mile it stands for ([miles]).
      */
     fun distance(meters: Double): Measure {
         val value = when (units) {
             UnitSystem.METRIC -> meters / METERS_PER_KM
-            UnitSystem.IMPERIAL -> UnitConversions.metersToMiles(meters)
+            UnitSystem.IMPERIAL -> miles(meters)
         }
         val decimals = when {
             abs(value) < 10 -> 2
@@ -68,6 +69,18 @@ class MeasureFormatter(private val locale: Locale, val units: UnitSystem) {
             Measure(integer(tens(UnitConversions.metersToYards(meters))), MeasureUnit.YARD)
 
         else -> distance(meters)
+    }
+
+    /**
+     * A mile kept as 1,609 m is 34 cm short of one, and rounded down would read «0.99 mi»: from the
+     * whole metre a quarter mile is kept as up to the quarter itself, it is the quarter. Never
+     * under that metre, where a goal of it is not reached yet.
+     */
+    private fun miles(meters: Double): Double {
+        val quarters = Math.round(meters / METERS_PER_QUARTER_MILE)
+        val quarter = quarters * METERS_PER_QUARTER_MILE
+        val stands = meters < quarter && meters >= Math.round(quarter)
+        return if (stands) quarters / QUARTERS else UnitConversions.metersToMiles(meters)
     }
 
     private fun tens(value: Double): Long = (Math.round(value / TENS) * TENS).toLong().coerceAtLeast(TENS.toLong())
@@ -149,6 +162,8 @@ class MeasureFormatter(private val locale: Locale, val units: UnitSystem) {
         const val METERS_PER_KM = 1_000.0
         const val CM_PER_METER = 100.0
         const val TENS = 10.0
+        const val QUARTERS = 4.0
+        const val METERS_PER_QUARTER_MILE = UnitConversions.METERS_PER_MILE / QUARTERS
         const val SECONDS_PER_MINUTE = 60L
         const val FEET_PER_METER = 3.280839895
     }

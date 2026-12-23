@@ -96,7 +96,13 @@ class YourOutings private constructor(
             val byId = routes.associateBy { it.sessionId }
             val kept = sessions.asSequence()
                 .filter { !it.live }
-                .sortedWith(compareByDescending<Session> { it.startedAtMillis }.thenByDescending { it.id })
+                // By the reader's own day first: over a date line, or with the clock set back, a
+                // later outing can be of an earlier day, and its month would come twice.
+                .sortedWith(
+                    compareByDescending<Session> { it.localEpochDay }
+                        .thenByDescending { it.startedAtMillis }
+                        .thenByDescending { it.id },
+                )
                 .map { session ->
                     val route = byId[session.id]?.takeIf {
                         it.sessionStartedAtMillis == session.startedAtMillis && it.pointCount >= MIN_POINTS
