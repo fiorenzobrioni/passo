@@ -15,6 +15,23 @@ All notable changes to Passo are documented here. The format follows
 - **The widgets' finishes without bands.** Glass had a greyish stripe a third of the way down, and
   every finish showed faint steps in its shading. The light now runs in one smooth curve and is
   painted at the card's own pixels.
+- **No steps lost at a power-off after a silent sensor.** A step sensor that once failed to answer
+  Passo was not asked again until the app restarted, so the last minutes before the phone was
+  turned off could be lost.
+- **Your year on foot, across New Year.** A way begun in one year and finished in the next now
+  gives each year the distance walked in it.
+- **Outings.** «The rest of the day» follows the day after midnight. The outing editor keeps your
+  changes when you turn the phone, and Save touched twice makes one outing. An outing taken back
+  after its longest time is not ended again at your next step. An outing's page opened over
+  another's is no longer blank.
+- **Your step.** «Measure your step» starts afresh each time you open it. The step that learns also
+  learns on phones that report steps one by one.
+- **First run.** A profile skipped, then gone back to and filled in, is kept.
+- **A route saved over a longer file** no longer keeps the old file's end.
+- **TalkBack says whether a switch is on.**
+- **Words.** The year's closing line speaks of the days counted, Insights no longer says «0% more»,
+  and in Italian the articles before a number («l'80%», «dall'8 dic») and the name of the
+  Storico page are right.
 
 ## [1.2.0] - 2026-12-09
 

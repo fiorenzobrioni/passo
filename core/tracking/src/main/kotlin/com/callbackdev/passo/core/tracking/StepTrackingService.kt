@@ -242,7 +242,7 @@ class StepTrackingService : Service() {
     // Today's steps drained from the ledger and being written: counted on screen until the
     // stored total is read back with them in it, so the number never dips during a write.
     private var inFlightToday = 0
-    private var pendingFlush: CompletableDeferred<Unit>? = null
+    private val sensorFlush = SharedFlush { sensorSource.requestFlush() }
     private var screenJob: Job? = null
     private var tickerJob: Job? = null
     private var notifyJob: Job? = null
@@ -509,10 +509,7 @@ class StepTrackingService : Service() {
                 }
             }
 
-            SensorReading.FlushCompleted -> {
-                pendingFlush?.complete(Unit)
-                pendingFlush = null
-            }
+            SensorReading.FlushCompleted -> sensorFlush.completed()
         }
     }
 
@@ -651,17 +648,7 @@ class StepTrackingService : Service() {
      * Asks the sensor for its batched events and waits until they have all been accounted,
      * for at most [FLUSH_TIMEOUT_MS]. Returns false on a timeout or if the sensor refused.
      */
-    private suspend fun flushSensor(): Boolean {
-        // A flush already in flight is shared: its completion covers this request too.
-        val done = pendingFlush ?: CompletableDeferred<Unit>().also { fresh ->
-            pendingFlush = fresh
-            if (!sensorSource.requestFlush()) {
-                pendingFlush = null
-                return false
-            }
-        }
-        return withTimeoutOrNull(FLUSH_TIMEOUT_MS) { done.await() } != null
-    }
+    private suspend fun flushSensor(): Boolean = sensorFlush.await(FLUSH_TIMEOUT_MS)
 
     // --- Screen, shutdown, time (PLANNING.md §4.2, §4.3) --------------------------------------
 

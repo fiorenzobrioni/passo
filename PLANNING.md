@@ -531,6 +531,7 @@ All wall-clock and time-zone logic is injected, so the algorithm can be fully un
 | A counter with no FIFO, handing steps over in clumps | Each clump laid back over the time it took at 110 spm, minute by minute: no false minute of running, the total exact. |
 | `ACTIVITY_RECOGNITION` revoked | The service stops. The UI, notification and widget show "Permission needed". |
 | No step counter sensor | The APK from GitHub installs on any device, so a blocking explanation screen is **required**. `uses-feature required=true` stays in the manifest for a future Play listing, where it filters these devices. |
+| A flush the sensor never answers | Forgotten when its wait gives up (1.5 s), so the next one asks the hardware again; two asked at once share one answer (`SharedFlush`). |
 | Counter float precision | Values are `Float`; convert with `toLong()`. Exact up to 2^24 steps per boot session, which is far beyond realistic use. |
 
 ---
@@ -1294,7 +1295,72 @@ This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written 
 
   **Not seen here**: a phone. A box in Open.
 
+- **23 Dec 2026.** **The whole code reviewed, and the first round of corrections** (owner, 23 Dec
+  2026: "Fai una review di tutto il codice dell'app", then "parti così e lascia i minori ad un
+  secondo giro").
+
+  **The review.** Every module read, its findings traced in the code; none seen on a phone.
+  Twenty-eight, in two rounds: the twelve that matter and the words now, the minor ones after.
+
+  **Corrected**, each with a test unless it says otherwise:
+  - **The sensor's flush** (§4.6, a new row): one that timed out was waited for by every later one,
+    the shutdown's included, since registering the sensor again drops the answers on their way.
+    `SharedFlush` forgets it. Found by reading; whether it ever happened, the log's «flush timed
+    out» would say.
+  - **Your year on foot**: a way finished in another year was read as already arrived at each
+    year's end, its whole length walked. Each year reads the journey as it stood that day.
+  - **«The rest of the day»** was of the day the Outings page was first opened: the view model lives
+    as long as the activity, and its day is now a flow.
+  - **The outing editor** (a rotation lost the draft) and **the step's calibration** (the draft of
+    the last visit came back, saved or not, on the wrong step): a draft is one visit's to the
+    page, kept with it (`rememberSaveable`) through a rotation and a stopped process. A second
+    touch on Save does nothing.
+  - **An outing taken back after its cap** has a new one (ADR 0016, decision 14, amended).
+  - **An outing's page over another's** was emptied by the one leaving.
+  - **The step that learns** took a batch in which the line had not moved a grain as the end of the
+    stretch, so a counter that reports one step at a time taught nothing. The run now waits for the
+    grain, no longer than a stroll takes to cross one.
+  - **The first run's profile**, skipped, gone back to and gone through, was not stored.
+  - **A file saved** (a GPX, a page of the year) is opened to be replaced, as the backup's was.
+  - **A switch's row** says whether it is on (`toggleable`).
+  - **The words**: six Italian texts said «Cronologia» for the Storico page; «conta finché la fermi»
+    said the opposite; the year's closing line spoke of half the year where it counts the days
+    counted; Insights said «0% more».
+  - **Italian articles before a number** («il 80%», «dal 8 dic»): some thirty-five texts, so one
+    rule (`elided()`, `Elision.kt`) and not a second string for each. The three that already had
+    their «elided» string keep it.
+
+  **Test-only**: Room and DataStore, already the app's, on the test classpath of `:feature:onboarding`,
+  `:feature:settings` and `:feature:sessions`, for their view models' tests.
+
+  **The second round, not started**: a box in Open.
+
 ### Open
+
+- [ ] **The review's second round** («Decided», 23 Dec 2026, «The whole code reviewed»), the minor
+  findings:
+  - `RouteMeter`: a hole or a jump inside one batch writes its point before those measured earlier
+    in the batch, and the line is drawn there and back;
+  - `BackupMerge.sameAs` ignores an open plan's `marks`; an import with steps of today shows on
+    Today only at the service's next write;
+  - Your year's «Save image» leaves an empty file if the phone is turned in the picker;
+  - a city walk walked to its end reads as not begun, unless opened from Your ways;
+  - in miles a goal of one mile reads «0.99 mi»;
+  - the clock set back during an outing stops its time in motion;
+  - an outing's map loses its zoom at each write of the route;
+  - the widget's settings: the preview ignores «The last 7 days» and the text size, the system bars
+    follow the phone's theme and not the app's;
+  - the weekly summary is skipped if something arms the alarms again between nine and its delivery;
+  - rare: a month twice in Your outings (a crash) after a date line; a card's inks at a change of
+    theme; a paused outing's time on its card; the «measured step» note after the step is changed;
+    a dialog's value lost to a rotation; the GPS page after a stopped process; the guide's first
+    day of the week.
+  For the owner: whether History, left on today, should follow the day at midnight.
+
+- [ ] **On a device (owner): the review's first round** («Decided», 23 Dec 2026): TalkBack on a
+  switch in Settings; the outing editor turned with a change not saved; «Measure your step» left
+  halfway and opened again; an outing's notification touched from another outing's page; the log
+  after some days, for «flush timed out».
 
 - [x] **On a device (owner): a card's settings reaching the card** (archive 06, 1 Dec 2026, «A card's
   settings: carried out by the process»): a choice, then «Done» at once; a choice, then back;

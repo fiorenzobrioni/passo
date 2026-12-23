@@ -333,9 +333,12 @@ to be proven on a device in Phase 15):
       receiver included.
     - **Unanswered, the outing ends at its cap and says so**, and for 15 minutes after it can be
       taken back with «Keep going», with the steps since, as an end by its goal or by stillness
-      can (`KEEP_GOING_MILLIS`). In an outing with GPS the receiver stays on through those 15
-      minutes, the reader being by definition still walking, so a route taken back has no hole;
-      then it stops and the points kept aside are dropped.
+      can (`KEEP_GOING_MILLIS`). *Amended 23 Dec 2026 (the review of the code):* an end by its
+      goal or by stillness taken back keeps its own cap, but one already past would end it again
+      at the next step, unasked: then the cap is four hours from the touch. In an outing with
+      GPS the receiver stays on through those 15 minutes, the reader being by definition still
+      walking, so a route taken back has no hole; then it stops and the points kept aside are
+      dropped.
       *Amended 18 Nov 2026 (owner):* the same holds after every end that can be taken back,
       not the cap's alone. The goal is crossed by a step and the end by stillness is noticed
       by one: there too the reader is walking, and an outing taken back ten minutes later

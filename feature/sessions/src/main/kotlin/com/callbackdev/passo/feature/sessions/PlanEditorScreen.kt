@@ -119,11 +119,17 @@ import com.callbackdev.passo.core.tracking.VoiceAvailability
 /** The outing editor for plan [planId] (null: a new one), with its draft in [viewModel]. */
 @Composable
 fun PlanEditorRoute(planId: Long?, onDone: () -> Unit, viewModel: PlanEditorViewModel = hiltViewModel()) {
-    LaunchedEffect(planId) { viewModel.open(planId) }
+    // Kept with this visit to the page: a rotation finds the draft where it was, a new visit starts
+    // from the stored plan.
+    var opened by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(planId) {
+        viewModel.open(planId, again = opened)
+        opened = true
+    }
     DisposableEffect(Unit) { onDispose { viewModel.close() } }
     val context = LocalContext.current
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val current = state?.takeIf { it.isNew == (planId == null) && (planId == null || it.original.id == planId) }
+    val current = state?.takeIf { it.edits(planId) }
     PlanEditorScreen(
         state = current,
         onBack = onDone,

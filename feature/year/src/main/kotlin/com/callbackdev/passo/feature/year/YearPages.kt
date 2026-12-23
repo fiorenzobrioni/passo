@@ -35,6 +35,7 @@ import com.callbackdev.passo.core.designsystem.format.clockTime
 import com.callbackdev.passo.core.designsystem.format.currentLocale
 import com.callbackdev.passo.core.designsystem.format.datePattern
 import com.callbackdev.passo.core.designsystem.format.dayRange
+import com.callbackdev.passo.core.designsystem.format.elided
 import com.callbackdev.passo.core.designsystem.format.sessionName
 import com.callbackdev.passo.core.designsystem.format.shortDate
 import com.callbackdev.passo.core.designsystem.format.text
@@ -94,7 +95,7 @@ internal fun yearEyebrow(review: YearInReview): String {
     }
     // The year is the title's: the day it was counted from is written without it.
     return if (review.begunLate) {
-        "$title · ${stringResource(R.string.year_since, shortDate(review.countedFrom).held())}"
+        "$title · ${stringResource(R.string.year_since, shortDate(review.countedFrom).held()).elided()}"
     } else {
         title
     }
@@ -247,8 +248,8 @@ internal fun pageWords(page: YearPage, review: YearInReview, format: MeasureForm
             unit = pluralStringResource(R.plurals.year_steps_a_day_unit, page.average),
             details = listOf(
                 when (page.trend) {
-                    Trend.UP -> stringResource(R.string.year_versus_detail_up, last, page.lastYear, change)
-                    Trend.DOWN -> stringResource(R.string.year_versus_detail_down, last, page.lastYear, change)
+                    Trend.UP -> stringResource(R.string.year_versus_detail_up, last, page.lastYear, change).elided()
+                    Trend.DOWN -> stringResource(R.string.year_versus_detail_down, last, page.lastYear, change).elided()
                     Trend.STEADY -> stringResource(R.string.year_versus_detail_steady, last, page.lastYear)
                 },
             ),

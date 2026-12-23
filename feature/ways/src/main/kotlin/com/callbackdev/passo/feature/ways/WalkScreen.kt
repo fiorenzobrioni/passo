@@ -46,6 +46,7 @@ import com.callbackdev.passo.core.designsystem.components.SessionCardActions
 import com.callbackdev.passo.core.designsystem.components.SettingsGroup
 import com.callbackdev.passo.core.designsystem.components.WayMapView
 import com.callbackdev.passo.core.designsystem.components.reveal
+import com.callbackdev.passo.core.designsystem.format.elided
 import com.callbackdev.passo.core.designsystem.format.rememberMeasureFormatter
 import com.callbackdev.passo.core.designsystem.format.unbrokenText
 import com.callbackdev.passo.core.designsystem.format.wayDetail
@@ -360,7 +361,7 @@ private fun Walked(
     val days = (end - journey.startEpochDay + 1).toInt()
     val length = format.distance(walk.way.lengthMeters.toDouble()).unbrokenText()
     val detail = if (days <= 1) {
-        stringResource(R.string.walk_walked_on, dayText(end, state.today), length)
+        stringResource(R.string.walk_walked_on, dayText(end, state.today), length).elided()
     } else {
         pluralStringResource(
             R.plurals.way_finished_detail,
@@ -369,7 +370,7 @@ private fun Walked(
             days,
             dayText(journey.startEpochDay, state.today),
             dayText(end, state.today),
-        )
+        ).elided()
     }
     Column(
         verticalArrangement = Arrangement.spacedBy(12.dp),

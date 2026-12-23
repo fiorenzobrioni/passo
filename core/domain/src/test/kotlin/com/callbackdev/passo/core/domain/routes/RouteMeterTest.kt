@@ -490,6 +490,33 @@ class RouteMeterTest {
     }
 
     @Test
+    fun `a counter that hands its steps over one by one teaches the same step`() {
+        for (batch in 1..2) {
+            val walk = Walk()
+
+            walk.go(180, batch = batch)
+            walk.close()
+
+            val sample = walk.samples.single()
+            assertThat(sample.steps).isIn(300..335)
+            assertThat(sample.meters / sample.steps).isWithin(0.02).of(1.4 / (110 / 60.0))
+        }
+    }
+
+    @Test
+    fun `steps that go nowhere end the stretch, however few at a time they come`() {
+        val walk = Walk()
+
+        walk.go(40, batch = 1)
+        walk.go(30, speed = 0.0, batch = 1)
+        walk.go(40, batch = 1)
+        walk.close()
+
+        // Neither side of the half minute on the spot is a minute long.
+        assertThat(walk.samples).isEmpty()
+    }
+
+    @Test
     fun `a change of cadence starts another sample`() {
         val walk = Walk()
 

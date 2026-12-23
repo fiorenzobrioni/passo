@@ -68,6 +68,7 @@ import com.callbackdev.passo.core.designsystem.components.SettingsGroup
 import com.callbackdev.passo.core.designsystem.components.StatusCard
 import com.callbackdev.passo.core.designsystem.components.StatusTone
 import com.callbackdev.passo.core.designsystem.components.ValueStepper
+import com.callbackdev.passo.core.designsystem.format.elided
 import com.callbackdev.passo.core.designsystem.format.rememberMeasureFormatter
 import com.callbackdev.passo.core.designsystem.format.text
 import com.callbackdev.passo.core.designsystem.icons.PassoIcons
@@ -104,7 +105,13 @@ fun CalibrationRoute(
     card: Boolean = false,
     viewModel: CalibrationViewModel = hiltViewModel(),
 ) {
-    LaunchedEffect(step, card) { viewModel.open(step, card) }
+    // Kept with this visit to the page: a rotation, or a process stopped mid-walk, finds the walk
+    // where it was; a new visit starts at the start line.
+    var opened by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(step, card) {
+        viewModel.open(step, card, again = opened)
+        opened = true
+    }
     // The counter is read only while the page is on screen (PLANNING.md §9).
     LifecycleStartEffect(Unit) {
         viewModel.onVisible()
@@ -760,8 +767,8 @@ private fun currentStep(step: CalibratedStep, profile: Profile, format: MeasureF
 @Composable
 private fun change(ratio: Double, format: MeasureFormatter): String = when {
     abs(ratio) < SAME_WITHIN -> stringResource(R.string.calibration_change_same)
-    ratio > 0 -> stringResource(R.string.calibration_change_longer, format.percent(ratio))
-    else -> stringResource(R.string.calibration_change_shorter, format.percent(-ratio))
+    ratio > 0 -> stringResource(R.string.calibration_change_longer, format.percent(ratio)).elided()
+    else -> stringResource(R.string.calibration_change_shorter, format.percent(-ratio)).elided()
 }
 
 /** Minutes and seconds, as a stopwatch reads: 1:32, 12:05. */

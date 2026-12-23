@@ -307,7 +307,7 @@ fun Resources.sessionHeadline(
                 SessionEnd.GOAL, SessionEnd.STOPPED -> R.string.session_headline_stopped
             },
             format.percent(headline.progress.coerceAtMost(1.0)),
-        )
+        ).elided(configuration.locales[0])
 
         SessionHeadline.OpenStarting -> getString(R.string.session_headline_open_starting)
 
@@ -453,6 +453,7 @@ fun Resources.sessionEstimates(session: Session, format: MeasureFormatter, openM
                 getString(R.string.session_from_steps, distance, energy)
             } else {
                 getString(R.string.session_partly_measured, distance, format.percent(share), energy)
+                    .elided(configuration.locales[0])
             }
         }
     }

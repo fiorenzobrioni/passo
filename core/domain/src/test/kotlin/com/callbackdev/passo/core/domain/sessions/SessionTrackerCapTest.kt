@@ -279,6 +279,22 @@ class SessionTrackerCapTest {
     }
 
     @Test
+    fun `taken back after its cap has passed, an outing ended by stillness is not ended again at the next step`() {
+        val tracker = tracker()
+        // Sat down to lunch forty minutes before the cap, up again five minutes after it.
+        tracker.walk(start, cap - 40 * MINUTE)
+        val back = cap + 5 * MINUTE
+        tracker.onSteps(back, 20)
+        assertThat(tracker.session.end).isEqualTo(SessionEnd.IDLE)
+
+        tracker.keepGoing(back + MINUTE)
+        tracker.walk(back + MINUTE, back + 10 * MINUTE)
+
+        assertThat(tracker.session.state).isEqualTo(SessionState.ACTIVE)
+        assertThat(tracker.session.capMillis).isEqualTo(back + MINUTE + CAP_EXTENSION_MILLIS)
+    }
+
+    @Test
     fun `the processor is let go at the outing's own cap, wherever keep going moved it`() {
         val walking = started().copy(lastStepAtMillis = cap - MINUTE)
         val moved = walking.copy(capAtMillis = cap + CAP_EXTENSION_MILLIS)

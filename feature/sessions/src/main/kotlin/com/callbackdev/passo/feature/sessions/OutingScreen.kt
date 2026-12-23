@@ -97,6 +97,7 @@ import com.callbackdev.passo.core.designsystem.components.minuteStripBars
 import com.callbackdev.passo.core.designsystem.format.annotated
 import com.callbackdev.passo.core.designsystem.format.clockRange
 import com.callbackdev.passo.core.designsystem.format.dayShareText
+import com.callbackdev.passo.core.designsystem.format.elided
 import com.callbackdev.passo.core.designsystem.format.format
 import com.callbackdev.passo.core.designsystem.format.longDate
 import com.callbackdev.passo.core.designsystem.format.minuteStripSpoken
@@ -176,7 +177,7 @@ fun OutingRoute(
     viewModel: OutingViewModel = hiltViewModel(),
 ) {
     LaunchedEffect(sessionId) { viewModel.open(sessionId) }
-    DisposableEffect(Unit) { onDispose { viewModel.close() } }
+    DisposableEffect(sessionId) { onDispose { viewModel.close(sessionId) } }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val current = state?.takeIf { it.session.id == sessionId }
     val context = LocalContext.current
@@ -517,7 +518,11 @@ private fun Numbers(session: Session, altitudes: AltitudeSource?, format: Measur
                 stringResource(R.string.outing_distance_estimated)
 
             DistanceKind.PARTLY_MEASURED ->
-                stringResource(R.string.outing_distance_partly, format.percent(session.stepsShare() ?: 1.0), stepsSaid)
+                stringResource(
+                    R.string.outing_distance_partly,
+                    format.percent(session.stepsShare() ?: 1.0),
+                    stepsSaid,
+                ).elided()
 
             DistanceKind.ESTIMATED -> stringResource(R.string.outing_distance_estimated)
         },

@@ -128,6 +128,11 @@ class RouteMeter(private val allowMock: Boolean = false) {
     private var cleanSlowest = 0
     private var cleanFastest = 0
 
+    // The time in motion of the batches the line has not moved in yet: a counter that hands its
+    // steps over one by one gives several to each grain of it. Their steps wait in the carry, and
+    // both join the run with the metres that measure them.
+    private var waitingMillis = 0L
+
     // The latest settled batches, back to [PACE_METERS]: the pace now.
     private val recent = ArrayDeque<Pair<Double, Long>>()
     private var recentMeters = 0.0
@@ -299,11 +304,11 @@ class RouteMeter(private val allowMock: Boolean = false) {
 
                 else -> {
                     val moved = Geodesy.meters(end, fix)
-                    val grain = maxOf(MIN_MOVE_METERS, ((fix.accuracyMeters ?: 0f) * ACCURACY_GRAIN).toDouble())
+                    val coarser = coarseness(fix)
+                    val grain = MIN_MOVE_METERS * coarser
                     // A slow reader's point: after the time a stroll takes to cross the grain,
                     // if they moved a third of it. Both grow with the grain, or a vaguer receiver
                     // would be given finer points by this door than by the grain's own.
-                    val coarser = grain / MIN_MOVE_METERS
                     val slow = fix.atMillis - end.atMillis >= SLOW_POINT_MILLIS * coarser &&
                         moved >= MIN_SLOW_MOVE_METERS * coarser
                     // As far as the steps since the line's end could reach, and the two fixes' own
@@ -339,7 +344,7 @@ class RouteMeter(private val allowMock: Boolean = false) {
         if (after > 0) tail.addLast(Span(cursor, batch.toMillis, batch.steps * after, batch.stepsMeters * after))
         settledThroughMillis = maxOf(settledThroughMillis, batch.toMillis)
 
-        var clean = walked > 0
+        var clean = true
         if (walked > 0) {
             if (walked <= walkable(walkedSteps)) {
                 out.add(walked, measured = true, batch.cadence)
@@ -413,6 +418,10 @@ class RouteMeter(private val allowMock: Boolean = false) {
         }
     }
 
+    /** How many times [MIN_MOVE_METERS] the line's grain is where [fix] stands: more, the vaguer it is. */
+    private fun coarseness(fix: Fix?): Double =
+        maxOf(1.0, (fix?.accuracyMeters ?: 0f) * ACCURACY_GRAIN / MIN_MOVE_METERS)
+
     /** The farthest so many steps can have taken the reader, with the room two fixes may add. */
     private fun walkable(steps: Double): Double = steps * MAX_METERS_PER_STEP + CARRIED_SLACK_METERS
 
@@ -425,6 +434,13 @@ class RouteMeter(private val allowMock: Boolean = false) {
         val steady = cleanSteps == 0.0 ||
             maxOf(cleanFastest, cadence) - minOf(cleanSlowest, cadence) <= SAMPLE_CADENCE_SPAN
         if (!steady) endSample(out)
+        if (walked <= 0) {
+            // No grain crossed yet: the run waits for it, no longer than a stroll takes to cross
+            // one. Steps that go nowhere for longer are not a stretch walked.
+            waitingMillis += batch.movingMillis
+            if (waitingMillis > SLOW_POINT_MILLIS * coarseness(lastFix)) endSample(out)
+            return
+        }
         if (cleanSteps == 0.0) {
             cleanSlowest = cadence
             cleanFastest = cadence
@@ -434,7 +450,8 @@ class RouteMeter(private val allowMock: Boolean = false) {
         }
         cleanSteps += walkedSteps
         cleanMeters += walked
-        cleanMovingMillis += batch.movingMillis
+        cleanMovingMillis += waitingMillis + batch.movingMillis
+        waitingMillis = 0L
         cleanCadenceSteps += cadence * walkedSteps
     }
 
@@ -452,6 +469,7 @@ class RouteMeter(private val allowMock: Boolean = false) {
         cleanMeters = 0.0
         cleanMovingMillis = 0L
         cleanCadenceSteps = 0.0
+        waitingMillis = 0L
     }
 
     private fun remember(meters: Double, movingMillis: Long) {

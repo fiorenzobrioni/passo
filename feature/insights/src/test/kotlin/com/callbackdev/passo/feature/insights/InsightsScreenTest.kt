@@ -116,6 +116,16 @@ class InsightsScreenTest {
     }
 
     @Test
+    fun `a week a hair above the one before is not said to be 0 percent more`() {
+        val lastWeek = today.minusDays(7).toEpochDay()
+        show(state(sample().mapValues { (day, it) -> it.copy(steps = if (day >= lastWeek) 8_050 else 8_000) }))
+
+        compose.onNodeWithTag(InsightsTags.LIST).performScrollToNode(hasTestTag(InsightsTags.AVERAGES))
+        compose.onNodeWithTag(InsightsTags.AVERAGES).assertIsDisplayed()
+        compose.onNodeWithText("than the 7", substring = true).assertDoesNotExist()
+    }
+
+    @Test
     fun `with no way under way, the door to the Ways closes the page`() {
         var opened = false
         show(state(), onOpenWays = { opened = true })

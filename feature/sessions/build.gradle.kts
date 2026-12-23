@@ -13,4 +13,7 @@ dependencies {
     // The notification permission, asked when the first outing starts without it.
     implementation(libs.androidx.activity.compose)
     testImplementation(libs.androidx.junit)
+    // The view models' tests run on a real in-memory database and settings file, as the data tests do.
+    testImplementation(libs.androidx.room.runtime)
+    testImplementation(libs.androidx.datastore.preferences)
 }

@@ -245,7 +245,7 @@ class PlanEditorScreenTest {
         compose.onNodeWithText("Nessuno").assertIsDisplayed()
         compose.onNodeWithText("Un obiettivo").assertIsDisplayed()
         compose.onNodeWithText("Intervalli").assertIsDisplayed()
-        compose.onNodeWithText("Nessun obiettivo: conta finché la fermi", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Nessun obiettivo: conta finché non la fermi", substring = true).assertIsDisplayed()
         compose.assertAccessible()
         snapshot("editor_open_it")
     }

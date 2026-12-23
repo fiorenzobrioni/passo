@@ -45,6 +45,7 @@ import com.callbackdev.passo.core.designsystem.components.StatusTone
 import com.callbackdev.passo.core.designsystem.components.SwitchRow
 import com.callbackdev.passo.core.designsystem.components.ValueRow
 import com.callbackdev.passo.core.designsystem.format.clockTime
+import com.callbackdev.passo.core.designsystem.format.elided
 import com.callbackdev.passo.core.designsystem.format.shortDateWithYear
 import com.callbackdev.passo.core.designsystem.icons.PassoIcons
 import com.callbackdev.passo.core.designsystem.theme.ScreenMargin
@@ -385,9 +386,9 @@ private fun ImportDialog(
                 val time = clockTime(written.hour * 60 + written.minute)
                 Text(
                     if (backup.appVersion.isNotEmpty()) {
-                        stringResource(R.string.data_preview_written, date, time, backup.appVersion)
+                        stringResource(R.string.data_preview_written, date, time, backup.appVersion).elided()
                     } else {
-                        stringResource(R.string.data_preview_written_unversioned, date, time)
+                        stringResource(R.string.data_preview_written_unversioned, date, time).elided()
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -411,7 +412,7 @@ private fun ImportDialog(
                                 R.string.data_preview_range,
                                 shortDateWithYear(LocalDate.ofEpochDay(first)),
                                 shortDateWithYear(LocalDate.ofEpochDay(last)),
-                            ),
+                            ).elided(),
                             style = MaterialTheme.typography.bodyMedium,
                         )
                     }
