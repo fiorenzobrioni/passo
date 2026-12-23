@@ -103,8 +103,10 @@ internal fun WalkPage(
     val format = rememberMeasureFormatter(state.units)
     val way = walk.way
     val live = walk.live?.takeIf { it.session.live }
-    // A finished journey opened from Your ways shows that one; otherwise the walk as it stands.
-    val view = opened?.takeIf { it.journey.state == WayJourneyState.FINISHED } ?: walk.current
+    // A finished journey opened from Your ways shows that one; otherwise the walk as it stands:
+    // under way, or walked to its end the last time.
+    val past = opened?.takeIf { it.journey.state == WayJourneyState.FINISHED }
+    val view = past ?: walk.current ?: walk.lastFinished
     val progress = view?.progress
     var again by rememberSaveable { mutableStateOf(false) }
     var leaving by rememberSaveable { mutableStateOf(false) }
@@ -179,7 +181,8 @@ internal fun WalkPage(
                 else -> NotBegun(state, walk, format, onStart = { start(false) })
             }
         }
-        if (live == null && view?.journey?.state != WayJourneyState.FINISHED) {
+        // Not on a journey of the past opened by itself: on any other, a walk can start from here.
+        if (live == null && past == null) {
             item(key = "voice") { VoiceChoice(state.walkVoice, state.voiceAvailability, actions) }
             // A walk always tells its places: on a phone its counter cannot wake, it keeps the
             // phone awake while it counts, said once, plainly (docs/adr/0013-interval-walks.md).

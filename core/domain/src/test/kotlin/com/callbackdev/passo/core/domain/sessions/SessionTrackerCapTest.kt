@@ -295,6 +295,24 @@ class SessionTrackerCapTest {
     }
 
     @Test
+    fun `the clock set back, the outing goes on from now, with as long to its cap as it had`() {
+        val tracker = tracker()
+        tracker.walk(start, start + 10 * MINUTE)
+        val moving = tracker.session.totals.movingMillis
+        val hourBack = start + 10 * MINUTE - 60 * MINUTE
+
+        assertThat(tracker.clockSetTo(hourBack)).isTrue()
+        tracker.walk(hourBack, hourBack + 10 * MINUTE)
+
+        assertThat(tracker.session.state).isEqualTo(SessionState.ACTIVE)
+        assertThat(tracker.session.totals.movingMillis - moving).isEqualTo(10 * MINUTE)
+        assertThat(tracker.session.capMillis).isEqualTo(cap - 60 * MINUTE)
+        // A clock that has not moved back under it changes nothing, nor does the network's touch.
+        assertThat(tracker.clockSetTo(hourBack + 11 * MINUTE)).isFalse()
+        assertThat(tracker.clockSetTo(hourBack + 10 * MINUTE - 200)).isFalse()
+    }
+
+    @Test
     fun `the processor is let go at the outing's own cap, wherever keep going moved it`() {
         val walking = started().copy(lastStepAtMillis = cap - MINUTE)
         val moved = walking.copy(capAtMillis = cap + CAP_EXTENSION_MILLIS)

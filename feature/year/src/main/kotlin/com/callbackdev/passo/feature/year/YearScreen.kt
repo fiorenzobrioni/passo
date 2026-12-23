@@ -43,6 +43,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -65,6 +66,7 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -148,13 +150,26 @@ private fun Pages(state: YearUiState, onBack: () -> Unit) {
     val saveFailed = stringResource(R.string.year_save_failed)
     val messages = remember { SnackbarHostState() }
     val chooser = stringResource(R.string.year_share_chooser)
+    suspend fun image(): Bitmap = YearImage.compose(
+        page = layer.toImageBitmap().asAndroidBitmap(),
+        ground = ground,
+        ink = ink,
+        signature = signature,
+    )
+
     var pendingSave by remember { mutableStateOf<Bitmap?>(null) }
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(PNG)) { uri: Uri? ->
-        val image = pendingSave
+        val kept = pendingSave
         pendingSave = null
-        if (uri != null && image != null) {
+        if (uri != null) {
             scope.launch {
-                val ok = YearImage.save(context, image, uri)
+                // The phone turned in the system's picker: this is a new page, whose image went
+                // with the old one. Drawn again, once the page is, or the file would stay empty.
+                val page = kept ?: run {
+                    while (layer.size == IntSize.Zero) withFrameNanos { }
+                    image()
+                }
+                val ok = YearImage.save(context, page, uri)
                 // Said on the page, where it can be read: a toast is gone before it is.
                 messages.showSnackbar(if (ok) saved else saveFailed)
             }
@@ -166,13 +181,6 @@ private fun Pages(state: YearUiState, onBack: () -> Unit) {
         if (target == pager.currentPage) return
         scope.launch { if (reduced) pager.scrollToPage(target) else pager.animateScrollToPage(target) }
     }
-
-    suspend fun image(): Bitmap = YearImage.compose(
-        page = layer.toImageBitmap().asAndroidBitmap(),
-        ground = ground,
-        ink = ink,
-        signature = signature,
-    )
 
     Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
         Column(Modifier.fillMaxSize()) {

@@ -7,11 +7,14 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.callbackdev.passo.core.data.settings.SettingsRepository
 import com.callbackdev.passo.core.designsystem.theme.PassoTheme
@@ -67,7 +70,7 @@ class WidgetConfigActivity : ComponentActivity() {
             var model by remember { mutableStateOf<WidgetModel?>(null) }
             LaunchedEffect(appWidgetId) {
                 look = looks.lookFor(appWidgetId)
-                model = runCatching { loader.load(appWidgetId) }.getOrNull()
+                model = runCatching { loader.load(appWidgetId, everyPanel = true) }.getOrNull()
             }
 
             fun save(next: WidgetLook) {
@@ -78,12 +81,21 @@ class WidgetConfigActivity : ComponentActivity() {
                 PassoWidgets.applyLook(applicationContext, appWidgetId, next)
             }
 
+            val dark = when (settings?.theme) {
+                ThemeMode.LIGHT -> false
+                ThemeMode.DARK -> true
+                ThemeMode.SYSTEM, null -> isSystemInDarkTheme()
+            }
+            // The bars' ink follows the applied theme, not the system's, as on the app's pages.
+            val view = LocalView.current
+            DisposableEffect(dark) {
+                val controller = WindowCompat.getInsetsController(window, view)
+                controller.isAppearanceLightStatusBars = !dark
+                controller.isAppearanceLightNavigationBars = !dark
+                onDispose { }
+            }
             PassoTheme(
-                darkTheme = when (settings?.theme) {
-                    ThemeMode.LIGHT -> false
-                    ThemeMode.DARK -> true
-                    ThemeMode.SYSTEM, null -> isSystemInDarkTheme()
-                },
+                darkTheme = dark,
                 dynamicColor = settings?.dynamicColor ?: false,
                 palette = settings?.palette ?: AppPalette.VIVID,
                 font = settings?.font ?: AppFont.GOOGLE_SANS,

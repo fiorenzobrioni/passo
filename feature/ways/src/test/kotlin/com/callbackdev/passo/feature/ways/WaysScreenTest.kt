@@ -1164,6 +1164,16 @@ class WaysScreenTest {
     }
 
     @Test
+    fun `a walk walked to its end says so from any door, and can be walked again`() {
+        showWay(WayId.MILAN_DUOMO_NAVIGLI)
+
+        compose.onNodeWithText("Walk it again").assertIsDisplayed()
+        // Its voice can still be chosen for the next time, and nothing here deletes the last.
+        compose.onNodeWithTag(WaysTags.PAGE).performScrollToNode(hasText("Stamps"))
+        compose.onNodeWithText("Delete", substring = true).assertDoesNotExist()
+    }
+
+    @Test
     fun `a way finished or left can be deleted from Your ways, after a warning`() {
         var deleted: Long? = null
         showWay(WayId.VIA_DEGLI_DEI, journeyId = WaysSamples.dei.id, actions = WayActions(delete = { deleted = it }))

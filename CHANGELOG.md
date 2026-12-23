@@ -29,6 +29,17 @@ All notable changes to Passo are documented here. The format follows
 - **First run.** A profile skipped, then gone back to and filled in, is kept.
 - **A route saved over a longer file** no longer keeps the old file's end.
 - **TalkBack says whether a switch is on.**
+- **An outing's route and card.** The map keeps your zoom while the route grows, a gap in the
+  satellites' signal is never drawn there and back, and a paused outing's minutes move.
+- **A clock set back during an outing** no longer stops its time.
+- **A city walk you have finished** says so wherever you open it from.
+- **Backups.** An open outing's own signal is kept, and today's steps show at once.
+- **History follows the day.** Left on today or this week, it moves on with it; left on an earlier
+  page, it stays there.
+- **Miles.** A goal of one mile reads «1.00 mi», not «0.99».
+- **Widget settings.** The preview shows the last seven days when you choose them.
+- **The weekly summary** is no longer skipped when you reach your goal just before it comes.
+- **A page of the year saved** while you turn the phone is no longer an empty file.
 - **Words.** The year's closing line speaks of the days counted, Insights no longer says «0% more»,
   and in Italian the articles before a number («l'80%», «dall'8 dic») and the name of the
   Storico page are right.

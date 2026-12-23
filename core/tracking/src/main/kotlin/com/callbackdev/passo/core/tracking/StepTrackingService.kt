@@ -471,6 +471,7 @@ class StepTrackingService : Service() {
             launch { pressureSource.readings.collect(::onPressureReading) }
             launch { preferencesSource.data.distinctUntilChanged().collect(::onPreferences) }
             launch { for (command in commands) onSessionCommand(command) }
+            launch { repository.imported.collect { onImported() } }
             persist()
             liveSteps.setServiceRunning(true)
             widgets.notify(WidgetEvent.TRACKING_STATE)
@@ -710,6 +711,14 @@ class StepTrackingService : Service() {
     private fun onTimeChanged(action: String) {
         scope.launch {
             ledger?.note(DiagnosticsEvent(System.currentTimeMillis(), DiagnosticsType.TIME_CHANGED, action))
+            // Set back, the clock would stand still for an outing until it caught up.
+            tracker?.let { outing ->
+                if (outing.clockSetTo(System.currentTimeMillis())) {
+                    sessionDirty = true
+                    onSessionSignals(outing.takeHeldSignals())
+                    publishSession()
+                }
+            }
             persist()
             if (interactive) notifyNow()
             // The date may have moved with the clock; the policy repaints only with the screen on.
@@ -919,6 +928,14 @@ class StepTrackingService : Service() {
         persistMutex.withLock { refreshStoredTodayLocked() }
         publishLive()
         return true
+    }
+
+    /** A backup brought in days, today's steps perhaps among them: the count shown takes them in. */
+    private suspend fun onImported() {
+        persistMutex.withLock { refreshStoredTodayLocked() }
+        publishLive()
+        if (interactive) notifyNow()
+        displayedToday()?.let { widgets.notify(WidgetEvent.STEPS, it) }
     }
 
     // --- Outings (PLANNING.md §11 Phase 10) ----------------------------------------------------

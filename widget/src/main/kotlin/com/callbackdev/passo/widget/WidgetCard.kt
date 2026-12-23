@@ -241,7 +241,10 @@ internal fun WidgetCard(
     content: @Composable (WidgetPalette) -> Unit,
 ) {
     val context = LocalContext.current
-    val palette = remember(model.look, dress) { widgetPalette(context, model.look, dress) }
+    // With the ground, on the theme as it is now: a card drawn across its change would keep the
+    // inks of the one before.
+    val night = isNight(context)
+    val palette = remember(model.look, dress, night) { widgetPalette(context, model.look, dress) }
     val tap = widgetTapIntent(context, model.state, model.session?.id)
     Box(
         modifier = GlanceModifier
@@ -250,7 +253,6 @@ internal fun WidgetCard(
             .cornerRadius(WidgetCornerRes)
             .then(if (tap != null) GlanceModifier.clickable(actionStartActivity(tap)) else GlanceModifier),
     ) {
-        val night = isNight(context)
         val ground = remember(model.look, dress, night) { widgetFinishedGround(model.look, dress, night) }
         if (ground == null) {
             Box(

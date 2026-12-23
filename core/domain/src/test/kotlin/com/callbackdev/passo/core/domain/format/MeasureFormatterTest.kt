@@ -13,6 +13,17 @@ class MeasureFormatterTest {
     private val imperial = MeasureFormatter(Locale.US, UnitSystem.IMPERIAL)
 
     @Test
+    fun `a goal of whole quarter miles, kept in metres, reads as them, and not before it is reached`() {
+        for (quarters in 1..104) {
+            val kept = Math.round(quarters * 402.336).toDouble()
+            val exact = imperial.distance(quarters * 402.336 + 0.001).number
+            assertThat(imperial.distance(kept).number).isEqualTo(exact)
+        }
+        assertThat(imperial.distance(1_609.0).number).isEqualTo("1.00")
+        assertThat(imperial.distance(1_608.9).number).isEqualTo("0.99")
+    }
+
+    @Test
     fun `steps are grouped the locale's way`() {
         assertThat(english.steps(8_420)).isEqualTo("8,420")
         assertThat(italian.steps(8_420)).isEqualTo("8.420")

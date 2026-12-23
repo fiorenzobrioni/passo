@@ -87,13 +87,26 @@ constructor(
         }
     }
 
-    /**
-     * Arms, moves or cancels both alarms for what the settings and today say now. The evening
-     * reminder wakes the phone, so it is not armed while its notification could not show (the
-     * app's notifications or the goals' channel off): a wake a day for nothing. It is armed again
-     * when they come back ([accessMayHaveChanged]). The weekly summary wakes nothing and stays.
-     */
+    /** Arms, moves or cancels both alarms for what the settings and today say now. */
     suspend fun reschedule() = scheduleLock.withLock {
+        armEveningReminder()
+        armWeeklySummary()
+    }
+
+    /**
+     * The evening reminder alone, for what moves nothing else (the goal met, the notifications
+     * turned off or on, its own firing). The weekly summary is due at nine and may come within the
+     * hour: armed again in between, it would be put off to the next week, and this one never told.
+     */
+    private suspend fun rescheduleReminder() = scheduleLock.withLock { armEveningReminder() }
+
+    /**
+     * The evening reminder wakes the phone, so it is not armed while its notification could not
+     * show (the app's notifications or the goals' channel off): a wake a day for nothing. It is
+     * armed again when they come back ([accessMayHaveChanged]). The weekly summary wakes nothing
+     * and stays.
+     */
+    private suspend fun armEveningReminder() {
         val settings = preferences.current().settings
         val zone = ZoneId.systemDefault()
         val now = Instant.now()
@@ -108,8 +121,13 @@ constructor(
         } else {
             alarms.cancelEveningReminder()
         }
+    }
+
+    private suspend fun armWeeklySummary() {
+        val settings = preferences.current().settings
         if (settings.weeklySummary) {
-            alarms.setWeeklySummary(GoalSchedule.nextWeeklySummary(now, zone, weekStart(settings)))
+            val next = GoalSchedule.nextWeeklySummary(Instant.now(), ZoneId.systemDefault(), weekStart(settings))
+            alarms.setWeeklySummary(next)
         } else {
             alarms.cancelWeeklySummary()
         }
@@ -121,7 +139,7 @@ constructor(
      * that changed anything since they were armed.
      */
     suspend fun accessMayHaveChanged() {
-        if (armedForAccess != mayNotify()) guarded("Arming the goal alarms") { reschedule() }
+        if (armedForAccess != mayNotify()) guarded("Arming the evening reminder") { rescheduleReminder() }
     }
 
     /**
@@ -144,7 +162,7 @@ constructor(
 
     internal suspend fun tellGoalReached(epochDay: Long) = guarded("Telling the goal reached") {
         if (!preferences.claimGoalNoticeDay(epochDay)) return@guarded
-        reschedule()
+        rescheduleReminder()
         // The steps the reminder asked for are walked: its numbers would now be wrong.
         notifications.cancel(GoalNotifications.ID_EVENING_REMINDER)
         val current = preferences.current()
@@ -164,7 +182,7 @@ constructor(
      * during an outing: the reader is already walking, and its "Walk now" would do nothing.
      */
     suspend fun eveningReminder(dueAt: Instant?) = guarded("The evening reminder") {
-        reschedule()
+        rescheduleReminder()
         val settings = preferences.current().settings
         if (!settings.eveningReminder || countingState(settings) != CountingState.COUNTING) return@guarded
         if (liveSession.current.value?.session?.live == true) return@guarded

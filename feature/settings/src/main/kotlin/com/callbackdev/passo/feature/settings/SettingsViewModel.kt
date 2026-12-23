@@ -9,6 +9,7 @@ import com.callbackdev.passo.core.domain.calibration.LearnedSteps
 import com.callbackdev.passo.core.domain.calibration.StepLearning
 import com.callbackdev.passo.core.model.LearnedStep
 import com.callbackdev.passo.core.model.Profile
+import com.callbackdev.passo.core.model.StepLengthMode
 import com.callbackdev.passo.core.model.UserSettings
 import com.callbackdev.passo.core.tracking.TrackingControl
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -63,7 +64,10 @@ constructor(
         learning.learning,
         stepUsed,
     ) { settings, profile, learnt, used ->
-        SettingsUiState(settings, profile, version, learnt, used)
+        // Said while it is so: another length chosen meanwhile, here or on the calibration's page,
+        // and the note would be of a step no longer in use.
+        val inUse = used && profile.stepLengthMode == StepLengthMode.LEARNED
+        SettingsUiState(settings, profile, version, learnt, inUse)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), null)
 
     fun updateSettings(transform: (UserSettings) -> UserSettings) {
@@ -84,6 +88,7 @@ constructor(
      * kept. Another length chosen puts a curve that counts away, as «Not now» does.
      */
     fun chooseWalking(own: Double?, keepLearned: Boolean) {
+        stepUsed.value = false
         viewModelScope.launch { learning.chooseLength { LearnedSteps.chooseWalking(it, own, keepLearned) } }
     }
 

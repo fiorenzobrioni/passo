@@ -1,6 +1,8 @@
 package com.callbackdev.passo.feature.history
 
 import android.graphics.Bitmap
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
@@ -18,6 +20,8 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
@@ -43,6 +47,7 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
+import java.time.LocalDate
 
 /** History's pages, drawn from sample months rather than a database (PLANNING.md §11 Phase 5). */
 @RunWith(AndroidJUnit4::class)
@@ -98,6 +103,92 @@ class HistoryScreenTest {
         compose.onNodeWithTag(HistoryTags.LATEST).performClick()
         compose.waitForIdle()
         compose.onNodeWithText("This week").assertIsDisplayed()
+    }
+
+    // --- A midnight under the page (owner, 23 Dec 2026) ------------------------------------------
+
+    /** The page at [scale], opened on the latest, with the day it is read on in the returned state. */
+    private fun showOn(scale: String): MutableState<LocalDate> {
+        val day = mutableStateOf(today)
+        compose.setContent {
+            PassoTheme {
+                HistoryScreen(
+                    state = HistorySamples.state().copy(today = day.value),
+                    dayDetail = { HistorySamples.detail(it) },
+                    onOpenSettings = {},
+                )
+            }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithText(scale).performClick()
+        compose.waitForIdle()
+        return day
+    }
+
+    @Test
+    fun `left on today, the page is the new day's after midnight`() {
+        val day = showOn("Day")
+        compose.onNodeWithText("Today").assertIsDisplayed()
+
+        day.value = today.plusDays(1)
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Today").assertIsDisplayed()
+        compose.onNodeWithText("Yesterday").assertDoesNotExist()
+    }
+
+    @Test
+    fun `left on this week, the page is the new week's once it begins, and not before`() {
+        val day = showOn("Week")
+        day.value = today.plusDays(1)
+        compose.waitForIdle()
+        compose.onNodeWithText("This week").assertIsDisplayed()
+
+        day.value = today.plusWeeks(1)
+        compose.waitForIdle()
+
+        compose.onNodeWithText("This week").assertIsDisplayed()
+        compose.onNodeWithText("Last week").assertDoesNotExist()
+    }
+
+    @Test
+    fun `left on an earlier day, the page stays on it`() {
+        val day = showOn("Day")
+        compose.onNodeWithContentDescription("Earlier").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription("Earlier").performClick()
+        compose.waitForIdle()
+
+        day.value = today.plusDays(1)
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Today").assertDoesNotExist()
+        compose.onNode(hasText("22", substring = true) and hasText("Sep", substring = true)).assertIsDisplayed()
+    }
+
+    @Test
+    fun `come back to the next day, a page left on today is on the new one`() {
+        val restoration = StateRestorationTester(compose)
+        var day = today
+        restoration.setContent {
+            PassoTheme {
+                HistoryScreen(
+                    state = HistorySamples.state().copy(today = day),
+                    dayDetail = { HistorySamples.detail(it) },
+                    onOpenSettings = {},
+                    target = null,
+                )
+            }
+        }
+        compose.onNodeWithText("Day").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Today").assertIsDisplayed()
+
+        day = today.plusDays(1)
+        restoration.emulateSavedInstanceStateRestore()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Today").assertIsDisplayed()
     }
 
     @Test

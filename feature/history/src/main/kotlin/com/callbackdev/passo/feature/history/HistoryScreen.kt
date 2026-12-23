@@ -72,6 +72,7 @@ import com.callbackdev.passo.core.domain.history.Period
 import com.callbackdev.passo.core.domain.history.PeriodOverview
 import com.callbackdev.passo.core.domain.history.PeriodPages
 import com.callbackdev.passo.core.domain.history.PeriodScale
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
@@ -112,6 +113,9 @@ fun HistoryRoute(
  * scale is a segmented choice; the period's name sits between the arrows. A bar opens the
  * period under it, so the charts are also the way down.
  *
+ * Left on the latest page, it follows the day: today at midnight, this week when one begins. Left
+ * on an earlier one, it stays there: the reader went back to it.
+ *
  * @param state null until the first read: nothing is drawn rather than an empty history.
  * @param dayDetail one day in detail, null while it is being read.
  */
@@ -131,8 +135,13 @@ fun HistoryScreen(
     // The day the reader is looking at: it survives a change of scale, so a week opens on
     // the month that holds it and a day on that day.
     var anchorDay by rememberSaveable { mutableLongStateOf(Long.MIN_VALUE) }
+    // The last day this page was seen on: a later one means a midnight has passed under it.
+    var seenDay by rememberSaveable { mutableLongStateOf(Long.MIN_VALUE) }
     LaunchedEffect(target) {
         if (target != null) {
+            // Asked for a day of its own (the weekly summary, on the first morning of a week): that,
+            // and not the new day.
+            seenDay = LocalDate.now().toEpochDay()
             scale = target.scale
             anchorDay = target.date.toEpochDay()
             onTargetShown()
@@ -158,14 +167,25 @@ fun HistoryScreen(
                     // The anchor follows the pages: on a new period, its most recent day.
                     val currentAnchor by rememberUpdatedState(anchor)
                     val currentPages by rememberUpdatedState(pages)
+                    val currentToday by rememberUpdatedState(today)
+                    // Kept as it was when the page last settled: a new day adds a page after it.
+                    var onLatest by rememberSaveable { mutableStateOf(pager.currentPage == count - 1) }
+                    LaunchedEffect(today) {
+                        val day = today.toEpochDay()
+                        val turned = seenDay != Long.MIN_VALUE && day > seenDay
+                        if (day > seenDay) seenDay = day
+                        if (turned && onLatest && pager.currentPage != count - 1) anchorDay = Long.MIN_VALUE
+                    }
                     LaunchedEffect(pager) {
-                        snapshotFlow { pager.settledPage }.collect { page ->
+                        // Not the page it opens on, which is the anchor's already.
+                        snapshotFlow { pager.settledPage }.drop(1).collect { page ->
+                            onLatest = page == currentPages.count - 1
                             val period = currentPages.periodAt(page)
-                            if (currentAnchor !in period) anchorDay = minOf(period.end, today).toEpochDay()
+                            if (currentAnchor !in period) anchorDay = minOf(period.end, currentToday).toEpochDay()
                         }
                     }
-                    // A request from elsewhere (a bar, Insights) moves the pager to it.
-                    LaunchedEffect(anchorDay) {
+                    // A request from elsewhere (a bar, Insights), or a new day, moves the pager to it.
+                    LaunchedEffect(anchorDay, today) {
                         val page = pages.pageOf(anchor)
                         if (page != pager.currentPage) pager.scrollToPage(page)
                     }

@@ -517,6 +517,19 @@ class RouteMeterTest {
     }
 
     @Test
+    fun `a hole inside one batch is drawn where it was, the line never going back`() {
+        val walk = Walk()
+
+        walk.go(110, batch = 90)
+        walk.go(40, fixes = false, batch = 90)
+        walk.go(120, batch = 90)
+        walk.close()
+
+        assertThat(walk.points.map { it.epochSecond }).isInOrder()
+        assertThat(walk.points.map { it.kind }).contains(RoutePointKind.LAID)
+    }
+
+    @Test
     fun `a change of cadence starts another sample`() {
         val walk = Walk()
 
