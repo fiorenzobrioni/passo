@@ -37,6 +37,7 @@ All notable changes to Passo are documented here. The format follows
 - **History follows the day.** Left on today or this week, it moves on with it; left on an earlier
   page, it stays there.
 - **Miles.** A goal of one mile reads «1.00 mi», not «0.99».
+- **A shortcut to an outing you deleted**, still on the home screen, says so when touched.
 - **Widget settings.** The preview shows the last seven days when you choose them.
 - **The weekly summary** is no longer skipped when you reach your goal just before it comes.
 - **A page of the year saved** while you turn the phone is no longer an empty file.

@@ -56,12 +56,13 @@ constructor(
 
     /**
      * Starts the outing of plan [planId], or, when its permission must be asked first, leaves it
-     * in [waiting]. Returns false only when the start could not be sent at all.
+     * in [waiting]. Returns false when the start could not be sent at all, or the plan is gone (a
+     * shortcut pinned to the home screen outlives it): nothing is asked, and nothing ends for it.
      */
     suspend fun start(planId: Long): Boolean {
-        val plan = sessions.plan(planId)
+        val plan = sessions.plan(planId) ?: return false
         val step = GpsStart.step(
-            planAsksGps = plan?.gps == true,
+            planAsksGps = plan.gps,
             readiness = Gps.readiness(context),
             answer = preferences.gpsAnswer(),
         )

@@ -228,4 +228,7 @@
     <string name="spoken_mark_distance_about">Circa %1$s, in %2$s.</string>
     <!-- «20 minuti, 2.300 passi.» -->
     <string name="spoken_mark_time">%1$s, %2$s.</string>
+
+    <!-- Lo dice il launcher se si tocca una scorciatoia fissata di un’uscita che non c’è più. -->
+    <string name="shortcut_deleted">Questa uscita è stata eliminata</string>
 </resources>
