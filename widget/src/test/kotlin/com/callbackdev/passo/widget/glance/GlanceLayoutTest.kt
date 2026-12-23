@@ -122,6 +122,19 @@ class GlanceLayoutTest {
     }
 
     @Test
+    fun `a card narrower than the circle's floor is the ring alone, and the circle keeps its floor`() {
+        // Under 72 dp the width inside the insets is under the floor.
+        listOf(40.dp, 57.dp, 71.dp, 72.dp).forEach { w ->
+            listOf(40.dp, 85.dp, 189.dp, 397.dp).forEach { h ->
+                val size = DpSize(w, h)
+                assertThat(glanceForm(size, showHours = true)).isEqualTo(GlanceForm.DOT)
+                assertThat(tallCircle(size, 1f)).isEqualTo(TallRingMin)
+                assertThat(tallPlan(size, 1f, fiveDigits, sentenceLines = 2).ring).isEqualTo(TallRingMin)
+            }
+        }
+    }
+
+    @Test
     fun `the tall ring is one size through the day, at every size`() {
         // A sentence over two lines, over one, none at the moment: one ring. Before, a shorter
         // sentence grew it (to 73.75 dp on a two by two, 95 with none).
