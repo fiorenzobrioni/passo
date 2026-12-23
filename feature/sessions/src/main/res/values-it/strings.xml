@@ -157,7 +157,7 @@
 
     <!-- L’uscita aperta (Fase 21): «Nessuno» nel Tipo dell’editor. -->
     <string name="editor_kind_open">Nessuno</string>
-    <string name="editor_open_about">Nessun obiettivo: conta finché la fermi, e finisce da sola al tuo ultimo passo se te ne dimentichi.</string>
+    <string name="editor_open_about">Nessun obiettivo: conta finché non la fermi, e finisce da sola al tuo ultimo passo se te ne dimentichi.</string>
     <string name="editor_open_signals_note">Un segnale lungo la strada, se lo vuoi: un’uscita senza obiettivo non ha una metà. Se si chiude da sola dopo una lunga sosta, o sta per farlo dopo dodici ore, te lo dice.</string>
     <!-- I segni dell’uscita aperta (Fase 21.2): una riga segmentata, quindi etichette brevi. -->
     <string name="editor_marks_km">A ogni km</string>

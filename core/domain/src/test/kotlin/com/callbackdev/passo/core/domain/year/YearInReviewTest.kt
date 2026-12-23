@@ -226,6 +226,38 @@ class YearInReviewTest {
     }
 
     @Test
+    fun `a way begun one year and finished the next gives each year its own share`() {
+        // 3 km a day from 1 December 2025: the end of its 123 km comes in January 2026.
+        val begun = LocalDate.of(2025, 12, 1)
+        val recorded = days(LocalDate.of(2025, 1, 1), LocalDate.of(2026, 12, 31)) {
+            if (it.isBefore(begun)) 10_000 else 4_000
+        }
+        val length = Ways.of(WayId.VIA_DEGLI_DEI).lengthMeters.toDouble()
+        val inDecember = 31 * 3_000.0
+        val ended = begun.plusDays(kotlin.math.ceil(length / 3_000.0).toLong() - 1)
+        assertThat(ended.year).isEqualTo(2026)
+        val journey = WayJourney(
+            id = 1,
+            way = WayId.VIA_DEGLI_DEI,
+            startEpochDay = begun.toEpochDay(),
+            startedAtMillis = 0,
+            state = WayJourneyState.FINISHED,
+            endedEpochDay = ended.toEpochDay(),
+            toldMeters = length.toInt(),
+        )
+
+        fun wayIn(year: Int) = checkNotNull(
+            checkNotNull(review(year, LocalDate.of(2026, 12, 31), recorded, journeys = listOf(journey)))
+                .page<YearPage.Ways>(),
+        ).ways.single()
+
+        assertThat(wayIn(2025).meters).isWithin(0.1).of(inDecember)
+        assertThat(wayIn(2025).arrived).isFalse()
+        assertThat(wayIn(2026).meters).isWithin(0.1).of(length - inDecember)
+        assertThat(wayIn(2026).arrived).isTrue()
+    }
+
+    @Test
     fun `the cities walked are named`() {
         val recorded = days(LocalDate.of(2025, 1, 1), LocalDate.of(2025, 12, 31)) { 6_000 }
         val walk = checkNotNull(

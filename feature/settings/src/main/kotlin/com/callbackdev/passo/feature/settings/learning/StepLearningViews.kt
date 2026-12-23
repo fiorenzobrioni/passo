@@ -25,6 +25,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.callbackdev.passo.core.designsystem.components.StepCurveChart
+import com.callbackdev.passo.core.designsystem.format.elided
 import com.callbackdev.passo.core.designsystem.format.format
 import com.callbackdev.passo.core.designsystem.format.text
 import com.callbackdev.passo.core.designsystem.format.unbrokenText
@@ -64,8 +65,16 @@ fun StepProposalCard(
     val before = format.stepLength(offer.lengthInUse).unbrokenText()
     val sentence = when {
         abs(offer.share) < SAME_WITHIN -> stringResource(R.string.learning_same, learnt, now, before)
-        offer.share > 0 -> stringResource(R.string.learning_longer, learnt, now, before, format.percent(offer.share))
-        else -> stringResource(R.string.learning_shorter, learnt, now, before, format.percent(-offer.share))
+
+        offer.share > 0 -> stringResource(
+            R.string.learning_longer,
+            learnt,
+            now,
+            before,
+            format.percent(offer.share),
+        ).elided()
+
+        else -> stringResource(R.string.learning_shorter, learnt, now, before, format.percent(-offer.share)).elided()
     }
     val inUseName = inUseName(profile)
     // The scale's top number carries the unit, as a chart's axis says what it counts in.

@@ -43,6 +43,7 @@ import com.callbackdev.passo.core.designsystem.components.GroupDivider
 import com.callbackdev.passo.core.designsystem.components.PlaceText
 import com.callbackdev.passo.core.designsystem.components.SettingsGroup
 import com.callbackdev.passo.core.designsystem.components.WayMapView
+import com.callbackdev.passo.core.designsystem.format.elided
 import com.callbackdev.passo.core.designsystem.format.rememberMeasureFormatter
 import com.callbackdev.passo.core.designsystem.format.shortDate
 import com.callbackdev.passo.core.designsystem.format.unbrokenText
@@ -375,7 +376,7 @@ internal fun WalkRow(walk: WalkView, state: WaysUiState, format: MeasureFormatte
         walk.lastFinished != null -> stringResource(
             R.string.ways_row_walk_walked,
             dayText(walk.lastFinished.journey.endedEpochDay ?: state.today.toEpochDay(), state.today),
-        )
+        ).elided()
 
         else -> null
     }
@@ -492,12 +493,12 @@ private fun PastRow(view: JourneyView, state: WaysUiState, format: MeasureFormat
     val line = if (journey.state == WayJourneyState.FINISHED) {
         // A city walked in a day is walked "on" it, not "from" it "to" it.
         if (start == end) {
-            stringResource(R.string.ways_row_walk_walked, end)
+            stringResource(R.string.ways_row_walk_walked, end).elided()
         } else {
-            stringResource(R.string.ways_row_walked, start, end)
+            stringResource(R.string.ways_row_walked, start, end).elided()
         }
     } else {
-        stringResource(R.string.ways_row_left, end, wayProgressText(view.progress, format))
+        stringResource(R.string.ways_row_left, end, wayProgressText(view.progress, format)).elided()
     }
     Row(
         verticalAlignment = Alignment.CenterVertically,

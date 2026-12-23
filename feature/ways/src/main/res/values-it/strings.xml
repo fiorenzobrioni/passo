@@ -12,7 +12,7 @@
     <string name="ways_row_pace">%1$s al tuo ritmo</string>
     <string name="ways_row_walked">Percorso dal %1$s al %2$s</string>
     <string name="ways_row_left">Lasciato il %1$s, %2$s</string>
-    <string name="ways_footer">Le distanze sono stime, dai tuoi passi e dalla tua falcata: misurare il passo le rende più vere. Un giorno conta come Passo l’ha registrato, così Cronologia, Andamento e il tuo cammino sono sempre d’accordo.</string>
+    <string name="ways_footer">Le distanze sono stime, dai tuoi passi e dalla tua falcata: misurare il passo le rende più vere. Un giorno conta come Passo l’ha registrato, così lo Storico, Andamento e il tuo cammino sono sempre d’accordo.</string>
     <string name="ways_credit">Cammini e passeggiate tracciati da OpenStreetMap, © OpenStreetMap contributors (ODbL); le passeggiate instradate con BRouter. Confini e città dei cammini e terre dei continenti: Natural Earth.</string>
 
     <!-- La pagina di un cammino -->
@@ -51,9 +51,9 @@
     <string name="way_leave_body_empty">Non ne hai ancora percorso nulla: non resterà nei tuoi cammini. Potrai poi iniziarne un altro, o di nuovo questo.</string>
     <string name="way_delete">Elimina dai tuoi cammini</string>
     <string name="way_delete_title">Eliminare questo cammino?</string>
-    <string name="way_delete_body">Esce dai tuoi cammini per sempre, con i suoi timbri. I tuoi giorni e la loro distanza restano come sono in Cronologia.</string>
+    <string name="way_delete_body">Esce dai tuoi cammini per sempre, con i suoi timbri. I tuoi giorni e la loro distanza restano come sono nello Storico.</string>
     <string name="walk_delete_title">Eliminare questa passeggiata?</string>
-    <string name="walk_delete_body">Esce dai tuoi cammini per sempre, con i suoi timbri. Le sue uscite restano in Cronologia.</string>
+    <string name="walk_delete_body">Esce dai tuoi cammini per sempre, con i suoi timbri. Le sue uscite restano nello Storico.</string>
     <string name="way_delete_confirm">Elimina</string>
     <string name="way_cancel">Annulla</string>
 
@@ -102,10 +102,10 @@
     <string name="walk_continue">Riprendi da %1$s</string>
     <string name="walk_again">Ricomincia</string>
     <string name="walk_again_title">Ricominciare dall’inizio?</string>
-    <string name="walk_again_body">La passeggiata riparte da %1$s. Le uscite fatte finora restano in Cronologia.</string>
+    <string name="walk_again_body">La passeggiata riparte da %1$s. Le uscite fatte finora restano nello Storico.</string>
     <string name="walk_leave">Lascia questa passeggiata</string>
     <string name="walk_leave_title">Lasciare questa passeggiata?</string>
-    <string name="walk_leave_body">La passeggiata torna alla partenza, e i suoi timbri con lei. Le uscite fatte restano in Cronologia, e potrai ricominciarla un altro giorno.</string>
+    <string name="walk_leave_body">La passeggiata torna alla partenza, e i suoi timbri con lei. Le uscite fatte restano nello Storico, e potrai ricominciarla un altro giorno.</string>
     <string name="walk_busy">C’è un’uscita in corso: terminala per iniziare questa passeggiata.</string>
     <string name="walk_paused">Il conteggio è in pausa: riattivalo nelle Impostazioni per camminare.</string>
     <string name="walk_permission">Passo ha bisogno del permesso per l’attività fisica per contare questa passeggiata.</string>

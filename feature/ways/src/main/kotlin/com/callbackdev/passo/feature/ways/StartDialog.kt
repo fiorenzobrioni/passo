@@ -32,6 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.callbackdev.passo.core.designsystem.components.PlaceText
+import com.callbackdev.passo.core.designsystem.format.elided
 import com.callbackdev.passo.core.designsystem.format.rememberMeasureFormatter
 import com.callbackdev.passo.core.designsystem.format.unbrokenText
 import com.callbackdev.passo.core.designsystem.ways.placeNameRes
@@ -91,7 +92,7 @@ internal fun StartDialog(
                             WayStartChoice.FIRST_DAY -> stringResource(R.string.way_start_first)
 
                             WayStartChoice.CHOSEN -> chosen?.let {
-                                stringResource(R.string.way_start_chosen_day, dateText(it, today))
+                                stringResource(R.string.way_start_chosen_day, dateText(it, today)).elided()
                             } ?: stringResource(R.string.way_start_chosen)
                         }
                         ChoiceRow(

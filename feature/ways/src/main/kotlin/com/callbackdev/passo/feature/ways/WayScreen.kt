@@ -63,6 +63,7 @@ import com.callbackdev.passo.core.designsystem.components.SettingsGroup
 import com.callbackdev.passo.core.designsystem.components.WayMapView
 import com.callbackdev.passo.core.designsystem.components.WayStamp
 import com.callbackdev.passo.core.designsystem.components.stampSeed
+import com.callbackdev.passo.core.designsystem.format.elided
 import com.callbackdev.passo.core.designsystem.format.rememberMeasureFormatter
 import com.callbackdev.passo.core.designsystem.format.shortDate
 import com.callbackdev.passo.core.designsystem.format.shortDateWithYear
@@ -428,7 +429,7 @@ private fun Standing(state: WaysUiState, view: JourneyView, format: MeasureForma
                 days,
                 start,
                 dayText(end, state.today),
-            )
+            ).elided()
         }
 
         journey.state == WayJourneyState.LEFT -> stringResource(
@@ -436,7 +437,7 @@ private fun Standing(state: WaysUiState, view: JourneyView, format: MeasureForma
             wayProgressText(progress, format),
             start,
             dayText(journey.endedEpochDay ?: state.today.toEpochDay(), state.today),
-        )
+        ).elided()
 
         else -> wayDetail(progress, format)
     }
@@ -462,7 +463,7 @@ private fun Standing(state: WaysUiState, view: JourneyView, format: MeasureForma
             val days = (state.today.toEpochDay() - journey.startEpochDay + 1).toInt()
             Text(
                 text =
-                stringResource(R.string.way_since, start) + ", " +
+                stringResource(R.string.way_since, start).elided() + ", " +
                     pluralStringResource(R.plurals.way_day, days, days),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -473,7 +474,7 @@ private fun Standing(state: WaysUiState, view: JourneyView, format: MeasureForma
                     modifier = Modifier.semantics(mergeDescendants = true) { },
                 ) {
                     Text(
-                        text = stringResource(R.string.way_forecast, dateText(forecast.arrival, state.today)),
+                        text = stringResource(R.string.way_forecast, dateText(forecast.arrival, state.today)).elided(),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Text(
@@ -506,7 +507,7 @@ internal fun Stamps(state: WaysUiState, way: Way, progress: WayProgress) {
                 date = date,
                 seed = stampSeed(stage.key),
                 spoken = if (date != null) {
-                    stringResource(R.string.way_stamp_reached, name, date)
+                    stringResource(R.string.way_stamp_reached, name, date).elided()
                 } else {
                     stringResource(R.string.way_stamp_ahead, name)
                 },
@@ -563,7 +564,7 @@ private fun StopRow(
     val goal = PassoTheme.colors.goal
     val scheme = MaterialTheme.colorScheme
     val status = when {
-        reached != null -> stringResource(R.string.way_stop_reached, dayText(reached.epochDay, today))
+        reached != null -> stringResource(R.string.way_stop_reached, dayText(reached.epochDay, today)).elided()
 
         isNext && progress != null -> stringResource(
             R.string.way_stop_ahead,

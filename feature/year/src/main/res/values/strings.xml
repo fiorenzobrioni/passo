@@ -116,8 +116,8 @@
     <!-- 9. The close -->
     <string name="year_close_arrived">A year that took you to the end of a way: %1$s.</string>
     <plurals name="year_close_goal">
-        <item quantity="one">%1$d day at your goal: half the year or more.</item>
-        <item quantity="other">%1$d days at your goal: half the year or more.</item>
+        <item quantity="one">%1$d day at your goal: half the days counted or more.</item>
+        <item quantity="other">%1$d days at your goal: half the days counted or more.</item>
     </plurals>
     <string name="year_close_more">A year with more steps a day than %1$d.</string>
     <plurals name="year_close_streak">

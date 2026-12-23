@@ -157,12 +157,19 @@ constructor(
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), null)
 
+    // A length on its way to the profile: a second tap on Save must not close a second page.
+    private var saving = false
+
     /**
-     * The page opened for [step]; a page restored after the process stopped keeps its own. With
-     * [card], it opens on the learnt step's card (the line on the outing that made it ready).
+     * The page opened for [step], from its start: what the last visit left, saved or not, is over.
+     * [again]: the same visit drawn anew (a rotation, the process stopped mid-walk) keeps its own.
+     * With [card], it opens on the learnt step's card (the line on the outing that made it ready).
      */
-    fun open(step: CalibratedStep, card: Boolean = false) {
-        if (draft.value.step == null) change { it.copy(step = step) }
+    fun open(step: CalibratedStep, card: Boolean = false, again: Boolean = false) {
+        if (!again || draft.value.step == null) {
+            saving = false
+            change { Draft(step = step) }
+        }
         cardOpen.value = card
         stepUsed.value = false
     }
@@ -282,6 +289,8 @@ constructor(
     /** Keeps the measured length in the profile: today's estimates follow it, past days keep theirs. */
     fun save(onSaved: () -> Unit) {
         val result = state.value?.result as? CalibrationResult.Measured ?: return
+        if (saving) return
+        saving = true
         viewModelScope.launch {
             // A walking step measured is another length chosen: a curve that counts is put away.
             if (result.step == CalibratedStep.WALKING) {
@@ -312,11 +321,11 @@ constructor(
 
     private data class Draft(
         val step: CalibratedStep?,
-        val distanceMeters: Double?,
-        val startCount: Long?,
-        val startedAt: Long?,
-        val endCount: Long?,
-        val stoppedAt: Long?,
+        val distanceMeters: Double? = null,
+        val startCount: Long? = null,
+        val startedAt: Long? = null,
+        val endCount: Long? = null,
+        val stoppedAt: Long? = null,
     )
 
     private data class Live(

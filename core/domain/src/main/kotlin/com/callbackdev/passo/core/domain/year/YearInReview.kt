@@ -11,6 +11,7 @@ import com.callbackdev.passo.core.model.SessionGoalKind
 import com.callbackdev.passo.core.model.SessionState
 import com.callbackdev.passo.core.model.WayId
 import com.callbackdev.passo.core.model.WayJourney
+import com.callbackdev.passo.core.model.WayJourneyState
 import com.callbackdev.passo.core.model.WayKind
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -322,9 +323,9 @@ data class YearInReview(
             val ways = journeys.filter { it.way.kind == WayKind.WAY && it.startEpochDay <= yearEnd }
                 .mapNotNull { journey ->
                     val way = Ways.of(journey.way)
-                    val atEnd = WayProgress.of(way, journey, distances, yearEnd)
+                    val atEnd = WayProgress.of(way, journey.asOf(yearEnd), distances, yearEnd)
                     val before = if (journey.startEpochDay < yearStart) {
-                        WayProgress.of(way, journey, distances, yearStart - 1)
+                        WayProgress.of(way, journey.asOf(yearStart - 1), distances, yearStart - 1)
                     } else {
                         null
                     }
@@ -344,6 +345,15 @@ data class YearInReview(
             val cities = outings.mapNotNull { it.walk }.distinct()
             if (ways.isEmpty() && cities.isEmpty()) return null
             return YearPage.Ways(ways, cities)
+        }
+
+        /**
+         * The journey as it stood on [day]: one that ended later was still under way then. Read
+         * as finished, it would be taken as arrived already, its whole length walked.
+         */
+        private fun WayJourney.asOf(day: Long): WayJourney {
+            val ended = endedEpochDay ?: return this
+            return if (ended > day) copy(state = WayJourneyState.ACTIVE, endedEpochDay = null) else this
         }
 
         private fun versus(

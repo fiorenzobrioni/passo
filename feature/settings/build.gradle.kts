@@ -12,4 +12,7 @@ dependencies {
     // The notification permission, asked when a goal notification is turned on.
     implementation(libs.androidx.activity.compose)
     testImplementation(libs.androidx.junit)
+    // The view models' tests run on a real in-memory database and settings file, as the data tests do.
+    testImplementation(libs.androidx.room.runtime)
+    testImplementation(libs.androidx.datastore.preferences)
 }

@@ -99,6 +99,9 @@ data class PlanEditorState(
 ) {
     val changed: Boolean get() = draft != original
 
+    /** Whether this is the editor of plan [id], or of a new one when it is null. */
+    fun edits(id: Long?): Boolean = isNew == (id == null) && (id == null || original.id == id)
+
     /** What the switch says under it: never on, without a word, over an outing left to the steps. */
     val gpsNote: GpsSwitchNote
         get() = GpsStart.switchNote(wasOn = !gpsTurnedOn, isOn = draft.gps, gpsReadiness, gpsAnswer)
@@ -153,8 +156,23 @@ constructor(
         state?.copy(voiceAvailability = voice)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
-    /** Starts editing plan [id], or a new plan when it is null. */
-    fun open(id: Long?) {
+    // Saved or deleted, the page is going: a second tap meanwhile must not do it again, nor close
+    // the page beneath.
+    private var leaving = false
+
+    /**
+     * Starts editing plan [id], or a new plan when it is null. [again]: the same visit to the
+     * page, drawn anew (a rotation, a foldable opened): the draft in hand is kept. After a stopped
+     * process there is none, and the plan is read again.
+     */
+    fun open(id: Long?, again: Boolean = false) {
+        val held = editor.value
+        if (again && held != null && held.edits(id)) {
+            // The engine was let go with the page that was taken down.
+            if (held.draft.voice != SessionVoice.OFF) speech.prepare()
+            return
+        }
+        leaving = false
         editor.value = null
         viewModelScope.launch {
             val settings = settingsRepository.settings.first()
@@ -363,6 +381,8 @@ constructor(
     /** Writes the draft, then [done]. */
     fun save(done: () -> Unit) {
         val state = editor.value ?: return
+        if (leaving) return
+        leaving = true
         viewModelScope.launch {
             sessions.savePlan(state.draft)
             outings.planSaved(wasOn = !state.gpsTurnedOn, isOn = state.draft.gps)
@@ -373,6 +393,8 @@ constructor(
 
     fun delete(done: () -> Unit) {
         val state = editor.value ?: return
+        if (leaving) return
+        leaving = true
         viewModelScope.launch {
             if (!state.isNew) sessions.deletePlan(state.draft.id)
             refreshShortcuts(state.units)

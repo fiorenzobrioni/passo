@@ -60,7 +60,8 @@ object SharedFiles {
     suspend fun save(context: Context, uri: Uri, write: (OutputStream) -> Boolean): Boolean =
         withContext(Dispatchers.IO) {
             try {
-                context.contentResolver.openOutputStream(uri)?.use(write) == true
+                // "wt": a file picked again is replaced, not written over its old end.
+                context.contentResolver.openOutputStream(uri, "wt")?.use(write) == true
             } catch (e: IOException) {
                 false
             } catch (e: SecurityException) {

@@ -154,8 +154,12 @@ constructor(
         opened.value = sessionId
     }
 
-    fun close() {
-        opened.value = null
+    /**
+     * The page of [sessionId] is gone. Only its own: opened over another's (a notification touched),
+     * the new page is up before the old one has finished leaving.
+     */
+    fun close(sessionId: Long) {
+        opened.compareAndSet(sessionId, null)
     }
 
     fun pause() = SessionControl.pause(context)

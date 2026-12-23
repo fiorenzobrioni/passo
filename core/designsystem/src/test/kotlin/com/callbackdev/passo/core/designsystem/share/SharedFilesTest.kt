@@ -30,6 +30,15 @@ class SharedFilesTest {
     }
 
     @Test
+    fun `a file saved over a longer one keeps nothing of it`() = runBlocking {
+        val file = folder.newFile("route.gpx").apply { writeText("<gpx>a much longer route</gpx>") }
+
+        assertThat(SharedFiles.save(context, Uri.fromFile(file)) { it.writeDocument("<gpx/>") }).isTrue()
+
+        assertThat(file.readText()).isEqualTo("<gpx/>")
+    }
+
+    @Test
     fun `an image that could not be encoded is not handed to the share sheet`() = runBlocking {
         assertThat(SharedFiles.cache(context, "page.png") { false }).isNull()
         assertThat(File(context.cacheDir, "share/page.png").exists()).isFalse()

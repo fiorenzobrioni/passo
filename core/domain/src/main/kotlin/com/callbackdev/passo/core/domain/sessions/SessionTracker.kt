@@ -422,7 +422,9 @@ class SessionTracker(
     /**
      * Reopens an outing ended by its goal, by a long stillness or by its cap, with the steps
      * taken since; the stillness itself adds nothing. One ended by its cap gets its cap moved
-     * [CAP_EXTENSION_MILLIS] on, as if the question had been answered in time. Returns what
+     * [CAP_EXTENSION_MILLIS] on, as if the question had been answered in time. One ended by its
+     * goal or by a stillness keeps its own cap, unless it passed meanwhile: then the cap is that
+     * long from now, or the next step would end what the reader has just taken back. Returns what
      * those steps crossed on the way (a milestone, or the goal, which ends it again), or null
      * when it cannot be reopened.
      */
@@ -430,12 +432,10 @@ class SessionTracker(
         if (!canKeepGoing(nowMillis)) return null
         val current = session
         val lastEvent = overtimeLastEvent ?: current.endedAtMillis ?: nowMillis
-        val cap = if (current.end ==
-            SessionEnd.CLOSED
-        ) {
-            current.capMillis + CAP_EXTENSION_MILLIS
-        } else {
-            current.capAtMillis
+        val cap = when {
+            current.end == SessionEnd.CLOSED -> current.capMillis + CAP_EXTENSION_MILLIS
+            nowMillis >= current.capMillis -> nowMillis + CAP_EXTENSION_MILLIS
+            else -> current.capAtMillis
         }
         val reopened = current.copy(
             state = SessionState.ACTIVE,

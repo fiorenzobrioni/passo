@@ -88,7 +88,11 @@ constructor(
         }
     }
 
-    fun next() = move(+1)
+    /** On from this page; from the profile's, its values are the reader's word, even after a skip. */
+    fun next() {
+        mutableState.update { if (it.step == OnboardingStep.PROFILE) it.copy(profileSkipped = false) else it }
+        move(+1)
+    }
 
     fun back() = move(-1)
 

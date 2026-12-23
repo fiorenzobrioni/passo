@@ -55,6 +55,7 @@ import com.callbackdev.passo.core.designsystem.components.TilePair
 import com.callbackdev.passo.core.designsystem.format.annotated
 import com.callbackdev.passo.core.designsystem.format.datePattern
 import com.callbackdev.passo.core.designsystem.format.dayRange
+import com.callbackdev.passo.core.designsystem.format.elided
 import com.callbackdev.passo.core.designsystem.format.rememberMeasureFormatter
 import com.callbackdev.passo.core.designsystem.format.shortDate
 import com.callbackdev.passo.core.designsystem.format.shortDateWithYear
@@ -73,6 +74,7 @@ import com.callbackdev.passo.core.domain.insights.InsightsHeadline
 import com.callbackdev.passo.core.domain.insights.Record
 import com.callbackdev.passo.core.domain.insights.Trend
 import java.time.LocalDate
+import kotlin.math.abs
 
 /** Insights, with its state from [InsightsViewModel]. */
 @Composable
@@ -166,7 +168,7 @@ private fun InsightsList(
         }
 
         item(key = "totals-header") {
-            GroupHeader(stringResource(R.string.insights_group_totals, shortDateWithYear(firstDay)))
+            GroupHeader(stringResource(R.string.insights_group_totals, shortDateWithYear(firstDay)).elided())
         }
         item(key = "totals") { Totals(state, format) }
         if (state.way == null) {
@@ -274,7 +276,7 @@ private fun StreakCard(state: InsightsUiState) {
             R.plurals.insights_streak_days_since,
             streak.days,
             dateText(start, state.today),
-        )
+        ).elided()
 
         else -> pluralStringResource(R.plurals.insights_streak_days, streak.days)
     }
@@ -534,21 +536,19 @@ private fun Averages(state: InsightsUiState, format: MeasureFormatter) {
         add(stat(stringResource(R.string.insights_average_7), last7))
         add(stat(stringResource(R.string.insights_average_30), last30))
         if (first != null && all != null) {
-            add(stat(stringResource(R.string.insights_average_all, dateText(first, state.today).held()), all))
+            add(stat(stringResource(R.string.insights_average_all, dateText(first, state.today).held()).elided(), all))
         }
     }
+    // The difference first: a ratio less one falls a hair short of a whole hundredth, and is read down.
+    val change =
+        if (last7 == null || previous == null || previous == 0) 0.0 else (last7 - previous).toDouble() / previous
     val versus = when {
-        last7 == null || previous == null || previous == 0 || last7 == previous -> null
+        // Under one in a hundred it would read «0% more»: no news, no sentence.
+        abs(change) < LEAST_CHANGE -> null
 
-        last7 > previous -> stringResource(
-            R.string.insights_vs_before_more,
-            format.percent((last7 - previous).toDouble() / previous),
-        )
+        change > 0 -> stringResource(R.string.insights_vs_before_more, format.percent(change)).elided()
 
-        else -> stringResource(
-            R.string.insights_vs_before_less,
-            format.percent((previous - last7).toDouble() / previous),
-        )
+        else -> stringResource(R.string.insights_vs_before_less, format.percent(-change)).elided()
     }
     Column(
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -628,7 +628,7 @@ private fun Totals(state: InsightsUiState, format: MeasureFormatter) {
                     if (at > 0) addStyle(unit, at, days.length)
                 },
                 spokenValue = days,
-                meaning = stringResource(R.string.insights_total_goal_days_meaning, format.percent(share)),
+                meaning = stringResource(R.string.insights_total_goal_days_meaning, format.percent(share)).elided(),
             )
         }
     }
@@ -660,6 +660,9 @@ private fun Long.toQuantity(): Int = coerceAtMost(Int.MAX_VALUE.toLong()).toInt(
 
 /** An average there are not yet the days for. */
 private const val NOT_YET = "–"
+
+/** The least a week's average moves to be said: a share is read in whole hundredths. */
+private const val LEAST_CHANGE = 0.01
 
 /** A share narrower than this, at the reader's text size, sets the averages one above the other. */
 private val AVERAGE_MIN_WIDTH = 96.dp

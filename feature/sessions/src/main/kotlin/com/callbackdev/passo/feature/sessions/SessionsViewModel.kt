@@ -13,6 +13,7 @@ import com.callbackdev.passo.core.data.sessions.SessionRepository
 import com.callbackdev.passo.core.data.settings.SettingsRepository
 import com.callbackdev.passo.core.data.time.TodaySource
 import com.callbackdev.passo.core.data.tracking.LiveSteps
+import com.callbackdev.passo.core.data.tracking.LiveToday
 import com.callbackdev.passo.core.data.tracking.TrackingRepository
 import com.callbackdev.passo.core.domain.metrics.StepLengths
 import com.callbackdev.passo.core.domain.routes.GpsLineAction
@@ -31,6 +32,7 @@ import com.callbackdev.passo.core.tracking.TrackingReadiness
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -39,6 +41,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
@@ -46,7 +49,6 @@ import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.LocalDate
-import java.time.ZoneId
 import javax.inject.Inject
 
 /** Whether an outing can start now, and if not, why. */
@@ -114,12 +116,16 @@ constructor(
 ) : ViewModel() {
     private val readiness = MutableStateFlow(StepTracking.readiness(context))
 
-    // Today's count: the service's live one, the stored one while it is not running. The day is
-    // the one the page opened on; the page is not kept open across midnight.
-    private val today = LocalDate.now(ZoneId.systemDefault()).toEpochDay()
-    private val todaySteps: Flow<Int> = combine(liveSteps.today, tracking.observeStepsOn(today)) { live, stored ->
-        live?.takeIf { it.localEpochDay == today }?.steps ?: stored
+    // The day it is, not the one the page was first opened on: this view model lives as long as
+    // the activity, days if the reader does not close it.
+    private val day: Flow<Long> = flow {
+        while (true) {
+            emit(todaySource.epochDay())
+            delay(MILLIS_PER_MINUTE - System.currentTimeMillis() % MILLIS_PER_MINUTE)
+        }
     }
+
+    private val todaySteps: Flow<Int> = stepsOfToday(day, liveSteps.today, tracking::observeStepsOn)
 
     /** The service's outing when it runs; the stored one when the system has stopped it. */
     private val live: Flow<LiveSessionState?> =
@@ -233,5 +239,16 @@ constructor(
 
     private companion object {
         const val STOP_TIMEOUT_MILLIS = 5_000L
+        const val MILLIS_PER_MINUTE = 60_000L
     }
 }
+
+/**
+ * Today's count, on whichever day it is: the service's [live] one, the [stored] one while it is not
+ * running. When [day] turns, both are read again for the new one.
+ */
+@OptIn(ExperimentalCoroutinesApi::class)
+internal fun stepsOfToday(day: Flow<Long>, live: Flow<LiveToday?>, stored: (Long) -> Flow<Int>): Flow<Int> =
+    day.distinctUntilChanged().flatMapLatest { today ->
+        combine(live, stored(today)) { now, kept -> now?.takeIf { it.localEpochDay == today }?.steps ?: kept }
+    }

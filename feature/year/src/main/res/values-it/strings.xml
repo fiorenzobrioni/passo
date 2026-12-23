@@ -126,9 +126,9 @@
     <!-- 9. La chiusura -->
     <string name="year_close_arrived">Un anno che ti ha portato in fondo a un cammino: %1$s.</string>
     <plurals name="year_close_goal">
-        <item quantity="one">%1$d giorno all’obiettivo: metà dell’anno o più.</item>
-        <item quantity="many">%1$d giorni all’obiettivo: metà dell’anno o più.</item>
-        <item quantity="other">%1$d giorni all’obiettivo: metà dell’anno o più.</item>
+        <item quantity="one">%1$d giorno all’obiettivo: metà dei giorni contati o più.</item>
+        <item quantity="many">%1$d giorni all’obiettivo: metà dei giorni contati o più.</item>
+        <item quantity="other">%1$d giorni all’obiettivo: metà dei giorni contati o più.</item>
     </plurals>
     <string name="year_close_more">Un anno con più passi al giorno del %1$d.</string>
     <plurals name="year_close_streak">
