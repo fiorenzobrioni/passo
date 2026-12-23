@@ -207,13 +207,10 @@ internal fun tallCircle(size: DpSize, fontScale: Float, sentence: Boolean = true
         1
     }
     val band = ROW_HERO_SP + FACT_SP + lines * SENTENCE_LINE_SP
-    val side = (
-        inner - textLineHeight(
-            band,
-            fontScale,
-        )
-        ).coerceIn(TallRingMin, minOf(tallRingCeiling(inner, width), width))
-    return quarterPoint(side.value).dp
+    val room = inner - textLineHeight(band, fontScale)
+    // The floor holds on a card narrower than itself too: a range whose end is under its start throws.
+    val most = minOf(tallRingCeiling(inner, width), width).coerceAtLeast(TallRingMin)
+    return quarterPoint(room.coerceIn(TallRingMin, most).value).dp
 }
 
 /**

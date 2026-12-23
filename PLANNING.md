@@ -1376,6 +1376,11 @@ This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written 
   the launcher says why at a touch (`SessionShortcuts`, at every write of the list, so one pinned
   before this is mended at the service's next start); and a start that comes to nothing (the plan
   gone, the day's goal already met) leaves the ended outing as it was. The first has a test.
+- **23 Dec 2026.** **The tall circle on a card narrower than its floor** (owner, 23 Dec 2026, after a
+  crash found in Saldo). Under 72 dp of width `tallCircle` asked for a size between 44 dp and less
+  than 44, which throws. No card of Passo reached it: under 120 dp «At a glance» is the ring alone
+  (`dotRingSize`), and «In words» draws no circle. The function now keeps its floor at any width, so
+  it no longer rests on that threshold; no card changes. With a test.
 
 ### Open
 
