@@ -65,8 +65,10 @@ class GuideScreenTest {
             "The notification that stays",
             "The sentence",
             "Time in motion",
+            "Three notices, if you want them",
             "Every day keeps its goal",
             "The streak waits for midnight",
+            "Your year on foot",
             "Two widgets",
             "Where the numbers come from",
         )
@@ -83,13 +85,11 @@ class GuideScreenTest {
 
         compose.onNodeWithTag(GuideTags.CONTENT).performScrollToNode(hasTestTag(GuideTags.RING))
         compose.onNodeWithText("of 8,000 steps").assertIsDisplayed()
-        // A tile reads as one sentence: its label, its value and what it means.
+        // An amount reads as one sentence: its name, its value and what it means.
         compose.onNodeWithTag(GuideTags.CONTENT)
-            .performScrollToNode(hasContentDescription("Brisk minutes", substring = true))
+            .performScrollToNode(hasContentDescription("Active minutes", substring = true))
         // 4,960 steps of 70 cm: 3,472 m, 2.15 miles.
         compose.onNodeWithContentDescription("Distance: 2.15 mi", substring = true).assertExists()
-        compose.onNodeWithContentDescription("8 more for today’s share of the WHO’s 150 a week", substring = true)
-            .assertExists()
         snapshot("guide_samples_imperial")
     }
 
@@ -139,7 +139,7 @@ class GuideScreenTest {
     @Config(qualifiers = "en-rUS-w360dp-h740dp-xxhdpi", fontScale = 2f)
     fun `at twice the text size on a small phone, the guide still reads`() {
         show()
-        compose.walkPage(hasTestTag(GuideTags.CONTENT), "guide_large_text", maxScreens = 40)
+        compose.walkPage(hasTestTag(GuideTags.CONTENT), "guide_large_text", maxScreens = 48)
     }
 
     @Test

@@ -9,9 +9,9 @@
     <string name="sessions_edit">Modifica</string>
     <string name="sessions_new">Nuova uscita</string>
     <string name="sessions_empty">Nessuna uscita salvata. Creane una: un obiettivo, un ritmo e i segnali che vuoi lungo la strada.</string>
-    <string name="sessions_estimate_short">≈ %1$s · %2$s</string>
+    <string name="sessions_estimate_short">≈\u00A0%1$s · %2$s</string>
     <string name="sessions_estimate">Circa %1$s · %2$s, stima</string>
-    <string name="sessions_rest_now_short">Mancano %1$s · ≈ %2$s</string>
+    <string name="sessions_rest_now_short">Mancano %1$s · ≈\u00A0%2$s</string>
     <string name="sessions_rest_now">Oggi ne mancano %1$s · %2$s, stima</string>
     <string name="sessions_rest_met">L’obiettivo di oggi è raggiunto: non manca niente</string>
     <string name="sessions_signals">Segnali al %1$s e all’obiettivo</string>

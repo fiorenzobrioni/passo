@@ -60,10 +60,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.Placeholder
@@ -81,17 +83,17 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.callbackdev.passo.core.designsystem.components.DayAmounts
 import com.callbackdev.passo.core.designsystem.components.DayTrend
 import com.callbackdev.passo.core.designsystem.components.DayTrendChart
+import com.callbackdev.passo.core.designsystem.components.DoorCard
 import com.callbackdev.passo.core.designsystem.components.MetricTrack
 import com.callbackdev.passo.core.designsystem.components.OutingList
 import com.callbackdev.passo.core.designsystem.components.ProgressRing
 import com.callbackdev.passo.core.designsystem.components.SessionCard
 import com.callbackdev.passo.core.designsystem.components.SessionCardActions
-import com.callbackdev.passo.core.designsystem.components.StatStrip
 import com.callbackdev.passo.core.designsystem.components.StatusCard
 import com.callbackdev.passo.core.designsystem.components.StatusTone
-import com.callbackdev.passo.core.designsystem.components.StripStat
 import com.callbackdev.passo.core.designsystem.components.TrendPoint
 import com.callbackdev.passo.core.designsystem.components.reveal
 import com.callbackdev.passo.core.designsystem.format.annotated
@@ -102,7 +104,6 @@ import com.callbackdev.passo.core.designsystem.format.rememberMeasureFormatter
 import com.callbackdev.passo.core.designsystem.format.text
 import com.callbackdev.passo.core.designsystem.icons.PassoIcons
 import com.callbackdev.passo.core.designsystem.theme.GroupShape
-import com.callbackdev.passo.core.designsystem.theme.PageGutter
 import com.callbackdev.passo.core.designsystem.theme.PassoTheme
 import com.callbackdev.passo.core.designsystem.theme.ScreenMargin
 import com.callbackdev.passo.core.designsystem.theme.padding
@@ -127,6 +128,7 @@ fun TodayRoute(
     onOpenWay: (WayId, Long) -> Unit = { _, _ -> },
     onOpenYear: (Int) -> Unit = {},
     onOpenOuting: (Long) -> Unit = {},
+    onOpenInsights: () -> Unit = {},
     bottomPadding: Dp = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding(),
     onOpenWalk: (WayId) -> Unit = {},
     viewModel: TodayViewModel = hiltViewModel(),
@@ -177,6 +179,7 @@ fun TodayRoute(
         onOpenYear = onOpenYear,
         onCloseYear = viewModel::closeYearCard,
         onOpenOuting = onOpenOuting,
+        onOpenInsights = onOpenInsights,
         sessionActions = { id ->
             SessionCardActions(
                 onPause = viewModel::pauseSession,
@@ -220,6 +223,7 @@ fun TodayScreen(
     onCloseYear: (Int) -> Unit = {},
     sessionActions: (Long) -> SessionCardActions = { SessionCardActions() },
     onOpenOuting: (Long) -> Unit = {},
+    onOpenInsights: () -> Unit = {},
 ) {
     val format = rememberMeasureFormatter(state.units)
     val bottom = bottomPadding
@@ -235,128 +239,136 @@ fun TodayScreen(
     val sessionId = state.session?.session?.id
     var seenSession by rememberSaveable { mutableStateOf(sessionId) }
     LaunchedEffect(sessionId) {
-        if (sessionId != null && sessionId != seenSession) list.reveal(key = SESSION_KEY, index = 0, reduced = reduced)
+        if (sessionId != null && sessionId != seenSession) {
+            list.reveal(key = SESSION_KEY, index = 0, reduced = reduced, itemIndex = SESSION_INDEX)
+        }
         seenSession = sessionId
     }
     // Its own ground and ink, so the page reads right wherever it is drawn.
     Surface(modifier = modifier.fillMaxSize()) {
-        LazyColumn(
-            state = list,
-            modifier = Modifier.fillMaxSize().testTag(TodayTags.LIST),
-            contentPadding = PaddingValues(bottom = bottom + 24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            item(key = "hero") {
-                Hero(state, format, gutter, askInSettings, onOpenSettings, onAllow, onResume, onCelebrated)
-            }
-            val session = state.session
-            if (session != null) {
-                item(key = SESSION_KEY) {
-                    SessionCard(
-                        session = session.session,
-                        cadence = session.cadence,
-                        canKeepGoing = session.canKeepGoing,
-                        format = format,
-                        actions = sessionActions(session.session.id),
-                        measure = session.measure,
-                        shape = state.sessionShape?.takeIf { it.sessionId == session.session.id },
-                        modifier = inColumn.padding(horizontal = ScreenMargin),
-                    )
+        // The header stays, as History's and Insights' do: the page scrolls under it, never under
+        // the phone's clock.
+        Column(Modifier.fillMaxSize().statusBarsPadding()) {
+            Header(state, onOpenSettings, onOpenInsights, inColumn)
+            LazyColumn(
+                state = list,
+                modifier = Modifier.fillMaxSize().testTag(TodayTags.LIST),
+                contentPadding = PaddingValues(bottom = bottom + 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                item(key = "hero") {
+                    Hero(state, format, askInSettings, onAllow, onResume, onCelebrated, inColumn)
                 }
-            }
-            if (state.firstDay && state.status == TrackingStatus.COUNTING) {
-                item(key = "first-day") {
-                    StatusCard(
-                        icon = PassoIcons.Info,
-                        title = stringResource(R.string.today_first_day_title),
-                        body = stringResource(R.string.today_first_day_body),
-                        tone = StatusTone.NOTE,
-                        // The first day is when the questions come: how it counts, what the
-                        // ring's notch is. The guide stays in Settings after it.
-                        action = stringResource(R.string.today_first_day_guide),
-                        onAction = onOpenGuide,
-                        modifier = inColumn.padding(horizontal = ScreenMargin),
-                    )
+                val session = state.session
+                if (session != null) {
+                    item(key = SESSION_KEY) {
+                        SessionCard(
+                            session = session.session,
+                            cadence = session.cadence,
+                            canKeepGoing = session.canKeepGoing,
+                            format = format,
+                            actions = sessionActions(session.session.id),
+                            measure = session.measure,
+                            shape = state.sessionShape?.takeIf { it.sessionId == session.session.id },
+                            modifier = inColumn.padding(horizontal = ScreenMargin),
+                        )
+                    }
                 }
-            }
-            state.yearCard?.let { year ->
-                item(key = "year") {
-                    // In season, once (owner, 1 Oct 2026): the year ending, told in pages.
-                    StatusCard(
-                        icon = PassoIcons.Calendar,
-                        title = stringResource(R.string.today_year_title, year),
-                        body = stringResource(R.string.today_year_body),
-                        tone = StatusTone.NOTE,
-                        action = stringResource(R.string.today_year_open),
-                        onAction = { onOpenYear(year) },
-                        dismiss = stringResource(R.string.today_year_close),
-                        onDismiss = { onCloseYear(year) },
-                        modifier = inColumn.padding(horizontal = ScreenMargin).testTag(TodayTags.YEAR),
-                    )
+                if (state.firstDay && state.status == TrackingStatus.COUNTING) {
+                    item(key = "first-day") {
+                        StatusCard(
+                            icon = PassoIcons.Info,
+                            title = stringResource(R.string.today_first_day_title),
+                            body = stringResource(R.string.today_first_day_body),
+                            tone = StatusTone.NOTE,
+                            // The first day is when the questions come: how it counts, what the
+                            // ring's notch is. The guide stays in Settings after it.
+                            action = stringResource(R.string.today_first_day_guide),
+                            onAction = onOpenGuide,
+                            modifier = inColumn.padding(horizontal = ScreenMargin),
+                        )
+                    }
                 }
+                state.yearCard?.let { year ->
+                    item(key = "year") {
+                        // In season, once (owner, 1 Oct 2026): the year ending, told in pages.
+                        StatusCard(
+                            icon = PassoIcons.Calendar,
+                            title = stringResource(R.string.today_year_title, year),
+                            body = stringResource(R.string.today_year_body),
+                            tone = StatusTone.NOTE,
+                            action = stringResource(R.string.today_year_open),
+                            onAction = { onOpenYear(year) },
+                            dismiss = stringResource(R.string.today_year_close),
+                            onDismiss = { onCloseYear(year) },
+                            modifier = inColumn.padding(horizontal = ScreenMargin).testTag(TodayTags.YEAR),
+                        )
+                    }
+                }
+                item(key = "trend") { Box(inColumn) { TrendCard(state, format) } }
+                // Under the day rather than above it: the sentence's evidence comes first, so the
+                // chart is whole on the first screen of a tall phone, and the way out after it.
+                if (session == null && state.status == TrackingStatus.COUNTING && state.startOutingButton) {
+                    item(key = "start-outing") { StartOuting(onOpenSessions, inColumn) }
+                }
+                if (state.outings.isNotEmpty()) {
+                    item(key = "walks") { Box(inColumn) { WalksCard(state.outings, format, onOpenOuting) } }
+                }
+                item(key = "metrics") { Box(inColumn) { Intensity(state, format) } }
+                // Last: a way lasts weeks, and today's share of it is news only after the day's own.
+                state.way?.let { way -> item(key = "way") { Box(inColumn) { WayCard(way, format, onOpenWay) } } }
             }
-            item(key = "trend") { Box(inColumn) { TrendCard(state, format) } }
-            // Under the day rather than above it: the sentence's evidence comes first, so the
-            // chart is whole on the first screen of a tall phone, and the way out after it.
-            if (session == null && state.status == TrackingStatus.COUNTING && state.startOutingButton) {
-                item(key = "start-outing") { StartOuting(onOpenSessions, inColumn) }
-            }
-            if (state.outings.isNotEmpty()) {
-                item(key = "walks") { Box(inColumn) { WalksCard(state.outings, format, onOpenOuting) } }
-            }
-            item(key = "metrics") { Box(inColumn) { Intensity(state, format) } }
-            // Last: a way lasts weeks, and today's share of it is news only after the day's own.
-            state.way?.let { way -> item(key = "way") { Box(inColumn) { WayCard(way, format, onOpenWay) } } }
         }
     }
 }
 
 /**
- * The top of the page: the date, the streak and the gear, the state of counting when it needs the
- * reader, the ring, the sentence and the day's three amounts. On the page's own ground: the ring is
- * the one thing in the day's color, primary while the goal is ahead and the goal's green once it
+ * The date, the streak and the gear, fixed over the page. The gear stands where History's and
+ * Insights' stands, so it does not move from one tab to the next.
+ */
+@Composable
+private fun Header(state: TodayUiState, onOpenSettings: () -> Unit, onOpenInsights: () -> Unit, modifier: Modifier) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier.fillMaxWidth().padding(start = 20.dp, end = 4.dp, top = 4.dp),
+    ) {
+        // The streak goes under the date when the two do not fit one line (large text).
+        FlowRow(
+            horizontalArrangement = Arrangement.SpaceBetween,
+            itemVerticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.weight(1f),
+        ) {
+            Text(
+                text = longDate(state.date),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(end = 8.dp).semantics { heading() },
+            )
+            if (state.streakDays >= StreakSoFar.SHOWN_FROM_DAYS) {
+                StreakChip(state.streakDays, todayMet = state.overview.goalReachedAt != null, onOpenInsights)
+            }
+        }
+        IconButton(onClick = onOpenSettings) {
+            Icon(PassoIcons.Settings, contentDescription = stringResource(R.string.today_settings))
+        }
+    }
+}
+
+/**
+ * The top of the page: the state of counting when it needs the reader, the ring, the sentence and
+ * the day's three amounts. On the page's own ground: the ring is the one thing in the day's color, primary while the goal is ahead and the goal's green once it
  * is met (the Today review of 10 Nov 2026, which took away the glow that tinted the whole top).
  */
 @Composable
 private fun Hero(
     state: TodayUiState,
     format: MeasureFormatter,
-    gutter: PageGutter,
     askInSettings: Boolean,
-    onOpenSettings: () -> Unit,
     onAllow: () -> Unit,
     onResume: () -> Unit,
     onCelebrated: (LocalDate) -> Unit,
+    modifier: Modifier,
 ) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier
-            .fillMaxWidth()
-            .statusBarsPadding()
-            .padding(gutter),
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 4.dp),
-        ) {
-            // The streak goes under the date when the two do not fit one line (large text).
-            FlowRow(
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-                itemVerticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.weight(1f),
-            ) {
-                Text(
-                    text = longDate(state.date),
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(end = 8.dp).semantics { heading() },
-                )
-                if (state.streakDays >= StreakSoFar.SHOWN_FROM_DAYS) StreakChip(state.streakDays)
-            }
-            IconButton(onClick = onOpenSettings) {
-                Icon(PassoIcons.Settings, contentDescription = stringResource(R.string.today_settings))
-            }
-        }
+    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = modifier.fillMaxWidth()) {
         StatusBanner(state.status, askInSettings, onAllow, onResume)
         Ring(state, format, onCelebrated)
         Headline(state, format)
@@ -366,26 +378,32 @@ private fun Hero(
 }
 
 /**
- * The days in a row at the goal, beside the date: Insights' streak, said where it is earned. A
- * label, not a button: the streak's own page is Insights, one tab away.
+ * The days in a row at the goal, beside the date: Insights' streak, said where it is earned, and
+ * the way to its page (a pill beside a button was touched as one). Its mark is the ring's color:
+ * primary while today has still to join, the goal's green once it has.
  */
 @Composable
-private fun StreakChip(days: Int) {
+private fun StreakChip(days: Int, todayMet: Boolean, onOpenInsights: () -> Unit) {
     val spoken = pluralStringResource(R.plurals.today_streak_spoken, days, days)
+    val open = stringResource(R.string.today_streak_open)
     Surface(
+        onClick = onOpenInsights,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         shape = CircleShape,
-        modifier = Modifier.testTag(TodayTags.STREAK).clearAndSetSemantics { contentDescription = spoken },
+        modifier = Modifier.testTag(TodayTags.STREAK).semantics { onClick(label = open, action = null) },
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
-            modifier = Modifier.heightIn(min = 32.dp).padding(start = 10.dp, end = 12.dp),
+            modifier = Modifier
+                .clearAndSetSemantics { contentDescription = spoken }
+                .heightIn(min = 32.dp)
+                .padding(start = 10.dp, end = 12.dp),
         ) {
             Icon(
                 PassoIcons.Streak,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
+                tint = if (todayMet) PassoTheme.colors.goal else MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(16.dp),
             )
             Text(
@@ -498,72 +516,21 @@ private fun Ring(state: TodayUiState, format: MeasureFormatter, onCelebrated: (L
 private val RING_MAX_DIAMETER = 256.dp
 private val RING_STROKE = 12.dp
 
-/**
- * The day's three answers to "how much" (distance, active calories, active minutes), under the
- * sentence, so the first screen answers them without a scroll; one line under the row says what
- * the estimates rest on. Each is one node for a screen reader, read with its own meaning, so the
- * shared line is not read again. Three across while each third holds the reader's text size,
- * else one above the other.
- */
+/** The day's three amounts, under the sentence, so the first screen answers "how much" without a scroll. */
 @Composable
 private fun Stats(state: TodayUiState, format: MeasureFormatter) {
     val metrics = state.overview.metrics
-    val unit = SpanStyle(fontSize = 15.sp, fontWeight = FontWeight.Normal)
-    val distance = format.distance(metrics.distanceMeters)
-    val energy = format.energy(metrics.activeKcal)
-    val active = format.minutes(metrics.activeMinutes)
     val stepLength = format.stepLength(state.walkingStepLength).text()
-    val stats = listOf(
-        StripStat(
-            value = distance.annotated(unit),
-            label = stringResource(R.string.today_stat_distance),
-            spoken = stringResource(
-                R.string.today_metric_spoken,
-                stringResource(R.string.today_metric_distance),
-                distance.text(),
-                stringResource(R.string.today_metric_distance_meaning, stepLength),
-            ),
-        ),
-        StripStat(
-            value = energy.annotated(unit),
-            label = stringResource(R.string.today_stat_calories),
-            spoken = stringResource(
-                R.string.today_metric_spoken,
-                stringResource(R.string.today_metric_calories),
-                energy.text(),
-                stringResource(R.string.today_metric_calories_meaning),
-            ),
-        ),
-        StripStat(
-            value = active.annotated(unit),
-            label = stringResource(R.string.today_stat_active),
-            spoken = stringResource(
-                R.string.today_metric_spoken,
-                stringResource(R.string.today_metric_active),
-                active.text(),
-                stringResource(R.string.today_metric_active_meaning),
-            ),
-        ),
+    DayAmounts(
+        distanceMeters = metrics.distanceMeters,
+        activeKcal = metrics.activeKcal,
+        activeMinutes = metrics.activeMinutes,
+        note = stringResource(R.string.today_stats_note, stepLength),
+        distanceMeaning = stringResource(R.string.today_metric_distance_meaning, stepLength),
+        format = format,
+        modifier = Modifier.padding(horizontal = ScreenMargin).testTag(TodayTags.STATS),
     )
-    Column(
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier.fillMaxWidth().padding(horizontal = ScreenMargin).testTag(TodayTags.STATS),
-    ) {
-        // Each amount centred on its third, as the ring and the sentence above are on the page:
-        // one axis down the first screen (owner, 10 Nov 2026).
-        StatStrip(stats, minShare = STAT_MIN_WIDTH)
-        Text(
-            text = stringResource(R.string.today_stats_note, stepLength),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp).clearAndSetSemantics { },
-        )
-    }
 }
-
-/** A third narrower than this, at the reader's text size, stacks the three amounts. */
-private val STAT_MIN_WIDTH = 96.dp
 
 /**
  * The count, in the hero's voice, counting up from zero the first time the screen shows it and
@@ -730,7 +697,12 @@ private fun TrendCard(state: TodayUiState, format: MeasureFormatter) {
             )
             Text(
                 text = if (trend.usual != null) {
-                    stringResource(R.string.today_trend_caption)
+                    // The usual day by its name; how to read an hour is said while there is no
+                    // usual line yet, in the reader's first weeks, and in the guide after them.
+                    stringResource(
+                        R.string.today_trend_caption,
+                        stringArrayResource(R.array.today_trend_weekdays)[state.date.dayOfWeek.value - 1],
+                    )
                 } else {
                     stringResource(R.string.today_trend_caption_no_usual)
                 },
@@ -744,22 +716,26 @@ private fun TrendCard(state: TodayUiState, format: MeasureFormatter) {
 /**
  * The line above the plot: now, or the minute under the finger. Now, it leaves out today's count,
  * which the ring just above says in large, and keeps a usual day's, which nothing else on the
- * screen says; without a usual day the count stays, so the line is not a lone "Now".
+ * screen says; without a usual day the count stays, so the line is not a lone "Now". Before the
+ * first steps of the day and of a usual one there is nothing to read: the line is left empty, its
+ * room kept, so the chart does not move when they come.
  */
 @Composable
 private fun Readout(point: TrendPoint?, stepsNow: Int, usualNow: Int?, format: MeasureFormatter) {
     val time = point?.let { clockTime(it.minuteOfDay) } ?: stringResource(R.string.today_trend_now)
     val steps = when {
         point != null -> point.steps
-        usualNow == null -> stepsNow
+        usualNow == null || usualNow == 0 -> stepsNow
         else -> null
     }
-    val usual = if (point == null) usualNow else point.usual
+    val usual = if (point == null) usualNow?.takeIf { it > 0 } else point.usual
     val stepsText = steps?.let { pluralStringResource(R.plurals.today_trend_steps, it, format.steps(it)) }
     val usualText = usual?.let { stringResource(R.string.today_trend_usual, format.steps(it)) }
     val primary = MaterialTheme.colorScheme.primary
+    val nothingYet = point == null && usualNow == 0 && stepsNow == 0
     Text(
         text = buildAnnotatedString {
+            if (nothingYet) return@buildAnnotatedString
             withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(time) }
             if (stepsText != null) {
                 append("  ·  ")
@@ -826,27 +802,13 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawSwatch(color: C
  */
 @Composable
 private fun StartOuting(onOpenSessions: () -> Unit, modifier: Modifier) {
-    // In the page's own primary container, so a quiet way to an outing does not outshout the day.
-    Surface(
+    DoorCard(
+        icon = PassoIcons.Outing,
+        title = stringResource(R.string.today_start_outing),
+        body = stringResource(R.string.today_start_outing_body),
         onClick = onOpenSessions,
-        color = MaterialTheme.colorScheme.primaryContainer,
-        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-        shape = GroupShape,
-        modifier = modifier.fillMaxWidth().padding(horizontal = ScreenMargin).testTag(TodayTags.START_OUTING),
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-            modifier = Modifier.heightIn(min = 64.dp).padding(start = 20.dp, end = 16.dp, top = 12.dp, bottom = 12.dp),
-        ) {
-            Icon(PassoIcons.Outing, contentDescription = null, modifier = Modifier.size(24.dp))
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(stringResource(R.string.today_start_outing), style = MaterialTheme.typography.titleSmall)
-                Text(stringResource(R.string.today_start_outing_body), style = MaterialTheme.typography.bodyMedium)
-            }
-            Icon(PassoIcons.ChevronRight, contentDescription = null, modifier = Modifier.size(20.dp))
-        }
-    }
+        modifier = modifier.testTag(TodayTags.START_OUTING),
+    )
 }
 
 /** Today's walks and finished outings, found in the minutes already counted (PLANNING.md §6.1). */
@@ -982,6 +944,9 @@ private val CADENCE_SCALE = 60f..160f
 
 /** The outing's card in the list, brought into view when an outing begins. */
 private const val SESSION_KEY = "session"
+
+/** Its place in the list: under the hero, always. */
+private const val SESSION_INDEX = 1
 
 /** Hooks for the UI tests. */
 object TodayTags {

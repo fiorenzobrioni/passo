@@ -35,21 +35,15 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.callbackdev.passo.core.designsystem.components.BarChart
 import com.callbackdev.passo.core.designsystem.components.ChartBar
-import com.callbackdev.passo.core.designsystem.components.MetricTile
-import com.callbackdev.passo.core.designsystem.components.MetricTrack
+import com.callbackdev.passo.core.designsystem.components.DayAmounts
 import com.callbackdev.passo.core.designsystem.components.ProgressRing
-import com.callbackdev.passo.core.designsystem.components.TilePair
-import com.callbackdev.passo.core.designsystem.format.annotated
 import com.callbackdev.passo.core.designsystem.format.rememberMeasureFormatter
 import com.callbackdev.passo.core.designsystem.format.text
 import com.callbackdev.passo.core.designsystem.format.weekdayShort
@@ -59,7 +53,6 @@ import com.callbackdev.passo.core.designsystem.theme.ScreenMargin
 import com.callbackdev.passo.core.designsystem.theme.padding
 import com.callbackdev.passo.core.designsystem.theme.pageGutter
 import com.callbackdev.passo.core.domain.format.MeasureFormatter
-import com.callbackdev.passo.core.domain.metrics.MetricsConstants
 import com.callbackdev.passo.core.domain.settings.firstDayOfWeek
 import java.time.LocalDate
 import java.time.temporal.TemporalAdjusters
@@ -138,11 +131,14 @@ private fun GuideContent(state: GuideUiState, modifier: Modifier) {
         RingSample(format)
         Caption(stringResource(R.string.guide_today_ring_caption))
         Feature(R.string.guide_today_sentence_title, R.string.guide_today_sentence_body)
+        Feature(R.string.guide_today_streak_title, R.string.guide_today_streak_body)
         Feature(R.string.guide_today_day_title, R.string.guide_today_day_body)
         Feature(R.string.guide_today_walks_title, R.string.guide_today_walks_body)
+        Feature(R.string.guide_today_intensity_title, R.string.guide_today_intensity_body)
         Feature(R.string.guide_today_estimates_title, R.string.guide_today_estimates_body)
-        MetricSample(format)
+        AmountsSample(format)
         Caption(stringResource(R.string.guide_today_estimates_caption))
+        Feature(R.string.guide_today_notices_title, R.string.guide_today_notices_body)
 
         Chapter(PassoIcons.Outing, stringResource(R.string.guide_outings_title))
         Paragraph(stringResource(R.string.guide_outings_p1))
@@ -164,6 +160,7 @@ private fun GuideContent(state: GuideUiState, modifier: Modifier) {
         Paragraph(stringResource(R.string.guide_history_p1))
         WeekSample(state, format)
         Caption(stringResource(R.string.guide_history_week_caption))
+        Feature(R.string.guide_history_reading_title, R.string.guide_history_reading_body)
         Feature(R.string.guide_history_goal_title, R.string.guide_history_goal_body)
         Feature(R.string.guide_history_frozen_title, R.string.guide_history_frozen_body)
         Feature(R.string.guide_history_uncounted_title, R.string.guide_history_uncounted_body)
@@ -171,6 +168,8 @@ private fun GuideContent(state: GuideUiState, modifier: Modifier) {
         Chapter(PassoIcons.Trophy, stringResource(R.string.guide_insights_title))
         Paragraph(stringResource(R.string.guide_insights_p1))
         Feature(R.string.guide_insights_streak_title, R.string.guide_insights_streak_body)
+        Feature(R.string.guide_insights_averages_title, R.string.guide_insights_averages_body)
+        Feature(R.string.guide_insights_year_title, R.string.guide_insights_year_body)
 
         Chapter(PassoIcons.Way, stringResource(R.string.guide_ways_title))
         Paragraph(stringResource(R.string.guide_ways_p1))
@@ -305,41 +304,18 @@ private fun RingSample(format: MeasureFormatter) {
     }
 }
 
-/** Two of Today's tiles: a value, and the line that says what it rests on or what is left. */
+/** Today's three amounts, with the line that says what they rest on. */
 @Composable
-private fun MetricSample(format: MeasureFormatter) {
-    val unit = SpanStyle(fontSize = 15.sp, fontWeight = FontWeight.Normal)
-    TilePair {
-        val distance = format.distance(SAMPLE_STEPS * SAMPLE_STEP_LENGTH_M)
-        val step = format.stepLength(SAMPLE_STEP_LENGTH_M).text()
-        val distanceLabel = stringResource(R.string.guide_sample_distance)
-        val distanceMeaning = stringResource(R.string.guide_sample_distance_meaning, step)
-        MetricTile(
-            icon = PassoIcons.Distance,
-            label = distanceLabel,
-            value = distance.annotated(unit),
-            meaning = distanceMeaning,
-            spoken = "$distanceLabel: ${distance.text()}. $distanceMeaning",
-        )
-        val brisk = format.minutes(SAMPLE_BRISK)
-        val left = MetricsConstants.DAILY_BRISK_SHARE_MINUTES - SAMPLE_BRISK
-        val briskLabel = stringResource(R.string.guide_sample_brisk)
-        val briskMeaning = pluralStringResource(R.plurals.guide_sample_brisk_left, left, left)
-        MetricTile(
-            icon = PassoIcons.Bolt,
-            label = briskLabel,
-            value = brisk.annotated(unit),
-            meaning = briskMeaning,
-            spoken = "$briskLabel: ${brisk.text()}. $briskMeaning",
-            track = {
-                MetricTrack(
-                    value = SAMPLE_BRISK.toFloat(),
-                    range = 0f..MetricsConstants.DAILY_BRISK_SHARE_MINUTES.toFloat(),
-                    colors = listOf(MaterialTheme.colorScheme.primary),
-                )
-            },
-        )
-    }
+private fun AmountsSample(format: MeasureFormatter) {
+    val step = format.stepLength(SAMPLE_STEP_LENGTH_M).text()
+    DayAmounts(
+        distanceMeters = SAMPLE_STEPS * SAMPLE_STEP_LENGTH_M,
+        activeKcal = SAMPLE_KCAL,
+        activeMinutes = SAMPLE_ACTIVE,
+        note = stringResource(R.string.guide_sample_note, step),
+        distanceMeaning = stringResource(R.string.guide_sample_distance_meaning, step),
+        format = format,
+    )
 }
 
 /**
@@ -393,7 +369,8 @@ private const val SAMPLE_GOAL = 8_000
 private const val SAMPLE_STEPS = 4_960
 private const val SAMPLE_USUAL = 4_400
 private const val SAMPLE_STEP_LENGTH_M = 0.70
-private const val SAMPLE_BRISK = 14
+private const val SAMPLE_KCAL = 138.0
+private const val SAMPLE_ACTIVE = 41
 private const val DAYS_IN_WEEK = 7
 
 /** A week's steps and goals: the goal raised midweek, so the line has a step to show. */

@@ -34,7 +34,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -383,7 +382,6 @@ private fun SexChip(current: Sex?, value: Sex?, label: Int, onSelect: (Sex?) -> 
         selected = current == value,
         onClick = { onSelect(value) },
         label = { Text(stringResource(label)) },
-        colors = chipColors(),
     )
 }
 
@@ -460,7 +458,6 @@ private fun GoalPage(state: OnboardingState, actions: OnboardingActions, where: 
                 selected = state.goalSteps == preset,
                 onClick = { actions.setGoal(preset) },
                 label = { Text(format.steps(preset)) },
-                colors = chipColors(),
             )
         }
     }
@@ -472,13 +469,6 @@ private fun GoalPage(state: OnboardingState, actions: OnboardingActions, where: 
         textAlign = TextAlign.Center,
     )
 }
-
-/** A picked chip in the accent, like the stepper beside it (Material's default is the amber secondary). */
-@Composable
-private fun chipColors() = FilterChipDefaults.filterChipColors(
-    selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-    selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
-)
 
 private val GOAL_PRESETS = listOf(5_000, 8_000, 10_000, 12_000)
 

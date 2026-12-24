@@ -3,7 +3,6 @@ package com.callbackdev.passo.feature.history
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -28,18 +27,20 @@ import androidx.compose.ui.unit.dp
 import com.callbackdev.passo.core.designsystem.components.BarChart
 import com.callbackdev.passo.core.designsystem.components.ChartBar
 import com.callbackdev.passo.core.designsystem.components.ChartSpan
+import com.callbackdev.passo.core.designsystem.components.DayAmounts
+import com.callbackdev.passo.core.designsystem.components.MetricTrack
 import com.callbackdev.passo.core.designsystem.components.OutingList
-import com.callbackdev.passo.core.designsystem.components.TilePair
 import com.callbackdev.passo.core.designsystem.format.annotated
 import com.callbackdev.passo.core.designsystem.format.axisHour
 import com.callbackdev.passo.core.designsystem.format.clockRange
 import com.callbackdev.passo.core.designsystem.format.text
-import com.callbackdev.passo.core.designsystem.format.unorphaned
 import com.callbackdev.passo.core.designsystem.icons.PassoIcons
 import com.callbackdev.passo.core.designsystem.theme.GroupShape
+import com.callbackdev.passo.core.designsystem.theme.PassoTheme
 import com.callbackdev.passo.core.designsystem.theme.ScreenMargin
 import com.callbackdev.passo.core.designsystem.theme.pageGutter
 import com.callbackdev.passo.core.domain.format.MeasureFormatter
+import com.callbackdev.passo.core.domain.metrics.MetricsConstants
 import com.callbackdev.passo.core.domain.sessions.Outing
 import com.callbackdev.passo.core.domain.today.HourlySteps
 
@@ -67,8 +68,19 @@ internal fun DayPage(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item(key = "headline") { PageHeadline(dayHeadline(detail, format), dayDetailLine(detail, minWalkMinutes)) }
+        // Set as Today sets them, in Today's order: a day reads the same the morning after.
+        item(key = "amounts") {
+            DayAmounts(
+                distanceMeters = detail.distanceMeters,
+                activeKcal = detail.activeKcal,
+                activeMinutes = detail.activeMinutes,
+                note = stringResource(R.string.history_day_amounts_note),
+                distanceMeaning = stringResource(R.string.history_metric_distance_day_meaning),
+                format = format,
+                modifier = Modifier.padding(horizontal = ScreenMargin).testTag(HistoryTags.AMOUNTS),
+            )
+        }
         item(key = "hours") { HoursCard(detail, format) }
-        item(key = "metrics") { DayMetrics(detail, format) }
         if (detail.outings.isNotEmpty()) {
             item(key = "walks") {
                 Surface(
@@ -85,16 +97,11 @@ internal fun DayPage(
                             },
                         )
                         OutingList(detail.outings, format, onOpen = onOpenOuting)
-                        Text(
-                            text = stringResource(R.string.history_walks_caption).unorphaned(),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
-                        )
                     }
                 }
             }
         }
+        item(key = "brisk") { DayBrisk(detail, format) }
     }
 }
 
@@ -126,9 +133,7 @@ private fun HoursCard(detail: DayDetail, format: MeasureFormatter) {
     val description = stringResource(R.string.history_chart_description, title, dayHeadline(detail, format))
     ChartCard(
         title = title,
-        caption = stringResource(
-            if (outings.isEmpty()) R.string.history_caption_hours_plain else R.string.history_caption_hours,
-        ),
+        caption = stringResource(R.string.history_caption_hours),
         legend = { if (outings.isNotEmpty()) ChartLegend(goal = false, walks = true) },
         readout = {
             val hour = selected
@@ -160,52 +165,28 @@ private fun HoursCard(detail: DayDetail, format: MeasureFormatter) {
     }
 }
 
+/** The day's brisk minutes against a day's share of the WHO's week, as the week's tile has the week's. */
 @Composable
-private fun DayMetrics(detail: DayDetail, format: MeasureFormatter) {
-    Column(
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = Modifier.padding(horizontal = ScreenMargin),
-    ) {
-        TilePair {
-            val distance = format.distance(detail.distanceMeters)
-            HistoryTile(
-                icon = PassoIcons.Distance,
-                label = stringResource(R.string.history_metric_distance),
-                value = distance.annotated(UnitStyle),
-                spokenValue = distance.text(),
-                meaning = stringResource(R.string.history_metric_distance_day_meaning),
+private fun DayBrisk(detail: DayDetail, format: MeasureFormatter) {
+    val brisk = format.minutes(detail.briskMinutes)
+    val share = MetricsConstants.DAILY_BRISK_SHARE_MINUTES
+    HistoryTile(
+        icon = PassoIcons.Bolt,
+        label = stringResource(R.string.history_metric_brisk),
+        value = brisk.annotated(UnitStyle),
+        spokenValue = brisk.text(),
+        meaning = pluralStringResource(R.plurals.history_metric_brisk_day, share, share),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = ScreenMargin),
+        track = {
+            MetricTrack(
+                value = detail.briskMinutes.toFloat(),
+                range = 0f..share.toFloat(),
+                colors = listOf(
+                    if (detail.briskMinutes >= share) PassoTheme.colors.goal else MaterialTheme.colorScheme.primary,
+                ),
             )
-            val energy = format.energy(detail.activeKcal)
-            HistoryTile(
-                icon = PassoIcons.Flame,
-                label = stringResource(R.string.history_metric_calories),
-                value = energy.annotated(UnitStyle),
-                spokenValue = energy.text(),
-                meaning = stringResource(R.string.history_metric_calories_meaning),
-            )
-        }
-        TilePair {
-            val active = format.minutes(detail.activeMinutes)
-            HistoryTile(
-                icon = PassoIcons.Clock,
-                label = stringResource(R.string.history_metric_active),
-                value = active.annotated(UnitStyle),
-                spokenValue = active.text(),
-                meaning = stringResource(R.string.history_metric_active_meaning),
-            )
-            val brisk = format.minutes(detail.briskMinutes)
-            // The short name beside the mark: «Minuti a passo svelto» took two lines in half a
-            // phone's width, and its value stood a line lower than its neighbour's.
-            HistoryTile(
-                icon = PassoIcons.Bolt,
-                label = stringResource(R.string.history_metric_brisk_short),
-                value = brisk.annotated(UnitStyle),
-                spokenValue = brisk.text(),
-                meaning = stringResource(R.string.history_metric_brisk_day),
-                spokenLabel = stringResource(R.string.history_metric_brisk),
-            )
-        }
-    }
+        },
+    )
 }
 
 private const val MINUTES_PER_HOUR = 60

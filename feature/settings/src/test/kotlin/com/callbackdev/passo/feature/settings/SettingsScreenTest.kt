@@ -226,7 +226,7 @@ class SettingsScreenTest {
             }
         }
 
-        compose.onNodeWithText("How Passo works").assertIsDisplayed()
+        compose.onNodeWithText("How Passo\u00A0works").assertIsDisplayed()
         compose.onNodeWithTag(SettingsTags.GUIDE).performClick()
         assertThat(opened).isTrue()
     }

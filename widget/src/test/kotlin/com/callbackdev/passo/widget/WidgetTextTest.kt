@@ -50,8 +50,9 @@ class WidgetTextTest {
         assertThat(
             sentence(context, overview(listOf(DayMinute(600, 1_000)), 720), italian),
         ).isEqualTo("Mancano 7.000 passi")
+        // Behind a usual day the sentence is what is left, as Today's.
         val behind = overview(listOf(DayMinute(600, 1_000)), 720, usual = List(2) { listOf(DayMinute(600, 3_000)) })
-        assertThat(sentence(context, behind, italian)).isEqualTo("2.000 passi in meno del solito")
+        assertThat(sentence(context, behind, italian)).isEqualTo("Mancano 7.000 passi")
     }
 
     @Test

@@ -15,7 +15,6 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -109,7 +108,7 @@ class OutingScreenTest {
         )
             .assertExists()
         compose.onNode(
-            hasContentDescription("An estimate, from the distance, the climb and your weight.", substring = true),
+            hasContentDescription("Estimate, from the distance, the climb and your weight", substring = true),
         ).assertExists()
         snapshot("outing_numbers")
     }
@@ -241,7 +240,7 @@ class OutingScreenTest {
         compose.onNodeWithText("the route will appear here as soon as one does", substring = true).assertIsDisplayed()
         compose.onNodeWithText("never answered", substring = true).assertDoesNotExist()
         // Its distance said once, as the estimate it is.
-        compose.onNode(hasContentDescription("Distance: 1.30 km. An estimate, from your steps and your step length."))
+        compose.onNode(hasContentDescription("Distance: 1.30 km. Estimate, from your step"))
             .assertExists()
         compose.onNode(hasContentDescription("of it from your steps", substring = true)).assertDoesNotExist()
         snapshot("outing_no_fix_yet")
@@ -370,7 +369,7 @@ class OutingScreenTest {
         show(OutingSamples.state(session = OutingSamples.onSteps, route = null))
 
         compose.onNodeWithText("Goal reached: 45 min.").assertIsDisplayed()
-        compose.onNode(hasContentDescription("Distance: 4.10 km. An estimate, from your steps and your step length."))
+        compose.onNode(hasContentDescription("Distance: 4.10 km. Estimate, from your step"))
             .assertExists()
         compose.onNodeWithTag(RouteMapTags.MAP).assertDoesNotExist()
         compose.onNodeWithTag(OutingChartTags.SPLITS).assertDoesNotExist()
@@ -403,7 +402,7 @@ class OutingScreenTest {
 
         compose.onNodeWithText("The satellites never answered during this outing", substring = true).assertIsDisplayed()
         compose.onNodeWithTag(RouteMapTags.MAP).assertDoesNotExist()
-        compose.onNode(hasContentDescription("Distance: 4.10 km. An estimate, from your steps and your step length."))
+        compose.onNode(hasContentDescription("Distance: 4.10 km. Estimate, from your step"))
             .assertExists()
         snapshot("outing_no_fix")
     }

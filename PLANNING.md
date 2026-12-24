@@ -1381,6 +1381,82 @@ This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written 
   than 44, which throws. No card of Passo reached it: under 120 dp «At a glance» is the ring alone
   (`dotRingSize`), and «In words» draws no circle. The function now keeps its floor at any width, so
   it no longer rests on that threshold; no card changes. With a test.
+- **24 Dec 2026.** **Today reviewed again: eight touches, no redesign** (owner, 24 Dec 2026: "Fai una
+  review del design e UI/UX della schermata principale", then "Procedi con tutti e otto i ritocchi").
+  The page was read whole, in Italian, in both themes, at dawn, on the first day and on a small
+  phone. Its frame stays: the ring, the sentence, the three amounts, the chart, the order of the
+  cards. What changed:
+  - **Behind a usual day, what is left comes first** (`TodayOverview.of`): «Ne mancano 1.591: circa 16
+    minuti a passo svelto», the comparison under it. In large there was the half that helps less.
+    Ahead or on pace, as before. The widgets' sentence is the same headline and changes with it.
+  - **The date, the streak and the gear stay**, as History's and Insights' header does: they were the
+    list's first item, and the page scrolled under the phone's clock (read in the code). The gear
+    is where the other two tabs have it (4dp lower than it was).
+  - **A plain walk goes unnamed in its row** (`WalkRow`, History's day too): the list's title says it.
+    A run and a mix keep their name, an outing its own. The violet disc stays: it is a walk's
+    colour in History's chart.
+  - **One line under the three amounts, one under the chart.** «Stime con il tuo passo di 74 cm»: what
+    an active minute and a calorie are was already in the guide, and in what TalkBack reads.
+    «Di solito: i giovedì delle ultime 4 settimane», by its weekday. How to read an hour is said
+    only while there is no usual line yet, in the first weeks, and in the guide. This shortens the
+    line decided on 10 Nov 2026 (archive 04, «Today reviewed for a premium first screen»).
+  - **The streak is a door** to Insights: a pill beside a button was touched as one.
+  - **«Start an outing» on the cards' own ground**, its colour in its mark's disc: filled, in the dark
+    it was the heaviest thing on the page. This changes the same entry of archive 04.
+  - **`MetricTrack` from edge to edge** of its text (it stood 6dp in), with a disc only on a ramp,
+    where the value is a place on a scale. History's week and the guide too.
+  - **No «usual 0»** above the chart before anyone's first steps: the line is empty, its room kept.
+
+  **The streak's mark is one colour in the two pages** (owner, the same day: "passiamo
+  all'incoerenza dell'icona della serie"): blue on Today, green in Insights. Now the ring's rule on
+  both: the primary while today has still to join, the goal's green once it has.
+
+  **Found on the way, and fixed**: an outing begun with the page scrolled down stayed out of view
+  where the hero fills the screen (a small phone, a large text size): the page went back to its top
+  and stopped there. `reveal` now goes on to the card's own place. The test that was there failed
+  as soon as the header left the list.
+
+  **Verified here**: every module's unit tests, new ones for each change of behaviour, the pages
+  looked at in both themes and at twice the text size. README's pictures of Today, the open outing
+  and Insights drawn again. **Not seen here**: a phone. A box in Open.
+
+  **The other pages were read too**: the entry below.
+- **24 Dec 2026.** **The other pages kept of a piece with Today, and the guide read against the app**
+  (owner, 24 Dec 2026: "la review delle altre schermate (mantenendo omogeneità con quella
+  principale)", then "Applica tutte e nove", and "guarda i contenuti della Guida in app per vedere se
+  sono aggiornati"). No redesign here either: three faults, and what Today's review had made uneven.
+
+  **Faults**: an outing's page cut «Tempo in movi…» on a 360dp phone (now «In movimento», with «47
+  min» as every reading's unit is set); «≈ 1,75 / km» broke between number and unit on the Outings
+  page; the strip of an outing's card kept an empty line under its labels. The last was
+  `StatStrip`'s row measured to its least height for the rules between, a pixel narrower than it
+  was drawn: the rules are now drawn behind the row.
+
+  **Of a piece with Today**:
+  - **A day of History is set as Today**: the sentence, the three amounts (`DayAmounts`, one component
+    for the two), the chart, the walks, then the brisk minutes on a day's share of the WHO's week,
+    where there were four tiles. This changes archive 04, «History reviewed, after Today and the
+    Outings», for the day alone: a week, a month and a year keep their tiles.
+  - **A chart untouched reads its best bar** (the best day, the best month), as a day's reads its
+    busiest hour. «Tocca una barra per leggerla» is the line under it, not in the numbers' place.
+  - **One look for a door that stands by itself** (`DoorCard`): an outing on Today, the guide in
+    Settings, a year in History (it was an amber button), the ways in Insights.
+  - **The fixed notes shortened**: under History's walks (gone: the guide says it), Insights'
+    averages and years, the tiles of an outing's page.
+  - **Three details**: an outing's sentence in the other pages' style; the first run's picked chips in
+    Material's secondary, as every picked thing in the app (tabs, segments, the editor's chips);
+    no dot at the far end of a way's bar, which no other bar has.
+
+  **The guide**, each claim read against the code. Right as they were: the count, the outings' times,
+  signals and ends, GPS and routes, the ways, the backup. Corrected: its example still showed the
+  tiles Today lost on 10 Nov 2026 (now `DayAmounts`); it said green was the met goal's «e per
+  nient'altro», where a way walked, a route and the fastest kilometre are green too. Added, because
+  the app had them and the guide did not: Intensity, the three notices (off until asked for), the
+  length a walk is listed from, reading a page of History, what an average counts (it left the
+  screen for here), **Your year on foot**, and the widgets' finish and seven days.
+
+  **Verified here**: the whole suite, lint, the permissions, the pages looked at in Italian, in the
+  dark and at twice the text size; README's pictures drawn again. **Not seen here**: a phone.
 
 ### Open
 
@@ -1466,3 +1542,12 @@ This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written 
   grounds without bands»): Glass on a four-by-two, on a colour and on Dark, at 100% and at 60%: no
   stripe and no steps; Glow and Aurora the same; the card still there after a redraw and after
   turning the phone.
+
+- [ ] **On a device (owner): Today's eight touches** («Decided», 24 Dec 2026): the header still while
+  the page scrolls, clear of the phone's clock; the streak's touch; the sentence behind a usual
+  day, on Today and on a widget; an outing started from the launcher with the page scrolled down;
+  both themes, a large text size, TalkBack on the streak.
+
+- [ ] **On a device (owner): the other pages after Today** («Decided», 24 Dec 2026, «The other pages
+  kept of a piece with Today»): a day, a week and a year of History; an outing's page and its card
+  under way; the four doors in the dark; the guide from top to bottom, in Italian.

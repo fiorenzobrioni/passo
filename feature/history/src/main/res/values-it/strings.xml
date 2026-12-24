@@ -79,8 +79,10 @@
     <string name="history_chart_months">Giorno medio per mese</string>
     <string name="history_chart_legend_goal">Obiettivo</string>
     <string name="history_chart_legend_walks">Camminate</string>
-    <string name="history_readout_hint">Tocca una barra per leggerla</string>
+    <string name="history_readout_hint">Tocca una barra per leggerla.</string>
     <string name="history_readout_busiest">L’ora più attiva</string>
+    <string name="history_readout_best_day">Il giorno migliore</string>
+    <string name="history_readout_best_month">Il mese migliore</string>
     <plurals name="history_steps">
         <item quantity="one">%1$s passo</item>
         <item quantity="many">%1$s passi</item>
@@ -106,8 +108,7 @@
     <string name="history_open">Apri</string>
     <string name="history_open_day">Apri il giorno</string>
     <string name="history_open_month">Apri il mese</string>
-    <string name="history_caption_hours">In ombra le camminate. Tocca una barra per leggere l’ora.</string>
-    <string name="history_caption_hours_plain">Tocca una barra per leggere l’ora.</string>
+    <string name="history_caption_hours">Tocca una barra per leggere l’ora.</string>
     <string name="history_caption_months">Ogni barra è il giorno medio del mese.</string>
     <string name="history_chart_description">%1$s. %2$s.</string>
     <string name="history_bar">%1$s: %2$s</string>
@@ -123,25 +124,29 @@
     <string name="history_metric_distance">Distanza</string>
     <string name="history_metric_distance_meaning">Stima, dal passo di ogni giorno</string>
     <string name="history_metric_distance_day_meaning">Stima, dal tuo passo</string>
+    <string name="history_day_amounts_note">Stime dal tuo passo</string>
     <string name="history_metric_calories">Calorie attive</string>
     <string name="history_metric_calories_meaning">Stima, solo il movimento</string>
     <string name="history_metric_active">Minuti attivi</string>
     <string name="history_metric_active_meaning">Con almeno 40 passi</string>
     <string name="history_metric_brisk">Minuti a passo svelto</string>
-    <string name="history_metric_brisk_short">Passo svelto</string>
     <plurals name="history_metric_brisk_week_left">
         <item quantity="one">Ne manca %1$d per i 150 a settimana dell’OMS</item>
         <item quantity="many">Ne mancano %1$d per i 150 a settimana dell’OMS</item>
         <item quantity="other">Ne mancano %1$d per i 150 a settimana dell’OMS</item>
     </plurals>
     <string name="history_metric_brisk_week_done">I 150 a settimana dell’OMS: fatto</string>
-    <string name="history_metric_brisk_day">Da 100 passi al minuto</string>
+    <plurals name="history_metric_brisk_day">
+        <item quantity="one">La quota di un giorno dei 150 a settimana dell’OMS è %1$d</item>
+        <item quantity="many">La quota di un giorno dei 150 a settimana dell’OMS è %1$d</item>
+        <item quantity="other">La quota di un giorno dei 150 a settimana dell’OMS è %1$d</item>
+    </plurals>
     <string name="history_metric_spoken">%1$s: %2$s. %3$s</string>
 
     <string name="history_walks_title">Camminate</string>
-    <string name="history_walks_caption">Trovate nei passi del giorno, senza altri sensori. Distanza e calorie sono stime.</string>
 
     <string name="history_empty_title">Lo storico parte dal tuo primo giorno</string>
     <string name="history_empty_body">Ogni giorno contato da Passo resta qui, sul telefono. Torna domani per il tuo primo giorno completo.</string>
-    <string name="history_year_pages">Il tuo %1$d a piedi, in pagine</string>
+    <string name="history_year_pages">Il tuo %1$d a piedi</string>
+    <string name="history_year_pages_body">L’anno raccontato in pagine</string>
 </resources>

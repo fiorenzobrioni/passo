@@ -395,6 +395,7 @@ object HistoryTags {
     const val CHART = "history_chart"
     const val CALENDAR = "history_calendar"
     const val METRICS = "history_metrics"
+    const val AMOUNTS = "history_amounts"
     const val WALKS = "history_walks"
     const val EMPTY = "history_empty"
 }

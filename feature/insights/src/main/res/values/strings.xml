@@ -90,7 +90,7 @@
     <string name="insights_vs_before_more">Over the last 7 days, %1$s more than the 7\u00A0days before.</string>
     <string name="insights_vs_before_less">Over the last 7 days, %1$s fewer than the 7\u00A0days before.</string>
     <string name="insights_averages_not_yet">The 7 and 30 day averages come once those days are complete.</string>
-    <string name="insights_averages_caption">Today is left out of the 7 and 30 days until it is over; a day with no steps counts as zero.</string>
+    <string name="insights_averages_caption">The 7 and 30 days leave today out until it is over.</string>
 
     <!-- Totals -->
     <string name="insights_group_totals">In all, since %1$s</string>
@@ -117,7 +117,7 @@
     <string name="insights_group_year">Your year on foot</string>
     <string name="insights_year_so_far">%1$d so far</string>
     <string name="insights_year_full">%1$d</string>
-    <string name="insights_year_body">Each year told in pages: the steps, the months, your best day.</string>
+    <string name="insights_year_body">Each year told in pages.</string>
     <string name="insights_year_season_title">Your %1$d on foot</string>
     <string name="insights_year_season_body">Your year told in pages, from your own days.</string>
     <string name="insights_year_open">Open</string>

@@ -28,26 +28,26 @@
 
     <!-- Oggi -->
     <string name="guide_today_title">Oggi</string>
-    <string name="guide_today_p1">L’anello sono i passi di oggi rispetto all’obiettivo di oggi. La piccola tacca tratteggiata, come il giorno tipico nel grafico più sotto, è dove si trova a quest’ora un giorno tipico dello stesso giorno della settimana: basta l’anello per sapere se la giornata è avanti o indietro. Raggiunto l’obiettivo l’anello diventa verde, il colore che Passo tiene per l’obiettivo raggiunto e per nient’altro; oltre l’obiettivo una linea sottile comincia un secondo giro, fino al doppio. Sotto la frase, la distanza, le calorie attive e i minuti attivi della giornata fin qui, i primi due con «≈» perché sono stime. Accanto alla data, dal secondo giorno di fila all’obiettivo, quanto dura la serie.</string>
+    <string name="guide_today_p1">L’anello sono i passi di oggi rispetto all’obiettivo di oggi. La piccola tacca tratteggiata, come il giorno tipico nel grafico più sotto, è dove si trova a quest’ora un giorno tipico dello stesso giorno della settimana: basta l’anello per sapere se la giornata è avanti o indietro. Raggiunto l’obiettivo l’anello diventa verde; oltre l’obiettivo una linea sottile comincia un secondo giro, fino al doppio. Sotto la frase, la distanza, le calorie attive e i minuti attivi della giornata fin qui, i primi due con «≈» perché sono stime.</string>
     <string name="guide_sample_of_goal">su %1$s passi</string>
     <string name="guide_today_ring_caption">Un esempio: una giornata un po’ oltre la tacca del giorno tipico.</string>
     <string name="guide_today_sentence_title">La frase</string>
-    <string name="guide_today_sentence_body">Una riga sotto l’anello dice come sta andando: avanti o indietro rispetto al tuo ritmo solito, quanti passi mancano e quanto cammino svelto ci vuole, o a che ora hai raggiunto l’obiettivo.</string>
+    <string name="guide_today_sentence_body">Le parole sotto l’anello dicono come sta andando: di quanto sei avanti rispetto al tuo ritmo solito o, se sei indietro, prima quanti passi mancano e quanto cammino svelto ci vuole; e, raggiunto l’obiettivo, a che ora.</string>
+    <string name="guide_today_streak_title">La serie, accanto alla data</string>
+    <string name="guide_today_streak_body">Dal secondo giorno di fila all’obiettivo. Il suo segno ha il colore dell’anello: verde quando anche oggi ne fa parte. Toccala per aprire Andamento.</string>
     <string name="guide_today_day_title">La tua giornata</string>
     <string name="guide_today_day_body">Il grafico somma i passi dalla mezzanotte: sale dove hai camminato e resta piatto dove sei stato fermo. Si vede dalle cinque del mattino, o dall’ora dei primi passi in una giornata cominciata prima. La linea tratteggiata è un giorno tipico dello stesso giorno della settimana, la media delle ultime quattro settimane, e compare quando ce ne sono due registrate. La riga sopra il grafico lo legge: adesso, rispetto a dove si trova a quest’ora un giorno tipico; tocca il grafico per leggere qualunque altra ora. Un giorno quasi senza passi, un telefono dimenticato a casa, non entra nella media.</string>
     <string name="guide_today_walks_title">Le camminate, trovate per te</string>
-    <string name="guide_today_walks_body">Tratti di camminata o corsa continua, trovati nei passi già contati: nessun sensore in più, nessun consumo in più. Una pausa fino a due minuti, a un semaforo o a una porta, non la interrompe. Compaiono quando guardi, non mentre cammini: accorgersi della fine di una camminata nel momento in cui succede vorrebbe dire svegliare il telefono.</string>
+    <string name="guide_today_walks_body">Tratti di camminata o corsa continua, trovati nei passi già contati: nessun sensore in più, nessun consumo in più. Dai dieci minuti in su, o dalla durata che scegli nelle impostazioni, dove puoi anche spegnerle. Una pausa fino a due minuti, a un semaforo o a una porta, non la interrompe. Compaiono quando guardi, non mentre cammini: accorgersi della fine di una camminata nel momento in cui succede vorrebbe dire svegliare il telefono.</string>
+    <string name="guide_today_intensity_title">Intensità</string>
+    <string name="guide_today_intensity_body">Quanto è stata impegnativa la giornata, su due barre. I minuti a passo svelto, rispetto alla quota di un giorno dei 150 a settimana consigliati dall’Organizzazione Mondiale della Sanità: piena, la quota è fatta. E la tua cadenza media, su una scala che va dalla passeggiata alla corsa, con i segni dove il passo diventa svelto e poi molto svelto.</string>
     <string name="guide_today_estimates_title">Le stime, e su cosa si basano</string>
     <string name="guide_today_estimates_body">La distanza sono i tuoi passi per la lunghezza del tuo passo. Le calorie sono l’energia del solo movimento, in più di quella che il corpo consuma a riposo. Un minuto attivo ha almeno 40 passi; uno a passo svelto almeno 100, il ritmo dell’esercizio moderato. Altezza, peso e un passo misurato avvicinano ogni stima a te. Lo fanno anche le uscite con il GPS: ognuna misura il tuo passo al ritmo a cui l’hai fatta, e quando alcune concordano Passo ti propone il passo imparato, ritmo per ritmo, nella pagina dove misuri il passo e nelle Impostazioni. Se lo accetti, ogni giornata da lì in poi è stimata con quello; i giorni passati tengono il loro, a meno che tu non lo applichi anche a loro.</string>
-    <string name="guide_sample_distance">Distanza</string>
     <string name="guide_sample_distance_meaning">Stima, con un passo di %1$s</string>
-    <string name="guide_sample_brisk">Minuti a passo svelto</string>
-    <plurals name="guide_sample_brisk_left">
-        <item quantity="one">Ancora %1$d per la quota di oggi dei 150 a settimana dell’OMS</item>
-        <item quantity="many">Ancora %1$d per la quota di oggi dei 150 a settimana dell’OMS</item>
-        <item quantity="other">Ancora %1$d per la quota di oggi dei 150 a settimana dell’OMS</item>
-    </plurals>
-    <string name="guide_today_estimates_caption">Un esempio: due riquadri, ognuno con la riga che dice su cosa si basa il numero, o cosa resta da fare.</string>
+    <string name="guide_sample_note">Stime con un passo di %1$s</string>
+    <string name="guide_today_estimates_caption">Un esempio: le tre quantità della giornata, e sotto su cosa si basano le stime.</string>
+    <string name="guide_today_notices_title">Tre avvisi, se li vuoi</string>
+    <string name="guide_today_notices_body">Quando raggiungi l’obiettivo, la sera se la giornata è ancora indietro, e una volta a settimana con quella appena finita. Sono tutti e tre spenti finché non li accendi nelle impostazioni, dove scegli anche l’ora della sera e quanto indietro dev’essere la giornata. A schermo spento possono arrivare qualche minuto dopo: Passo non sveglia il telefono per loro.</string>
 
     <!-- Uscite -->
     <string name="guide_outings_title">Uscite</string>
@@ -90,6 +90,8 @@
     <string name="guide_sample_goal_short">sotto l’obiettivo</string>
     <string name="guide_history_week_description">Una settimana d’esempio di passi per giorno, con l’obiettivo alzato a metà settimana.</string>
     <string name="guide_history_week_caption">Un esempio: una settimana. La linea è l’obiettivo di ogni giorno, e sale dove l’obiettivo è stato alzato; i giorni all’obiettivo ne prendono il colore.</string>
+    <string name="guide_history_reading_title">Leggere una pagina</string>
+    <string name="guide_history_reading_body">Un giorno passato si legge come Oggi: la sua frase, le sue tre quantità, poi le ore e le camminate. Senza toccare nulla, il grafico dice l’ora più attiva di un giorno, il giorno migliore di una settimana o di un mese, il mese migliore di un anno; tocca una barra per leggerla, e «Apri» per entrarci. Un mese ha anche il suo calendario: ogni giorno è colorato secondo quanto si è avvicinato al suo obiettivo.</string>
     <string name="guide_history_goal_title">Ogni giorno tiene il suo obiettivo</string>
     <string name="guide_history_goal_body">Un nuovo obiettivo vale da oggi. I giorni già passati tengono quello che avevano, così una serie o un record non cambiano alle tue spalle.</string>
     <string name="guide_history_frozen_title">E le sue stime</string>
@@ -102,6 +104,10 @@
     <string name="guide_insights_p1">Quello che i giorni fanno insieme: la serie di giorni all’obiettivo, il giorno, la settimana e il mese migliori, e il tuo giorno medio nell’ultima settimana, nell’ultimo mese e dal primo giorno.</string>
     <string name="guide_insights_streak_title">La serie aspetta la mezzanotte</string>
     <string name="guide_insights_streak_body">Un giorno ancora in corso non interrompe mai una serie: fino a mezzanotte può ancora raggiungere l’obiettivo. Nel momento in cui ci arriva, entra nella serie.</string>
+    <string name="guide_insights_averages_title">Che cosa conta una media</string>
+    <string name="guide_insights_averages_body">Le medie degli ultimi 7 e 30 giorni lasciano fuori oggi finché non è finito. Un giorno senza passi conta come zero.</string>
+    <string name="guide_insights_year_title">Il tuo anno a piedi</string>
+    <string name="guide_insights_year_body">Un anno raccontato in pagine: i passi, i mesi, il giorno migliore, i giorni all’obiettivo, le uscite e i cammini. Da Andamento, o dall’anno nello Storico, per ogni anno con almeno trenta giorni contati; a dicembre lo propone anche Oggi. Ogni pagina si può salvare o condividere come immagine.</string>
 
     <!-- Widget e riquadro -->
     <string name="guide_ways_title">Cammini</string>
@@ -117,7 +123,7 @@
     <string name="guide_ways_credit">I cammini e le passeggiate sono tracciati da OpenStreetMap, © OpenStreetMap contributors (ODbL), le passeggiate instradate con BRouter; confini e città dei cammini e terre dei continenti da Natural Earth.</string>
     <string name="guide_widgets_title">Nella schermata Home</string>
     <string name="guide_widgets_two_title">Due widget</string>
-    <string name="guide_widgets_two_body">«A colpo d’occhio» ha l’anello e la frase del giorno; «In parole» dice la stessa giornata solo con il testo. Tutti e due stanno in ogni misura, da una sola cella in su, e ognuno ha la sua scheda, il suo colore e la sua opacità.</string>
+    <string name="guide_widgets_two_body">«A colpo d’occhio» ha l’anello e la frase del giorno e, dove è larga e alta, oggi ora per ora o gli ultimi 7 giorni; «In parole» dice la stessa giornata solo con il testo. Tutti e due stanno in ogni misura, da una sola cella in su, e ognuno ha la sua scheda, il suo colore, la sua finitura e la sua opacità.</string>
     <string name="guide_widgets_wait_title">Aspettano che guardi</string>
     <string name="guide_widgets_wait_body">I widget e la notifica si aggiornano quando lo schermo si accende, e mai mentre è spento; il riquadro delle Impostazioni rapide, mentre il pannello è aperto. Un numero che nessuno vede non vale la batteria.</string>
 

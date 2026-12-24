@@ -67,3 +67,19 @@ reviewed for a premium first screen») changes two things recorded here:
 - **Decision 7, the ring**: the notch, the second lap and the bloom stay; the ring is finer (12dp)
   and its arc ends in a plain round cap, without the dot of the ground at its head. The day's
   distance and calories leave the ring for a row of three under the sentence.
+
+## Amendment, 24 Dec 2026: Today's header, its sentence and the bars
+
+PLANNING.md §15, «Today reviewed again: eight touches, no redesign».
+
+- **Decision 5, the sentence**: behind a usual day it says what is left first, the comparison under
+  it. The widgets read the same headline.
+- **The tabs' headers are alike**: fixed, the gear in one place; Today's date and streak stay with it.
+- **A streak's mark follows the ring's color**: the primary until today joins it, then the goal's green.
+- **A disc on a track is a place on a scale** (`MetricTrack`'s ramps). A bar that only fills has none:
+  it read as a knob, as the ring's dot did.
+- **A door that stands by itself is a `DoorCard`**: on the cards' ground, its color in its mark's disc,
+  not on a filled container. An outing, the guide, a year, the ways.
+- **A day's amounts are `DayAmounts`**, on Today and on a day of History: one way, one order.
+- **A chart's readout is for numbers**: untouched, it reads the bar worth reading, never a hint.
+- **What is picked wears the secondary**: a tab, a segment, a chip, the first run's too.

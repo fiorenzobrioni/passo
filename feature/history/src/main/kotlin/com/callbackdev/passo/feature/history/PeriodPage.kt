@@ -1,18 +1,11 @@
 package com.callbackdev.passo.feature.history
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -34,6 +27,7 @@ import com.callbackdev.passo.core.designsystem.components.BarChart
 import com.callbackdev.passo.core.designsystem.components.CalendarCell
 import com.callbackdev.passo.core.designsystem.components.CalendarHeatmap
 import com.callbackdev.passo.core.designsystem.components.ChartBar
+import com.callbackdev.passo.core.designsystem.components.DoorCard
 import com.callbackdev.passo.core.designsystem.components.HeatLegend
 import com.callbackdev.passo.core.designsystem.components.HeatLevel
 import com.callbackdev.passo.core.designsystem.components.MetricTrack
@@ -85,23 +79,13 @@ internal fun PeriodPage(
         if (overview.period.scale == PeriodScale.YEAR && overview.countedDays >= YearInReview.MIN_COUNTED_DAYS) {
             item(key = "year-pages") {
                 val year = overview.period.start.year
-                // A tonal button at the headline's edge: a text link between the sentence and the
-                // chart read as a caption, and the year's pages are the one thing here to open.
-                Box(Modifier.padding(horizontal = 20.dp)) {
-                    FilledTonalButton(
-                        onClick = { onOpenYear(year) },
-                        contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
-                        modifier = Modifier.testTag(HistoryTags.YEAR_PAGES),
-                    ) {
-                        Icon(
-                            PassoIcons.Calendar,
-                            contentDescription = null,
-                            modifier = Modifier.size(ButtonDefaults.IconSize),
-                        )
-                        Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                        Text(stringResource(R.string.history_year_pages, year))
-                    }
-                }
+                DoorCard(
+                    icon = PassoIcons.Calendar,
+                    title = stringResource(R.string.history_year_pages, year),
+                    body = stringResource(R.string.history_year_pages_body),
+                    onClick = { onOpenYear(year) },
+                    modifier = Modifier.testTag(HistoryTags.YEAR_PAGES),
+                )
             }
         }
         item(key = "bars") { BarsCard(overview, format, onOpen) }
@@ -128,26 +112,35 @@ private fun BarsCard(overview: PeriodOverview, format: MeasureFormatter, onOpen:
     )
     ChartCard(
         title = title,
-        caption = if (year) stringResource(R.string.history_caption_months) else null,
+        caption = stringResource(if (year) R.string.history_caption_months else R.string.history_readout_hint),
         legend = { ChartLegend(goal = true, walks = false) },
         readout = {
             val index = selected
             val bar = index?.let { overview.bars.getOrNull(it) }
             if (bar == null) {
-                ChartReadout(AnnotatedString(stringResource(R.string.history_readout_hint)))
+                // With no bar touched, the one worth reading, as a day's chart does with its hour.
+                val best = overview.bars.filter { (it.steps ?: 0) > 0 }.maxByOrNull { it.steps ?: 0 }
+                if (best == null) {
+                    ChartReadout(AnnotatedString(""))
+                } else {
+                    ChartReadout(
+                        text = readoutText(
+                            time = if (year) datePattern(best.start, "MMMM") else barDay(best.start),
+                            value = barSteps(best.steps ?: 0, year, format),
+                        ),
+                        detail = stringResource(
+                            if (year) R.string.history_readout_best_month else R.string.history_readout_best_day,
+                        ),
+                    )
+                }
             } else {
                 val steps = bar.steps
                 val locale = currentLocale()
                 ChartReadout(
                     text = readoutText(
                         time = if (year) datePattern(bar.start, "MMMM") else barDay(bar.start),
-                        value = steps?.let {
-                            if (year) {
-                                pluralStringResource(R.plurals.history_steps_a_day, it, format.steps(it))
-                            } else {
-                                pluralStringResource(R.plurals.history_steps, it, format.steps(it))
-                            }
-                        } ?: stringResource(R.string.history_not_counted),
+                        value = steps?.let { barSteps(it, year, format) }
+                            ?: stringResource(R.string.history_not_counted),
                     ),
                     // What came of it, on a line of its own: after the steps it ran to three.
                     detail = steps?.let { goalState(bar, year, format).replaceFirstChar { it.titlecase(locale) } },
@@ -199,13 +192,21 @@ private fun barDescription(bar: PeriodBar, year: Boolean, format: MeasureFormatt
     val name = if (year) datePattern(bar.start, "MMMMyyyy") else datePattern(bar.start, "EEEEdMMMM")
     val steps =
         bar.steps ?: return stringResource(R.string.history_bar, name, stringResource(R.string.history_not_counted))
-    val amount = if (year) {
-        pluralStringResource(R.plurals.history_steps_a_day, steps, format.steps(steps))
-    } else {
-        pluralStringResource(R.plurals.history_steps, steps, format.steps(steps))
-    }
-    return stringResource(R.string.history_bar_with_goal, name, amount, goalState(bar, year, format))
+    return stringResource(
+        R.string.history_bar_with_goal,
+        name,
+        barSteps(steps, year, format),
+        goalState(bar, year, format),
+    )
 }
+
+/** A bar's height in words: a day's steps, or a month's average day. */
+@Composable
+private fun barSteps(steps: Int, year: Boolean, format: MeasureFormatter): String = pluralStringResource(
+    if (year) R.plurals.history_steps_a_day else R.plurals.history_steps,
+    steps,
+    format.steps(steps),
+)
 
 @Composable
 private fun CalendarCard(

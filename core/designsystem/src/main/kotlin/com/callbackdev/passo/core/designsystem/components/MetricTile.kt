@@ -108,8 +108,10 @@ fun MetricTile(
 
 /**
  * A metric's own scale: the whole range drawn faint, the part up to the value at
- * full strength, the thresholds the meaning line switches at cut in as 2dp gaps, and a disc on
- * the value, ringed in the tile's ground with a hairline so the pale end of a ramp keeps an edge.
+ * full strength, the thresholds the meaning line switches at cut in as 2dp gaps. It runs from edge
+ * to edge of the text above and below it. On a ramp a disc marks the value, ringed in the tile's
+ * ground with a hairline so the pale end keeps an edge: there the value is a place on the scale. A
+ * plain amount has none: at the end of a filled bar it read as a knob to drag.
  *
  * @param colors the scale's colors, low to high; one color for a plain amount.
  */
@@ -130,10 +132,9 @@ fun MetricTrack(
     ) {
         val barHeight = 6.dp.toPx()
         val disc = 12.dp.toPx()
-        val left = disc / 2
-        val width = size.width - disc
+        val width = size.width
         val top = (size.height - barHeight) / 2
-        fun xOf(v: Float) = left + width * ((v - range.start) / (range.endInclusive - range.start)).coerceIn(0f, 1f)
+        fun xOf(v: Float) = width * ((v - range.start) / (range.endInclusive - range.start)).coerceIn(0f, 1f)
         val brush = if (colors.size ==
             1
         ) {
@@ -141,26 +142,28 @@ fun MetricTrack(
         } else {
             Brush.horizontalGradient(
                 colors,
-                startX = left,
-                endX =
-                left + width,
+                startX = 0f,
+                endX = width,
             )
         }
         val radius = CornerRadius(barHeight / 2)
-        drawRoundRect(brush, Offset(left, top), Size(width, barHeight), radius, alpha = 0.35f)
+        drawRoundRect(brush, Offset(0f, top), Size(width, barHeight), radius, alpha = 0.35f)
         val x = xOf(value)
-        drawRoundRect(brush, Offset(left, top), Size((x - left).coerceAtLeast(0f), barHeight), radius)
+        // An amount just begun is a dot, not a sliver of its rounded end.
+        if (x > 0f) drawRoundRect(brush, Offset(0f, top), Size(x.coerceAtLeast(barHeight), barHeight), radius)
         val gap = 2.dp.toPx()
         for (threshold in thresholds) {
             drawRect(ground, Offset(xOf(threshold) - gap / 2, top), Size(gap, barHeight))
         }
-        val discColor = if (colors.size == 1) colors[0] else lerpRamp(colors, (x - left) / width)
-        drawCircle(ground, radius = disc / 2, center = Offset(x, size.height / 2))
-        drawCircle(discColor, radius = disc / 2 - 2.dp.toPx(), center = Offset(x, size.height / 2))
+        if (colors.size == 1) return@Canvas
+        // Whole at either end of the scale.
+        val center = Offset(x.coerceIn(disc / 2, width - disc / 2), size.height / 2)
+        drawCircle(ground, radius = disc / 2, center = center)
+        drawCircle(lerpRamp(colors, x / width), radius = disc / 2 - 2.dp.toPx(), center = center)
         drawCircle(
             outline.copy(alpha = 0.6f),
             radius = disc / 2 - 2.dp.toPx(),
-            center = Offset(x, size.height / 2),
+            center = center,
             style = Stroke(1f),
         )
     }

@@ -94,7 +94,7 @@
     <string name="insights_vs_before_more">Negli ultimi 7 giorni, il %1$s in più dei 7\u00A0prima.</string>
     <string name="insights_vs_before_less">Negli ultimi 7 giorni, il %1$s in meno dei 7\u00A0prima.</string>
     <string name="insights_averages_not_yet">Le medie dei 7 e dei 30 giorni arrivano quando quei giorni sono completi.</string>
-    <string name="insights_averages_caption">Oggi resta fuori dai 7 e dai 30 giorni finché non è finito; un giorno senza passi conta come zero.</string>
+    <string name="insights_averages_caption">Nei 7 e nei 30 giorni oggi non c’è, finché non è finito.</string>
 
     <string name="insights_group_totals">In tutto, dal %1$s</string>
     <string name="insights_total_steps">Passi</string>
@@ -120,7 +120,7 @@
     <string name="insights_group_year">Il tuo anno a piedi</string>
     <string name="insights_year_so_far">%1$d finora</string>
     <string name="insights_year_full">%1$d</string>
-    <string name="insights_year_body">Ogni anno raccontato in pagine: i passi, i mesi, il giorno migliore.</string>
+    <string name="insights_year_body">Ogni anno raccontato in pagine.</string>
     <string name="insights_year_season_title">Il tuo %1$d a piedi</string>
     <string name="insights_year_season_body">Il tuo anno raccontato in pagine, dai tuoi giorni.</string>
     <string name="insights_year_open">Apri</string>

@@ -10,6 +10,19 @@ All notable changes to Passo are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **Today, tidier.** Behind your usual pace, it says first how many steps are left and how long a
+  walk that is (the widgets too). The date, your streak and the settings stay in place while you
+  scroll, the streak opens Insights, and the notes under the numbers are one short line.
+- **Quieter lists and bars.** A walk found in your steps takes one line less, in History too, and a
+  bar that only fills no longer wears a knob.
+- **History reads as Today does.** A day has its distance, calories and active minutes in one row
+  under its sentence. With nothing touched, a week or a month says its best day, a year its best
+  month.
+- **The guide, up to date.** It now tells of intensity, the three notices, reading History, Your year
+  on foot and the widgets' finishes.
+
 ### Fixed
 
 - **The widgets' finishes without bands.** Glass had a greyish stripe a third of the way down, and
@@ -37,6 +50,9 @@ All notable changes to Passo are documented here. The format follows
 - **History follows the day.** Left on today or this week, it moves on with it; left on an earlier
   page, it stays there.
 - **Miles.** A goal of one mile reads «1.00 mi», not «0.99».
+- **Outings, small cuts mended.** A label cut short on small phones in Italian, a distance parted from
+  its unit, and an empty line on the card of an outing under way.
+- **An outing just started comes into view** on a small phone or at a large text size too.
 - **A shortcut to an outing you deleted**, still on the home screen, says so when touched.
 - **Widget settings.** The preview shows the last seven days when you choose them.
 - **The weekly summary** is no longer skipped when you reach your goal just before it comes.

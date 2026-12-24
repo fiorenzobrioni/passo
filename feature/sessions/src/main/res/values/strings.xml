@@ -13,9 +13,9 @@
     <string name="sessions_new">New outing</string>
     <string name="sessions_empty">No outings kept. Make one: a goal, a pace, and the signals you want on the way.</string>
     <!-- «≈ 2,000 steps · 1.40 km» on the card, read aloud as «About 2,000 steps · 1.40 km, estimated». -->
-    <string name="sessions_estimate_short">≈ %1$s · %2$s</string>
+    <string name="sessions_estimate_short">≈\u00A0%1$s · %2$s</string>
     <string name="sessions_estimate">About %1$s · %2$s, estimated</string>
-    <string name="sessions_rest_now_short">%1$s left · ≈ %2$s</string>
+    <string name="sessions_rest_now_short">%1$s left · ≈\u00A0%2$s</string>
     <string name="sessions_rest_now">%1$s left today · %2$s, estimated</string>
     <string name="sessions_rest_met">Today’s goal is met: nothing left to walk</string>
     <!-- «Signals at 25%, 50% and at the goal, with vibration». -->
