@@ -19,6 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.callbackdev.passo.core.designsystem.components.DoorCard
 import com.callbackdev.passo.core.designsystem.components.PlaceText
 import com.callbackdev.passo.core.designsystem.components.SettingsGroup
 import com.callbackdev.passo.core.designsystem.components.WayMapView
@@ -89,6 +90,8 @@ internal fun WayCard(progress: WayProgress, format: MeasureFormatter, onOpen: ()
                     progress = { progress.fraction.toFloat() },
                     color = PassoTheme.colors.goal,
                     trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                    // No dot at the far end: no other bar of the app has one.
+                    drawStopIndicator = {},
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
@@ -115,29 +118,11 @@ internal fun WayCard(progress: WayProgress, format: MeasureFormatter, onOpen: ()
 /** With no way under way: the door to the Ways, after what the steps add up to. */
 @Composable
 internal fun WaysDoor(onOpen: () -> Unit) {
-    SettingsGroup(modifier = Modifier.padding(top = 16.dp).testTag(InsightsTags.WAYS_DOOR)) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable(onClick = onOpen, role = Role.Button)
-                .padding(horizontal = ScreenMargin, vertical = 14.dp),
-        ) {
-            // The row icons' quiet ink: the accent is the titles'.
-            Icon(PassoIcons.Way, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(
-                    stringResource(R.string.insights_ways_door_title).unorphaned(),
-                    style = MaterialTheme.typography.bodyLarge,
-                )
-                Text(
-                    stringResource(R.string.insights_ways_door_body).unorphaned(),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Icon(PassoIcons.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-    }
+    DoorCard(
+        icon = PassoIcons.Way,
+        title = stringResource(R.string.insights_ways_door_title),
+        body = stringResource(R.string.insights_ways_door_body),
+        onClick = onOpen,
+        modifier = Modifier.padding(top = 16.dp).testTag(InsightsTags.WAYS_DOOR),
+    )
 }

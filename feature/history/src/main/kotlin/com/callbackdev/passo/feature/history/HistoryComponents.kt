@@ -62,14 +62,13 @@ internal fun PageHeadline(sentence: String, detail: String?, modifier: Modifier 
 }
 
 /**
- * A chart on its ground: title and key, the readout, the plot, and a line under it only where it
- * says what the chart and its readout do not ([caption]; null for the days against their goal,
- * whose key names the line and whose readout says to touch a bar).
+ * A chart on its ground: title and key, the readout, the plot, and a line under it that says how to
+ * read it ([caption]). The readout is for the numbers: never a hint in their place.
  */
 @Composable
 internal fun ChartCard(
     title: String,
-    caption: String?,
+    caption: String,
     modifier: Modifier = Modifier,
     legend: @Composable () -> Unit = {},
     readout: @Composable () -> Unit,
@@ -91,19 +90,17 @@ internal fun ChartCard(
             }
             readout()
             chart()
-            if (caption != null) {
-                Text(
-                    caption.unorphaned(),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            Text(
+                caption.unorphaned(),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }
 
 /**
- * The lines above a chart: what the finger is on, or a hint when it is on nothing, with what
+ * The lines above a chart: what the finger is on, or the bar worth reading when it is on nothing, with what
  * came of it under it ([detail]: the goal met or missed, with its mark when [met]) and the way
  * into it at the end ([action], one short word; [actionLabel] is what a screen reader says).
  * Two lines and a button's height at most, kept whether or not they are there, so the chart

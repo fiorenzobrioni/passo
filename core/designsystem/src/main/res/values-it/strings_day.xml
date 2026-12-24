@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Le tre quantità di un giorno, in Oggi e in un giorno dello Storico: la parola sotto ognuna, il suo nome e che cosa vuol dire per chi ascolta. -->
+<resources>
+    <string name="day_amount_distance">≈ distanza</string>
+    <string name="day_amount_calories">≈ calorie attive</string>
+    <string name="day_amount_active">attivi</string>
+    <string name="day_amount_distance_name">Distanza</string>
+    <string name="day_amount_calories_name">Calorie attive</string>
+    <string name="day_amount_calories_meaning">Stima: solo il movimento, oltre al consumo a riposo</string>
+    <string name="day_amount_active_name">Minuti attivi</string>
+    <string name="day_amount_active_meaning">Minuti con almeno 40 passi</string>
+    <string name="day_amount_spoken">%1$s: %2$s. %3$s</string>
+</resources>

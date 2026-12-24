@@ -51,7 +51,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.layer.GraphicsLayer
-import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -487,7 +486,7 @@ private fun Sentence(session: Session, format: MeasureFormatter) {
     ) {
         Text(
             text = resources.sessionHeadline(session, format),
-            style = MaterialTheme.typography.headlineSmall,
+            style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.testTag(OutingTags.SENTENCE).semantics { heading() },
         )
         Text(whenLine, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -496,6 +495,11 @@ private fun Sentence(session: Session, format: MeasureFormatter) {
         }
     }
 }
+
+/** «47 min», its unit set small as every reading's; from an hour up, «1 h 20 min» as it is said. */
+@Composable
+private fun movingTime(minutes: Int, format: MeasureFormatter, unit: SpanStyle): AnnotatedString =
+    if (minutes < MINUTES_PER_HOUR) format.minutes(minutes).annotated(unit) else AnnotatedString(duration(minutes))
 
 private class Tile(val icon: ImageVector, val label: String, val value: AnnotatedString, val meaning: String)
 
@@ -534,7 +538,7 @@ private fun Numbers(session: Session, altitudes: AltitudeSource?, format: Measur
     tiles += Tile(
         PassoIcons.Clock,
         stringResource(R.string.outing_moving),
-        AnnotatedString(duration(movingMinutes)),
+        movingTime(movingMinutes, format, unit),
         stringResource(R.string.outing_moving_meaning),
     )
     session.pace()?.let {
@@ -784,7 +788,7 @@ private fun ShareCard(state: OutingUiState, route: DrawnRoute, format: MeasureFo
                         format.distance(session.totals.distanceMeters).annotated(unit),
                         stringResource(R.string.outing_distance),
                     ),
-                    StripStat(AnnotatedString(duration(minutes)), stringResource(R.string.outing_moving)),
+                    StripStat(movingTime(minutes, format, unit), stringResource(R.string.outing_moving)),
                     pace?.let { StripStat(AnnotatedString(it.number), resources.unitOf(it)) },
                 ),
                 minShare = 0.dp,

@@ -83,17 +83,17 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.callbackdev.passo.core.designsystem.components.DayAmounts
 import com.callbackdev.passo.core.designsystem.components.DayTrend
 import com.callbackdev.passo.core.designsystem.components.DayTrendChart
+import com.callbackdev.passo.core.designsystem.components.DoorCard
 import com.callbackdev.passo.core.designsystem.components.MetricTrack
 import com.callbackdev.passo.core.designsystem.components.OutingList
 import com.callbackdev.passo.core.designsystem.components.ProgressRing
 import com.callbackdev.passo.core.designsystem.components.SessionCard
 import com.callbackdev.passo.core.designsystem.components.SessionCardActions
-import com.callbackdev.passo.core.designsystem.components.StatStrip
 import com.callbackdev.passo.core.designsystem.components.StatusCard
 import com.callbackdev.passo.core.designsystem.components.StatusTone
-import com.callbackdev.passo.core.designsystem.components.StripStat
 import com.callbackdev.passo.core.designsystem.components.TrendPoint
 import com.callbackdev.passo.core.designsystem.components.reveal
 import com.callbackdev.passo.core.designsystem.format.annotated
@@ -102,7 +102,6 @@ import com.callbackdev.passo.core.designsystem.format.clockTime
 import com.callbackdev.passo.core.designsystem.format.longDate
 import com.callbackdev.passo.core.designsystem.format.rememberMeasureFormatter
 import com.callbackdev.passo.core.designsystem.format.text
-import com.callbackdev.passo.core.designsystem.format.unorphaned
 import com.callbackdev.passo.core.designsystem.icons.PassoIcons
 import com.callbackdev.passo.core.designsystem.theme.GroupShape
 import com.callbackdev.passo.core.designsystem.theme.PassoTheme
@@ -517,72 +516,21 @@ private fun Ring(state: TodayUiState, format: MeasureFormatter, onCelebrated: (L
 private val RING_MAX_DIAMETER = 256.dp
 private val RING_STROKE = 12.dp
 
-/**
- * The day's three answers to "how much" (distance, active calories, active minutes), under the
- * sentence, so the first screen answers them without a scroll; one line under the row says what
- * the estimates rest on. Each is one node for a screen reader, read with its own meaning, so the
- * shared line is not read again. Three across while each third holds the reader's text size,
- * else one above the other.
- */
+/** The day's three amounts, under the sentence, so the first screen answers "how much" without a scroll. */
 @Composable
 private fun Stats(state: TodayUiState, format: MeasureFormatter) {
     val metrics = state.overview.metrics
-    val unit = SpanStyle(fontSize = 15.sp, fontWeight = FontWeight.Normal)
-    val distance = format.distance(metrics.distanceMeters)
-    val energy = format.energy(metrics.activeKcal)
-    val active = format.minutes(metrics.activeMinutes)
     val stepLength = format.stepLength(state.walkingStepLength).text()
-    val stats = listOf(
-        StripStat(
-            value = distance.annotated(unit),
-            label = stringResource(R.string.today_stat_distance),
-            spoken = stringResource(
-                R.string.today_metric_spoken,
-                stringResource(R.string.today_metric_distance),
-                distance.text(),
-                stringResource(R.string.today_metric_distance_meaning, stepLength),
-            ),
-        ),
-        StripStat(
-            value = energy.annotated(unit),
-            label = stringResource(R.string.today_stat_calories),
-            spoken = stringResource(
-                R.string.today_metric_spoken,
-                stringResource(R.string.today_metric_calories),
-                energy.text(),
-                stringResource(R.string.today_metric_calories_meaning),
-            ),
-        ),
-        StripStat(
-            value = active.annotated(unit),
-            label = stringResource(R.string.today_stat_active),
-            spoken = stringResource(
-                R.string.today_metric_spoken,
-                stringResource(R.string.today_metric_active),
-                active.text(),
-                stringResource(R.string.today_metric_active_meaning),
-            ),
-        ),
+    DayAmounts(
+        distanceMeters = metrics.distanceMeters,
+        activeKcal = metrics.activeKcal,
+        activeMinutes = metrics.activeMinutes,
+        note = stringResource(R.string.today_stats_note, stepLength),
+        distanceMeaning = stringResource(R.string.today_metric_distance_meaning, stepLength),
+        format = format,
+        modifier = Modifier.padding(horizontal = ScreenMargin).testTag(TodayTags.STATS),
     )
-    Column(
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier.fillMaxWidth().padding(horizontal = ScreenMargin).testTag(TodayTags.STATS),
-    ) {
-        // Each amount centred on its third, as the ring and the sentence above are on the page:
-        // one axis down the first screen (owner, 10 Nov 2026).
-        StatStrip(stats, minShare = STAT_MIN_WIDTH)
-        Text(
-            text = stringResource(R.string.today_stats_note, stepLength).unorphaned(),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp).clearAndSetSemantics { },
-        )
-    }
 }
-
-/** A third narrower than this, at the reader's text size, stacks the three amounts. */
-private val STAT_MIN_WIDTH = 96.dp
 
 /**
  * The count, in the hero's voice, counting up from zero the first time the screen shows it and
@@ -848,50 +796,19 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawSwatch(color: C
 /**
  * The way to an outing (PLANNING.md §11 Phase 10): one row under the day, as wide as the cards, to
  * the page where they are kept and started, with the line that says what one is (a centred pill
- * read as left over, the Today review of 10 Nov 2026). On the cards' own ground, its color in the
- * mark's disc alone, as an outing's row in the day's list: filled, it was the heaviest thing on the
- * page in the dark (24 Dec 2026). Not while one is under way: its card stands
+ * read as left over, the Today review of 10 Nov 2026). Not while one is under way: its card stands
  * here instead. The reader who never walks with a goal can take it away in Settings, where the page
  * stays one row away; an outing started from a shortcut or a reminder still shows its card.
  */
 @Composable
 private fun StartOuting(onOpenSessions: () -> Unit, modifier: Modifier) {
-    Surface(
+    DoorCard(
+        icon = PassoIcons.Outing,
+        title = stringResource(R.string.today_start_outing),
+        body = stringResource(R.string.today_start_outing_body),
         onClick = onOpenSessions,
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        shape = GroupShape,
-        modifier = modifier.fillMaxWidth().padding(horizontal = ScreenMargin).testTag(TodayTags.START_OUTING),
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-            modifier = Modifier.heightIn(min = 64.dp).padding(horizontal = 16.dp, vertical = 14.dp),
-        ) {
-            Surface(
-                color = MaterialTheme.colorScheme.primaryContainer,
-                shape = CircleShape,
-                modifier = Modifier.size(36.dp),
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(PassoIcons.Outing, contentDescription = null, modifier = Modifier.size(20.dp))
-                }
-            }
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(stringResource(R.string.today_start_outing), style = MaterialTheme.typography.titleSmall)
-                Text(
-                    stringResource(R.string.today_start_outing_body),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Icon(
-                PassoIcons.ChevronRight,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(24.dp),
-            )
-        }
-    }
+        modifier = modifier.testTag(TodayTags.START_OUTING),
+    )
 }
 
 /** Today's walks and finished outings, found in the minutes already counted (PLANNING.md §6.1). */

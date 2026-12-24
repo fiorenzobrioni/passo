@@ -264,7 +264,7 @@ class TodayScreenTest {
         show(state(), onOpenSessions = { opened = true })
 
         compose.onNodeWithTag(TodayTags.LIST).performScrollToNode(hasTestTag(TodayTags.START_OUTING))
-        compose.onNodeWithText("Start an outing").performClick()
+        compose.onNodeWithText("Start an\u00A0outing").performClick()
         assertThat(opened).isTrue()
     }
 
@@ -320,7 +320,7 @@ class TodayScreenTest {
 
         compose.onNodeWithTag(TodayTags.LIST).performScrollToNode(hasTestTag(SessionCardTags.CARD))
         compose.onNodeWithText("Past halfway: 8 min to go.").assertIsDisplayed()
-        compose.onNodeWithText("Start an outing").assertDoesNotExist()
+        compose.onNodeWithText("Start an\u00A0outing").assertDoesNotExist()
         compose.onNodeWithTag(SessionCardTags.PAUSE).performClick()
         assertThat(paused).isTrue()
         snapshot("today_outing")

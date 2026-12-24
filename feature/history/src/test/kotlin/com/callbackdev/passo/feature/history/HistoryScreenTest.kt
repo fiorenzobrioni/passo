@@ -17,6 +17,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertLeftPositionInRootIsEqualTo
 import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
@@ -41,6 +42,7 @@ import com.callbackdev.passo.core.testing.assertAccessible
 import com.callbackdev.passo.core.testing.walkPage
 import com.google.common.truth.Truth.assertThat
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -250,8 +252,25 @@ class HistoryScreenTest {
         // Before counting began, a month is not counted.
         compose.onNode(hasContentDescription("January 2026: not counted")).assertExists()
         // A year with thirty days counted opens as Your year on foot (Phase 12).
-        compose.onNodeWithText("Your 2026 on foot, in pages").assertExists()
+        compose.onNodeWithText("Your 2026\u00A0on\u00A0foot").assertExists()
         snapshot("history_year")
+    }
+
+    @Test
+    fun `with no bar touched, a week reads its best day and a year its best month`() {
+        show(target = HistoryTarget(PeriodScale.WEEK, today.minusWeeks(1)))
+        compose.onNodeWithText("The best day").assertIsDisplayed()
+        compose.onNodeWithText("Year").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("The best month").assertIsDisplayed()
+    }
+
+    @Test
+    fun `a day's three amounts stand under its sentence, as on Today`() {
+        show(target = HistoryTarget(PeriodScale.DAY, today.minusDays(1)))
+        val amounts = compose.onNodeWithTag(HistoryTags.AMOUNTS).assertIsDisplayed().getBoundsInRoot()
+        assertTrue(compose.onNodeWithTag(HistoryTags.CHART).getBoundsInRoot().top > amounts.bottom)
+        compose.onNode(hasContentDescription("Estimate, from your step", substring = true)).assertExists()
     }
 
     @Test

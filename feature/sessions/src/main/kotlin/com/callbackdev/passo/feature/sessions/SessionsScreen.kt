@@ -526,6 +526,9 @@ private fun PlanMark(icon: ImageVector) {
 
 private val START_SIZE = 48.dp
 
+/** An amount that is not parted from its unit at a line's end. */
+private fun String.held(): String = replace(' ', '\u00A0')
+
 /** A line of a plan's card as it is shown and as it is read aloud. */
 private class CardLine(val shown: String, val spoken: String)
 
@@ -560,13 +563,13 @@ private fun estimateLine(plan: SessionPlan, state: SessionsUiState, format: Meas
                 return stringResource(R.string.sessions_rest_met).let { CardLine(it, it) }
             }
             return CardLine(
-                shown = stringResource(R.string.sessions_rest_now_short, steps, distance),
+                shown = stringResource(R.string.sessions_rest_now_short, steps.held(), distance.held()),
                 spoken = stringResource(R.string.sessions_rest_now, steps, distance),
             )
         }
     }
     return CardLine(
-        shown = stringResource(R.string.sessions_estimate_short, first, second),
+        shown = stringResource(R.string.sessions_estimate_short, first.held(), second.held()),
         spoken = stringResource(R.string.sessions_estimate, first, second),
     )
 }

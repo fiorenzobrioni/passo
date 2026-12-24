@@ -27,24 +27,24 @@
     <string name="outing_bead">%1$s · %2$s</string>
 
     <string name="outing_steps">Passi</string>
-    <string name="outing_steps_meaning">Contati dal contapassi del telefono.</string>
+    <string name="outing_steps_meaning">Dal contapassi del telefono</string>
     <string name="outing_distance">Distanza</string>
     <string name="outing_distance_measured">Misurata dai satelliti. I tuoi passi dicevano %1$s.</string>
     <string name="outing_distance_partly">Il %1$s viene dai tuoi passi, dove i satelliti non arrivavano. I soli passi dicevano %2$s.</string>
-    <string name="outing_distance_estimated">Una stima, dai tuoi passi e dalla lunghezza del tuo passo.</string>
-    <string name="outing_moving">Tempo in movimento</string>
-    <string name="outing_moving_meaning">Il tempo in cui camminavi: le soste non ci sono.</string>
+    <string name="outing_distance_estimated">Stima, dal tuo passo</string>
+    <string name="outing_moving">In movimento</string>
+    <string name="outing_moving_meaning">Senza le soste</string>
     <string name="outing_pace">Andatura</string>
-    <string name="outing_pace_meaning">Il tuo tempo in movimento sulla distanza misurata.</string>
+    <string name="outing_pace_meaning">Sulla distanza misurata</string>
     <string name="outing_cadence">Cadenza</string>
-    <string name="outing_cadence_meaning">La tua media mentre eri in movimento.</string>
+    <string name="outing_cadence_meaning">In media, in movimento</string>
     <string name="outing_energy">Calorie attive</string>
-    <string name="outing_energy_meaning">Una stima, dalla distanza e dal tuo peso.</string>
-    <string name="outing_energy_meaning_climb">Una stima, dalla distanza, dalla salita e dal tuo peso.</string>
+    <string name="outing_energy_meaning">Stima, dalla distanza e dal tuo peso</string>
+    <string name="outing_energy_meaning_climb">Stima, dalla distanza, dalla salita e dal tuo peso</string>
     <string name="outing_climb">Salita</string>
     <string name="outing_climb_value">≈\u00A0%1$s</string>
-    <string name="outing_climb_meaning">Circa %1$s in discesa. Una stima, dalla pressione dell’aria e dai satelliti.</string>
-    <string name="outing_climb_meaning_satellites">Circa %1$s in discesa. Una stima approssimativa, dai soli satelliti: questo telefono non ha un sensore di pressione.</string>
+    <string name="outing_climb_meaning">Circa %1$s in discesa. Stima, dalla pressione dell’aria e dai satelliti.</string>
+    <string name="outing_climb_meaning_satellites">Circa %1$s in discesa. Stima approssimativa, dai soli satelliti: questo telefono non ha un sensore di pressione.</string>
     <string name="outing_tile_spoken">%1$s: %2$s. %3$s</string>
 
     <string name="outing_splits_km">Chilometro per chilometro</string>

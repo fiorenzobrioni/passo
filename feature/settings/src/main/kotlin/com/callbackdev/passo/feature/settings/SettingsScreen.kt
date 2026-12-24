@@ -61,6 +61,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.callbackdev.passo.core.designsystem.components.DENSE_TARGETS_TAG
+import com.callbackdev.passo.core.designsystem.components.DoorCard
 import com.callbackdev.passo.core.designsystem.components.GroupDivider
 import com.callbackdev.passo.core.designsystem.components.GroupHeader
 import com.callbackdev.passo.core.designsystem.components.InfoRow
@@ -1034,29 +1035,13 @@ private fun TileRow() {
  */
 @Composable
 private fun GuideCard(onOpenGuide: () -> Unit) {
-    Surface(
+    DoorCard(
+        icon = PassoIcons.Info,
+        title = stringResource(R.string.settings_guide),
+        body = stringResource(R.string.settings_guide_note),
         onClick = onOpenGuide,
-        color = MaterialTheme.colorScheme.primaryContainer,
-        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-        shape = GroupShape,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(start = ScreenMargin, end = ScreenMargin, top = 8.dp)
-            .testTag(SettingsTags.GUIDE),
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-            modifier = Modifier.padding(16.dp),
-        ) {
-            Icon(PassoIcons.Info, contentDescription = null, modifier = Modifier.size(24.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.weight(1f)) {
-                Text(stringResource(R.string.settings_guide), style = MaterialTheme.typography.titleSmall)
-                Text(stringResource(R.string.settings_guide_note), style = MaterialTheme.typography.bodyMedium)
-            }
-            Icon(PassoIcons.ChevronRight, contentDescription = null)
-        }
-    }
+        modifier = Modifier.padding(top = 8.dp).testTag(SettingsTags.GUIDE),
+    )
 }
 
 @Composable

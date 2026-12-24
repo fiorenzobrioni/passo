@@ -78,5 +78,8 @@ PLANNING.md §15, «Today reviewed again: eight touches, no redesign».
 - **A streak's mark follows the ring's color**: the primary until today joins it, then the goal's green.
 - **A disc on a track is a place on a scale** (`MetricTrack`'s ramps). A bar that only fills has none:
   it read as a knob, as the ring's dot did.
-- **A door on Today stands on the cards' ground**, its color in its mark's disc, not on a filled
-  container.
+- **A door that stands by itself is a `DoorCard`**: on the cards' ground, its color in its mark's disc,
+  not on a filled container. An outing, the guide, a year, the ways.
+- **A day's amounts are `DayAmounts`**, on Today and on a day of History: one way, one order.
+- **A chart's readout is for numbers**: untouched, it reads the bar worth reading, never a hint.
+- **What is picked wears the secondary**: a tab, a segment, a chip, the first run's too.

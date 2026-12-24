@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A day’s three amounts, on Today and on a day of History: the word under each, its name and what it means for a screen reader. -->
+<resources>
+    <string name="day_amount_distance">≈ distance</string>
+    <string name="day_amount_calories">≈ active calories</string>
+    <string name="day_amount_active">active</string>
+    <string name="day_amount_distance_name">Distance</string>
+    <string name="day_amount_calories_name">Active calories</string>
+    <string name="day_amount_calories_meaning">Estimate: movement only, on top of your resting burn</string>
+    <string name="day_amount_active_name">Active minutes</string>
+    <string name="day_amount_active_meaning">Minutes with 40 steps or more</string>
+    <string name="day_amount_spoken">%1$s: %2$s. %3$s</string>
+</resources>

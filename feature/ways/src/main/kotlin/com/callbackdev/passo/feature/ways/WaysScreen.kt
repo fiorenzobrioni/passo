@@ -295,6 +295,8 @@ internal fun WayProgressBar(view: JourneyView, format: MeasureFormatter, modifie
             progress = { view.progress.fraction.toFloat() },
             color = PassoTheme.colors.goal,
             trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+            // No dot at the far end: no other bar of the app has one.
+            drawStopIndicator = {},
             modifier = Modifier.fillMaxWidth(),
         )
         Text(

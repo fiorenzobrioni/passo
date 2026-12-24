@@ -78,9 +78,10 @@
     <string name="history_chart_months">Daily average by month</string>
     <string name="history_chart_legend_goal">Goal</string>
     <string name="history_chart_legend_walks">Walks</string>
-    <string name="history_readout_hint">Touch a bar to read it</string>
-    <!-- Under the hour and its steps, with no bar touched. -->
+    <string name="history_readout_hint">Touch a bar to read it.</string>
     <string name="history_readout_busiest">The busiest hour</string>
+    <string name="history_readout_best_day">The best day</string>
+    <string name="history_readout_best_month">The best month</string>
     <plurals name="history_steps">
         <item quantity="one">%1$s step</item>
         <item quantity="other">%1$s steps</item>
@@ -103,9 +104,7 @@
     <string name="history_open">Open</string>
     <string name="history_open_day">Open day</string>
     <string name="history_open_month">Open month</string>
-    <string name="history_caption_hours">Shaded: the walks. Touch a bar to read its hour.</string>
-    <!-- The same line on a day with no walk to shade. -->
-    <string name="history_caption_hours_plain">Touch a bar to read its hour.</string>
+    <string name="history_caption_hours">Touch a bar to read its hour.</string>
     <string name="history_caption_months">Each bar is the month’s average day.</string>
     <!-- Spoken: a chart as a whole -->
     <string name="history_chart_description">%1$s. %2$s.</string>
@@ -125,27 +124,29 @@
     <string name="history_metric_distance">Distance</string>
     <string name="history_metric_distance_meaning">Estimate, from each day’s step</string>
     <string name="history_metric_distance_day_meaning">Estimate, from your step</string>
+    <string name="history_day_amounts_note">Estimates from your step</string>
     <string name="history_metric_calories">Active calories</string>
     <string name="history_metric_calories_meaning">Estimate, movement only</string>
     <string name="history_metric_active">Active minutes</string>
     <string name="history_metric_active_meaning">With 40 steps or more</string>
     <string name="history_metric_brisk">Brisk minutes</string>
-    <!-- The same, short enough for one line of a tile half a phone wide. -->
-    <string name="history_metric_brisk_short">Brisk minutes</string>
     <plurals name="history_metric_brisk_week_left">
         <item quantity="one">%1$d to go for the WHO’s 150 a week</item>
         <item quantity="other">%1$d to go for the WHO’s 150 a week</item>
     </plurals>
     <string name="history_metric_brisk_week_done">The WHO’s 150 a week: done</string>
-    <string name="history_metric_brisk_day">From 100 steps a minute</string>
+    <plurals name="history_metric_brisk_day">
+        <item quantity="one">A day’s share of the WHO’s 150 a week is %1$d</item>
+        <item quantity="other">A day’s share of the WHO’s 150 a week is %1$d</item>
+    </plurals>
     <string name="history_metric_spoken">%1$s: %2$s. %3$s</string>
 
     <!-- The walks -->
     <string name="history_walks_title">Walks</string>
-    <string name="history_walks_caption">Found in the day’s steps, with no extra sensor. Distance and calories are estimates.</string>
 
     <!-- Nothing yet -->
     <string name="history_empty_title">History starts with your first day</string>
     <string name="history_empty_body">Every day Passo counts is kept here, on the phone. Come back tomorrow for your first full day.</string>
-    <string name="history_year_pages">Your %1$d on foot, in pages</string>
+    <string name="history_year_pages">Your %1$d on foot</string>
+    <string name="history_year_pages_body">The year told in pages</string>
 </resources>

@@ -104,17 +104,9 @@
 
     <!-- The metric tiles -->
     <!-- The three answers to “how much”, under the sentence; the estimates say so. -->
-    <string name="today_stat_distance">≈ distance</string>
-    <string name="today_stat_calories">≈ active calories</string>
-    <string name="today_stat_active">active</string>
     <string name="today_stats_note">Estimates from your %1$s step</string>
     <string name="today_intensity_title">Intensity</string>
-    <string name="today_metric_distance">Distance</string>
     <string name="today_metric_distance_meaning">Estimate, with a step of %1$s</string>
-    <string name="today_metric_calories">Active calories</string>
-    <string name="today_metric_calories_meaning">Estimate: movement only, on top of your resting burn</string>
-    <string name="today_metric_active">Active minutes</string>
-    <string name="today_metric_active_meaning">Minutes with 40 steps or more</string>
     <string name="today_metric_brisk">Brisk minutes</string>
     <plurals name="today_metric_brisk_left">
         <item quantity="one">%1$d more for today’s share of the WHO’s 150 a week</item>

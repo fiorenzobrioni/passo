@@ -112,17 +112,9 @@
     <string name="today_walks_title">Camminate di oggi</string>
 
     <!-- Le metriche -->
-    <string name="today_stat_distance">≈ distanza</string>
-    <string name="today_stat_calories">≈ calorie attive</string>
-    <string name="today_stat_active">attivi</string>
     <string name="today_stats_note">Stime con il tuo passo di %1$s</string>
     <string name="today_intensity_title">Intensità</string>
-    <string name="today_metric_distance">Distanza</string>
     <string name="today_metric_distance_meaning">Stima, con un passo di %1$s</string>
-    <string name="today_metric_calories">Calorie attive</string>
-    <string name="today_metric_calories_meaning">Stima: solo il movimento, oltre al consumo a riposo</string>
-    <string name="today_metric_active">Minuti attivi</string>
-    <string name="today_metric_active_meaning">Minuti con almeno 40 passi</string>
     <string name="today_metric_brisk">Minuti a passo svelto</string>
     <plurals name="today_metric_brisk_left">
         <item quantity="one">Ancora %1$d per la quota di oggi dei 150 a settimana dell’OMS</item>
