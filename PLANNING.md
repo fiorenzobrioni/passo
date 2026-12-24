@@ -1381,6 +1381,47 @@ This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written 
   than 44, which throws. No card of Passo reached it: under 120 dp «At a glance» is the ring alone
   (`dotRingSize`), and «In words» draws no circle. The function now keeps its floor at any width, so
   it no longer rests on that threshold; no card changes. With a test.
+- **24 Dec 2026.** **Today reviewed again: eight touches, no redesign** (owner, 24 Dec 2026: "Fai una
+  review del design e UI/UX della schermata principale", then "Procedi con tutti e otto i ritocchi").
+  The page was read whole, in Italian, in both themes, at dawn, on the first day and on a small
+  phone. Its frame stays: the ring, the sentence, the three amounts, the chart, the order of the
+  cards. What changed:
+  - **Behind a usual day, what is left comes first** (`TodayOverview.of`): «Ne mancano 1.591: circa 16
+    minuti a passo svelto», the comparison under it. In large there was the half that helps less.
+    Ahead or on pace, as before. The widgets' sentence is the same headline and changes with it.
+  - **The date, the streak and the gear stay**, as History's and Insights' header does: they were the
+    list's first item, and the page scrolled under the phone's clock (read in the code). The gear
+    is where the other two tabs have it (4dp lower than it was).
+  - **A plain walk goes unnamed in its row** (`WalkRow`, History's day too): the list's title says it.
+    A run and a mix keep their name, an outing its own. The violet disc stays: it is a walk's
+    colour in History's chart.
+  - **One line under the three amounts, one under the chart.** «Stime con il tuo passo di 74 cm»: what
+    an active minute and a calorie are was already in the guide, and in what TalkBack reads.
+    «Di solito: i giovedì delle ultime 4 settimane», by its weekday. How to read an hour is said
+    only while there is no usual line yet, in the first weeks, and in the guide. This shortens the
+    line decided on 10 Nov 2026 (archive 04, «Today reviewed for a premium first screen»).
+  - **The streak is a door** to Insights: a pill beside a button was touched as one.
+  - **«Start an outing» on the cards' own ground**, its colour in its mark's disc: filled, in the dark
+    it was the heaviest thing on the page. This changes the same entry of archive 04.
+  - **`MetricTrack` from edge to edge** of its text (it stood 6dp in), with a disc only on a ramp,
+    where the value is a place on a scale. History's week and the guide too.
+  - **No «usual 0»** above the chart before anyone's first steps: the line is empty, its room kept.
+
+  **The streak's mark is one colour in the two pages** (owner, the same day: "passiamo
+  all'incoerenza dell'icona della serie"): blue on Today, green in Insights. Now the ring's rule on
+  both: the primary while today has still to join, the goal's green once it has.
+
+  **Found on the way, and fixed**: an outing begun with the page scrolled down stayed out of view
+  where the hero fills the screen (a small phone, a large text size): the page went back to its top
+  and stopped there. `reveal` now goes on to the card's own place. The test that was there failed
+  as soon as the header left the list.
+
+  **Verified here**: every module's unit tests, new ones for each change of behaviour, the pages
+  looked at in both themes and at twice the text size. README's pictures of Today, the open outing
+  and Insights drawn again. **Not seen here**: a phone. A box in Open.
+
+  **The other pages were read too**, on the same day, for what would keep them of a piece with this
+  one: the proposals are with the owner, none built.
 
 ### Open
 
@@ -1466,3 +1507,8 @@ This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written 
   grounds without bands»): Glass on a four-by-two, on a colour and on Dark, at 100% and at 60%: no
   stripe and no steps; Glow and Aurora the same; the card still there after a redraw and after
   turning the phone.
+
+- [ ] **On a device (owner): Today's eight touches** («Decided», 24 Dec 2026): the header still while
+  the page scrolls, clear of the phone's clock; the streak's touch; the sentence behind a usual
+  day, on Today and on a widget; an outing started from the launcher with the page scrolled down;
+  both themes, a large text size, TalkBack on the streak.

@@ -45,6 +45,14 @@ class TodayOverviewTest {
     }
 
     @Test
+    fun `behind a usual day the headline is what is left, and the detail compares`() {
+        val today = overview(listOf(DayMinute(600, 2_000)), typical = typicalOf(3_000))
+
+        assertThat(today.headline).isEqualTo(Headline.ToGo(6_000, 60))
+        assertThat(today.detail).isEqualTo(Headline.VersusUsual(Pace.Behind(1_000)))
+    }
+
+    @Test
     fun `a small difference from usual is on pace`() {
         assertThat(TodayOverview.paceOf(3_100, 3_000)).isEqualTo(Pace.OnPace)
         assertThat(TodayOverview.paceOf(100, 0)).isEqualTo(Pace.OnPace)

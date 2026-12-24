@@ -178,6 +178,7 @@ private fun MainPages(outings: OutingStarter, door: AppDoor?, onDoorOpened: () -
                 onOpenWay = { way, journey -> open(WayKey(way, journey)) },
                 onOpenYear = { open(YearKey(it)) },
                 onOpenOuting = { open(OutingKey(it)) },
+                onOpenInsights = { nav.switchTab(ShellTab.INSIGHTS) },
                 bottomPadding = barHeight,
                 onOpenWalk = { open(WayKey(it, null)) },
             )

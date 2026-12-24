@@ -30,7 +30,7 @@ sealed interface Headline {
     /** The goal was met at [minuteOfDay], and the day is [over] steps past it. */
     data class GoalReached(val minuteOfDay: Int, val over: Int) : Headline
 
-    /** Compared with a usual day of the same weekday. */
+    /** Compared with a usual day of the same weekday: the sentence ahead or on pace, the detail behind. */
     data class VersusUsual(val pace: Pace) : Headline
 
     /** [steps] still to walk, about [minutes] of brisk walking. */
@@ -123,6 +123,10 @@ data class TodayOverview(
                     pace?.let(Headline::VersusUsual)
 
                 steps == 0 -> Headline.NoStepsYet to walk
+
+                // Behind, what helps comes first: how far the goal is, then the comparison. «971
+                // behind» in large, with sixteen minutes left to walk, said the less useful half.
+                pace is Pace.Behind -> walk to Headline.VersusUsual(pace)
 
                 pace != null -> Headline.VersusUsual(pace) to walk
 

@@ -294,7 +294,12 @@ private fun StreakCard(state: InsightsUiState) {
                 Icon(
                     PassoIcons.Streak,
                     contentDescription = null,
-                    tint = if (running) PassoTheme.colors.goal else MaterialTheme.colorScheme.onSurfaceVariant,
+                    // The ring's color, as beside Today's date: green once today has joined.
+                    tint = when {
+                        !running -> MaterialTheme.colorScheme.onSurfaceVariant
+                        state.lastDays.any { it.today && it.met } -> PassoTheme.colors.goal
+                        else -> MaterialTheme.colorScheme.primary
+                    },
                     modifier = Modifier.size(32.dp),
                 )
                 Column(Modifier.weight(1f)) {

@@ -10,13 +10,16 @@ import com.callbackdev.passo.core.designsystem.theme.PassoMotion
  * Scrolls the least that brings the item [key] whole into view, on the page's spatial spring:
  * what the reader just did shows where they did it, and the page moves only as far as that
  * takes. An item taller than the list keeps its top in view. An item not laid out (scrolled away)
- * is first brought in from [index] (the page's top, say). Under reduced motion the page jumps.
+ * is first brought in from [index] (the page's top, say), and where that leaves it still below the
+ * screen (a small phone, a large text size), from its own place, [itemIndex]. Under reduced motion
+ * the page jumps.
  */
-suspend fun LazyListState.reveal(key: Any, index: Int, reduced: Boolean) {
+suspend fun LazyListState.reveal(key: Any, index: Int, reduced: Boolean, itemIndex: Int = index) {
     // The item that just changed is measured on the next frame, not before.
     withFrameNanos { }
-    if (layoutInfo.visibleItemsInfo.none { it.key == key }) {
-        if (reduced) scrollToItem(index) else animateScrollToItem(index)
+    for (from in listOf(index, itemIndex).distinct()) {
+        if (layoutInfo.visibleItemsInfo.any { it.key == key }) break
+        if (reduced) scrollToItem(from) else animateScrollToItem(from)
         withFrameNanos { }
     }
     val layout = layoutInfo

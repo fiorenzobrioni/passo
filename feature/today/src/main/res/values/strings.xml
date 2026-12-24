@@ -11,6 +11,8 @@
         <item quantity="other">%1$d days in a row at the goal</item>
     </plurals>
 
+    <string name="today_streak_open">Open Insights</string>
+
     <!-- The ring -->
     <string name="today_of_goal">of %1$s steps</string>
     <string name="today_ring_description">%1$s steps of %2$s, %3$s of the goal</string>
@@ -71,7 +73,17 @@
         <item quantity="other">%1$s steps</item>
     </plurals>
     <string name="today_trend_usual">usual %1$s</string>
-    <string name="today_trend_caption">Usual: the same weekday, over the last 4 weeks. Touch the chart to read any hour.</string>
+    <string name="today_trend_caption">Usual: %1$s of the last 4 weeks.</string>
+    <!-- The weekdays of the caption above, from Monday. -->
+    <string-array name="today_trend_weekdays">
+        <item>the Mondays</item>
+        <item>the Tuesdays</item>
+        <item>the Wednesdays</item>
+        <item>the Thursdays</item>
+        <item>the Fridays</item>
+        <item>the Saturdays</item>
+        <item>the Sundays</item>
+    </string-array>
     <string name="today_trend_caption_no_usual">Touch the chart to read it. The usual line appears once two past weeks of the same weekday are recorded.</string>
     <plurals name="today_trend_description">
         <item quantity="one">Your day so far: %1$s step.</item>
@@ -95,7 +107,7 @@
     <string name="today_stat_distance">≈ distance</string>
     <string name="today_stat_calories">≈ active calories</string>
     <string name="today_stat_active">active</string>
-    <string name="today_stats_note">Estimates from your %1$s step. Calories count movement only; active minutes have 40 steps or more.</string>
+    <string name="today_stats_note">Estimates from your %1$s step</string>
     <string name="today_intensity_title">Intensity</string>
     <string name="today_metric_distance">Distance</string>
     <string name="today_metric_distance_meaning">Estimate, with a step of %1$s</string>

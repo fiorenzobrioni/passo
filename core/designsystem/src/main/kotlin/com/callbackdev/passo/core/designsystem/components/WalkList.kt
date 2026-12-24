@@ -281,11 +281,15 @@ private fun WalkRow(walk: Walk, format: MeasureFormatter, keepEndFree: Boolean =
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Text(
-                text = kind,
-                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Medium),
-                color = MaterialTheme.colorScheme.tertiary,
-            )
+            // A plain walk goes unnamed: the list's title says what they are, and the mark; a run
+            // or a mix is the news.
+            if (walk.type != WalkType.WALK) {
+                Text(
+                    text = kind,
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Medium),
+                    color = MaterialTheme.colorScheme.tertiary,
+                )
+            }
             Figures(counted, estimated)
         }
         if (keepEndFree) Spacer(Modifier.size(ChevronSize))

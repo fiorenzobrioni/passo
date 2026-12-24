@@ -11,6 +11,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertContentDescriptionContains
+import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertLeftPositionInRootIsEqualTo
@@ -144,6 +145,7 @@ class TodayScreenTest {
         sessionActions: SessionCardActions = SessionCardActions(),
         onOpenYear: (Int) -> Unit = {},
         onCloseYear: (Int) -> Unit = {},
+        onOpenInsights: () -> Unit = {},
     ) {
         compose.setContent {
             PassoTheme(darkTheme = dark) {
@@ -159,6 +161,7 @@ class TodayScreenTest {
                     onOpenWay = onOpenWay,
                     onOpenYear = onOpenYear,
                     onCloseYear = onCloseYear,
+                    onOpenInsights = onOpenInsights,
                     sessionActions = { sessionActions },
                 )
             }
@@ -585,7 +588,7 @@ class TodayScreenTest {
     fun `the metrics say what they mean`() {
         show(state())
 
-        // Each of the three amounts reads its own meaning; the shared line under them is not read again.
+        // Each of the three amounts reads its own meaning, which the short line under them leaves to the guide.
         compose.onNode(hasContentDescription("Estimate, with a step of 73 cm", substring = true)).assertExists()
         compose.onNode(hasContentDescription("Minutes with 40 steps or more", substring = true)).assertExists()
         compose.onNodeWithTag(
@@ -603,6 +606,47 @@ class TodayScreenTest {
 
         compose.onNodeWithTag(TodayTags.STREAK).assertIsDisplayed()
         compose.onNode(hasContentDescription("12 days in a row at the goal")).assertIsDisplayed()
+    }
+
+    @Test
+    fun `the streak opens Insights`() {
+        var opened = false
+        show(state().copy(streakDays = 12), onOpenInsights = { opened = true })
+
+        compose.onNodeWithTag(TodayTags.STREAK).assertHasClickAction().performClick()
+        assertThat(opened).isTrue()
+    }
+
+    @Test
+    fun `the date and the gear stay while the page scrolls under them`() {
+        show(state().copy(streakDays = 12, way = way()))
+        val gear = compose.onNode(hasContentDescription("Settings")).getBoundsInRoot()
+
+        compose.onNodeWithTag(TodayTags.LIST).performScrollToKey("way")
+        compose.onNodeWithTag(TodayTags.RING).assertDoesNotExist()
+        compose.onNodeWithText("Thursday, September 24").assertIsDisplayed()
+        assertThat(compose.onNode(hasContentDescription("Settings")).getBoundsInRoot()).isEqualTo(gear)
+        assertThat(compose.onNodeWithTag(TodayTags.LIST).getBoundsInRoot().top).isAtLeast(gear.bottom)
+    }
+
+    @Test
+    fun `behind a usual day, what is left comes first and the comparison under it`() {
+        val behind = state(minutes = listOf(DayMinute(8 * 60, 900)), goal = 5_000)
+        show(behind)
+
+        val left = compose.onNodeWithText(toGo(behind), substring = true, useUnmergedTree = true).getBoundsInRoot()
+        val usual = compose.onNodeWithText("behind your usual pace", substring = true, useUnmergedTree = true)
+        assertThat(usual.getBoundsInRoot().top).isAtLeast(left.bottom)
+    }
+
+    @Test
+    fun `before anyone's first steps the chart reads no usual zero`() {
+        val none = state(minutes = emptyList())
+        show(none.copy(overview = none.overview.copy(usualNow = 0)))
+
+        compose.onNodeWithTag(TodayTags.LIST).performScrollToNode(hasTestTag(TodayTags.TREND))
+        compose.onNodeWithText("usual 0", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Usual: the Thursdays of the last 4 weeks.").assertExists()
     }
 
     @Test
