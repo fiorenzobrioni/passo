@@ -2,7 +2,7 @@
 <resources>
     <string name="guide_title">The guide</string>
     <string name="guide_back">Back</string>
-    <string name="guide_intro">Passo counts your steps with the phone’s own step counter, even when the app is closed, and turns them into a day you can read: a sentence first, then the numbers. This guide walks through the three screens and the outings, says what each one answers, and points out the things worth knowing that a screen cannot say out loud.</string>
+    <string name="guide_intro">Passo counts your steps even when the app is closed, and turns them into a day you can read. Here are the things a screen cannot say out loud.</string>
 
     <!-- The map -->
     <string name="guide_map_title">The three screens</string>
@@ -12,126 +12,116 @@
     <string name="guide_map_history">Every day counted, by day, week, month and year.</string>
     <string name="guide_map_insights_name">Insights</string>
     <string name="guide_map_insights">Streaks, records and averages, as the days add up.</string>
-    <string name="guide_map_note">The settings are behind the gear at the top of each screen. Your outings start from Today, or from the settings.</string>
+    <string name="guide_map_note">The settings are behind the gear, on each screen. Your outings start from Today, or from the settings.</string>
 
     <!-- How Passo counts -->
     <string name="guide_counting_title">How Passo counts</string>
-    <string name="guide_counting_p1">The phone has a step counter of its own, a small chip that counts with very little battery. Passo reads it in the background from the moment the phone starts, whether you open the app or not, and keeps what it reads on the phone.</string>
+    <string name="guide_counting_p1">The phone has a step counter of its own, a small chip that needs very little battery. Passo reads it from the moment the phone starts, whether you open the app or not.</string>
     <string name="guide_counting_notification_title">The notification that stays</string>
-    <string name="guide_counting_notification_body">Android asks an app that keeps working in the background to say so. Passo’s notification shows today’s steps and never makes a sound; in the settings it can be made smaller, or turned off, and counting goes on.</string>
+    <string name="guide_counting_notification_body">Android asks an app that works in the background to say so. The notification shows today’s steps and never makes a sound; turn it off and counting goes on.</string>
     <string name="guide_counting_late_title">Steps that arrive in a batch</string>
-    <string name="guide_counting_late_body">With the screen off, the chip holds the steps and hands them over a few minutes at a time, so the phone can sleep. That is why the count can jump when you look at it. Each batch says when its steps were taken, so they land in the right minute and on the right day, midnight included.</string>
+    <string name="guide_counting_late_body">With the screen off, the chip hands the steps over a few minutes at a time, so the phone can sleep: that is why the count can jump when you look at it. Every step still lands in its own minute and on its own day.</string>
     <string name="guide_counting_restart_title">Off for the night</string>
-    <string name="guide_counting_restart_body">Switching the phone off or restarting it loses nothing: Passo saves the count as the phone shuts down and picks it up again at the next start, on its own. Only a phone that goes dark all at once, with a flat battery, can lose its last few minutes.</string>
+    <string name="guide_counting_restart_body">Switching the phone off or restarting it loses nothing. Only a phone that goes dark all at once, with a flat battery, can lose its last few minutes.</string>
     <string name="guide_counting_stops_title">When counting stops</string>
-    <string name="guide_counting_stops_body">Without the “Physical activity” permission Passo cannot read the step counter, and while counting is paused the steps you take are not counted. Either way Today says so at the top, with the way back.</string>
+    <string name="guide_counting_stops_body">Without the “Physical activity” permission, or with counting paused, steps are not counted. Today says so at the top, with the way back.</string>
 
     <!-- Today -->
     <string name="guide_today_title">Today</string>
-    <string name="guide_today_p1">The ring is today’s steps against today’s goal. The small notch on it, dashed like the usual day in the chart below, is where a usual day of the same weekday stands by this hour, so the ring alone says whether the day is ahead or behind. Once the goal is met the ring turns green; past the goal a thin line starts a second lap, up to twice the goal. Under the sentence, the day’s distance, active calories and active minutes so far, the first two with “≈” because they are estimates.</string>
+    <string name="guide_today_p1">The ring is today’s steps against your goal. The dashed notch is where a usual day of yours stands by this hour: it alone says whether you are ahead or behind. Once the goal is met the ring turns green, and past it a second lap starts.</string>
     <string name="guide_sample_of_goal">of %1$s steps</string>
     <string name="guide_today_ring_caption">An example: a day a little ahead of the notch of a usual day.</string>
     <string name="guide_today_sentence_title">The sentence</string>
-    <string name="guide_today_sentence_body">The words under the ring say how the day is going: how far ahead of your usual pace you are, or, when you are behind it, how many steps are left first and how long a brisk walk that is; and once the goal is reached, when.</string>
+    <string name="guide_today_sentence_body">It says how far ahead you are or, when you are behind, how many steps are left and how long a brisk walk that is. Once the goal is reached, it says when.</string>
     <string name="guide_today_streak_title">The streak, beside the date</string>
-    <string name="guide_today_streak_body">From the second day in a row at the goal. Its mark wears the ring’s color: green once today has joined it. Touch it for Insights.</string>
+    <string name="guide_today_streak_body">It appears from the second day in a row at the goal, and is green once today has joined it.</string>
     <string name="guide_today_day_title">Your day</string>
-    <string name="guide_today_day_body">The chart adds up the steps from midnight: it climbs where you walked and stays flat where you sat. It is drawn from five in the morning, or from the hour of your first steps on a day that starts earlier. The dashed line is a usual day of the same weekday, the average of the last four weeks, drawn once two of them are recorded. The line above the chart reads it: now, against where a usual day stands by this hour; touch the chart to read any other hour. A day with almost no steps, a phone left at home, is left out of it.</string>
+    <string name="guide_today_day_body">The chart adds up the steps from midnight: it climbs where you walked and stays flat where you sat. The dashed line is the average of the same weekday over the last four weeks, drawn once there are two of them. A day with almost no steps, a phone left at home, is left out of it.</string>
     <string name="guide_today_walks_title">Walks, found for you</string>
-    <string name="guide_today_walks_body">Stretches of steady walking or running, found in the steps already counted: no extra sensor and no extra battery. From ten minutes up, or from the length you choose in the settings, where you can also turn them off. A pause of up to two minutes, at a light or a door, does not end one. They appear when you look, not while you walk: noticing the end of a walk as it happens would mean waking the phone.</string>
+    <string name="guide_today_walks_body">Stretches of ten minutes or more, or of the length you choose, found in the steps already counted: no extra battery. A pause of up to two minutes does not end one. They appear when you look, because noticing them as you walk would mean waking the phone.</string>
     <string name="guide_today_intensity_title">Intensity</string>
-    <string name="guide_today_intensity_body">How hard the day was, on two bars. The brisk minutes, against a day’s share of the 150 a week the World Health Organization advises: full, the share is done. And your average cadence, on a scale from a stroll to a run, with the marks where a pace becomes brisk and then very brisk.</string>
+    <string name="guide_today_intensity_body">Two bars: the brisk minutes, against a day’s share of the 150 a week the World Health Organization advises, and your average cadence, from a stroll to a run.</string>
     <string name="guide_today_estimates_title">Estimates, and what they rest on</string>
-    <string name="guide_today_estimates_body">Distance is your steps times your step. Calories are the energy of the movement alone, on top of what your body burns at rest. An active minute has 40 steps or more; a brisk one has 100 or more, the pace of moderate exercise. Your height, your weight and a step you measure bring every estimate closer to you. So do your outings with GPS: each measures your step at the pace you walked it, and once a few agree, Passo offers the step they learnt, pace by pace, on the page where you measure your step and in Settings. Accept it, and every day from then on is estimated with it; past days keep theirs unless you apply it to them too.</string>
+    <string name="guide_today_estimates_body">Distance is your steps times your step. Calories are those of the movement alone, on top of what your body burns at rest. An active minute has 40 steps or more, a brisk one 100 or more. Your height, your weight and a step you measure bring the estimates closer to you; after a few outings with GPS, Passo offers the step it has learnt.</string>
     <string name="guide_sample_distance_meaning">Estimate, with a step of %1$s</string>
     <string name="guide_sample_note">Estimates from a step of %1$s</string>
     <string name="guide_today_estimates_caption">An example: the day’s three amounts, and under them what the estimates rest on.</string>
     <string name="guide_today_notices_title">Three notices, if you want them</string>
-    <string name="guide_today_notices_body">When you reach the goal, in the evening if the day is still short of it, and once a week with the week just gone. All three are off until you turn them on in the settings, where you also choose the evening’s hour and how far behind the day must be. With the screen off they can come a few minutes late: Passo does not wake the phone for them.</string>
+    <string name="guide_today_notices_body">At the goal, in the evening if the day is behind, and once a week. They are off until you turn them on. With the screen off they can come a few minutes late: Passo does not wake the phone for them.</string>
 
     <!-- Outings -->
     <string name="guide_outings_title">Outings</string>
-    <string name="guide_outings_p1">An outing is a walk or a run you start on purpose, with one goal: a number of steps, a distance, minutes in motion, or what is left of today’s goal. Or with none, below. A pace to keep is up to you. Or it can be an interval walk, further down.</string>
+    <string name="guide_outings_p1">An outing is a walk or a run you start on purpose: for a number of steps, a distance, some minutes, what is left of today, or with no goal. Its minutes are counted from your steps: a wait at a light is not one of them.</string>
     <!-- The open outing (Phase 21): an outing with no goal. -->
     <string name="guide_outings_open_title">With no goal</string>
-    <string name="guide_outings_open_body">Choose “None” and the outing has no goal: start it at the park, walk as it comes, stop it at the end. “Walk” at the top of Outings is one, ready to start. It has no halfway, so on the way it gives a signal at each stretch instead: one short pulse at each kilometre (or mile) with GPS, or every ten minutes on your feet without, as you choose in its signals, or none. If it speaks, the voice says what the walk has come to, “2 kilometres, in 23 minutes”, with that kilometre’s pace when the satellites measured it, and “about” when your steps did. Its card shows the shape of the walk as you go: with GPS the route so far, which opens its page at a touch, and without it your minutes one by one, in colour where they were brisk, your pauses as gaps. Under it, how long you have been walking and since when, and how much of today’s goal the walk has made by itself. When you stop it the voice says what it came to. Forget it, and it ends by itself at your last step, a quarter of an hour after you stopped walking: a drive home adds nothing to it. It stays open up to twelve hours, not four, so that a day’s hike is not cut in two.</string>
+    <string name="guide_outings_open_body">Start it, walk as it comes, stop it at the end. A signal comes at each kilometre or mile with GPS, every ten minutes without. Forget it and it closes at your last step, a quarter of an hour after you stopped: the drive home adds nothing. It can last up to twelve hours.</string>
     <string name="guide_outings_signals_title">Signals you read in a pocket</string>
-    <string name="guide_outings_signals_body">On the way the phone vibrates at the shares you choose, in a count: one short pulse at a quarter, two at half, three at three quarters, and one long one at the goal. They follow the phone’s silent mode. If you want, a voice in your headphones says the same, with what is left and how your pace is going, in a voice installed on the phone.</string>
-    <string name="guide_outings_motion_title">Time in motion</string>
-    <string name="guide_outings_motion_body">An outing’s minutes are measured from your steps, not by a clock: a wait at a traffic light does not count against it.</string>
+    <string name="guide_outings_signals_body">The phone vibrates on the way, in a count: one pulse at a quarter, two at half, three at three quarters, a long one at the goal. It follows silent mode. If you want, a voice in your headphones says the same, with what is left and how your pace is going.</string>
     <string name="guide_outings_end_title">It ends by itself</string>
-    <string name="guide_outings_end_body">At its goal, where “Keep going” gives it a quarter of an hour more (taken on past its goal, its card shows the shape of the walk where the full bar stood, and says how far beyond it you went); after 15 minutes without a step, which it says with two long pulses (and the voice, if it speaks) when you walk on, with “Resume” for a quarter of an hour; or after an hour paused. No outing stays open longer than four hours unless you say so (twelve for one with no goal), the time paused not counted: a quarter of an hour before, it asks “Still walking?”, with two long pulses, a notification that counts down to the end, and its card, and “Keep going” gives it four hours more. Unanswered, it ends there and can be taken back for a quarter of an hour. Then it takes the place of the walk it was, on Today and in History, with how much of its goal was done.</string>
+    <string name="guide_outings_end_body">It closes at its goal, after 15 minutes without a step, after an hour paused, or after four hours unless you extend it: first it asks “Still walking?”. For a quarter of an hour you can resume it.</string>
     <!-- An outing measured with GPS (Phase 15, docs/adr/0016-location.md): when it is on, what is kept, what is never sent. -->
     <string name="guide_outings_gps_title">With GPS</string>
-    <string name="guide_outings_gps_body">An outing whose plan has “Measure with GPS” on reads the satellites while it counts, from its start to its pause or its end, and never otherwise: not for the day’s count, not with no outing under way. Its distance is then measured instead of estimated, and it shows your pace by the kilometre or the mile. Your steps still say when you are walking: standing at a light adds nothing, a bus adds nothing, and in a tunnel your steps cover the stretch. The card says “measured” only when at least nine tenths of the distance came from the satellites; under that, how much your steps gave. Android asks for your location the first time you start one. If you said no and change your mind, turn that switch off and on again: Passo asks at the next start. Without it the outing counts from your steps, as always, and nothing else in Passo changes. Its page also says how long your step was at that pace: what Passo learns your step from, for the days you walk without GPS.</string>
+    <string name="guide_outings_gps_body">With “Measure with GPS” the distance is measured and not estimated, and the outing has a route and a pace. The satellites are read only while it counts, never for the day. Your steps still say when you are walking: a bus adds nothing, and in a tunnel they cover the stretch. If you refused the location and change your mind, turn the switch off and on again.</string>
     <string name="guide_outings_page_title">An outing’s own page</string>
-    <string name="guide_outings_page_body">Touch “See the outing” on its card, the outing in the list of the day’s walks in Today and History, or in “Your outings”, and it opens on a page of its own. While it counts the page follows it, with Stop and Pause at its foot and its route growing; its notification, a widget or the tile showing it open it too. On the page: one sentence of how it went, then its numbers, each with a line that says whether it is measured or an estimate. An outing with GPS also has its route on a map you can zoom with two fingers and drag, the line dashed where your steps covered a stretch with no satellite; each kilometre with its pace, the fastest marked; and about how much you climbed, from the pressure of the air and the satellites. Every outing has the shape of the walk too, its minutes and its pauses, with its share of the day’s goal. Passo draws the map itself and fetches none, so no streets lie under your route: it is a line on plain ground, with north and a scale. To see it on a street map, share it as a GPX file with a map app.</string>
+    <string name="guide_outings_page_body">Every outing has its page, from “Your outings” or from the day’s walks: how it went, its numbers, measured or estimated, and the shape of the walk. With GPS there is its route too, on a plain ground: Passo downloads no map.</string>
     <!-- Your outings (PLANNING.md §11 Phase 23, step 23.2): the list of the outings walked, and its filter. -->
-    <string name="guide_outings_list_title">Your outings</string>
-    <string name="guide_outings_list_body">Every outing over is in “Your outings”, at the foot of Outings: one sentence of how many there are and since when, then month by month, the newest first, each with its day and time, how it went, its distance and its time in motion. One measured with GPS has its route drawn small beside it, read only as it comes on screen. Touch one to open its page. “With their route” shows only the outings that still hold one: that is the way to see where each went, and to delete one on its own rather than all at once.</string>
     <string name="guide_outings_route_title">Your route, to take or to delete</string>
-    <string name="guide_outings_route_body">Once the outing is over, from its page, share the route as an image, which is a line with no street in it, or as a GPX file, which says where you walked from the first step to the last and opens in a map app. Or delete the route: the outing and its numbers stay. In Settings, a backup holds the routes only when you turn on “With the routes”, and “Your routes” says how many there are and what they weigh, and opens “Your outings” on them; “Delete all routes” removes every one from this phone but the route of an outing still under way.</string>
-    <string name="guide_outings_gps_kept_title">What is kept, and what is never sent</string>
-    <string name="guide_outings_gps_kept_body">The outing keeps its numbers and the route you walked, on this phone. Passo has no internet permission, so it sends neither, to anyone. Android’s cloud backup never carries the routes; a direct transfer to a new phone does. Your day’s distance, History, Insights and the ways stay computed from your steps, with or without GPS.</string>
+    <string name="guide_outings_route_body">You can share it as an image or as a GPX file, which says where you walked from the first step to the last, or delete it: the outing and its numbers stay. Passo cannot send it to anyone, and Android’s cloud backup never carries it; the direct transfer to a new phone does.</string>
     <string name="guide_intervals_title">The Japanese interval walk</string>
-    <string name="guide_intervals_body">Slow and fast walking in turns, as a study at Shinshu University in Japan proposed it (Nemoto and colleagues, 2007): 3 minutes at an easy pace, then 3 minutes fast enough that talking takes an effort, five sets or more, about half an hour. In the study, people who walked this way four days a week or more for five months gained more fitness and leg strength, and lowered their blood pressure more, than those who walked at one steady pace.</string>
-    <string name="guide_intervals_how_title">How Passo walks it with you</string>
-    <string name="guide_intervals_how_body">Make one in Outings (“Japanese walking” is ready to start), choosing the slow and fast minutes, the sets and the fast pace. It starts slow. Each change is told with a vibration of its own, four quick taps for faster, a long and a short pulse for slower, and with the voice if the outing speaks; the end of the last fast interval is the goal. The minutes are minutes in motion, so a traffic light does not eat a fast interval. At the end you see each fast interval’s cadence against its pace, and how many were at pace. With the screen off a change is felt within a few seconds.</string>
+    <string name="guide_intervals_body">Three easy minutes and three fast enough that talking takes an effort, five times or more. In a study at Shinshu University (Nemoto and colleagues, 2007), people who walked this way four days a week or more, for five months, gained more fitness and lowered their blood pressure more than those who walked at one steady pace. Each change has its own vibration: four quick taps to speed up, one long pulse and a short one to slow down.</string>
     <string name="guide_outings_battery_title">The one time Passo wakes the phone</string>
-    <string name="guide_outings_battery_body" formatted="false">For the signals to arrive on time, while an outing is counting the step counter reports about every half minute as you walk, and not at all while you stand still; in an interval walk, every two seconds in the 40 seconds before each change. Some phones have a step counter that cannot wake them: there, an outing with signals or with GPS keeps the phone awake while it counts, a little more battery (about 1 to 3% an hour), and Outings says so. An outing without vibration, voice or GPS never does, nor one with no goal, no signal on the way and no GPS. An outing with GPS also runs the satellite receiver, which uses more battery than anything else in Passo: only while you walk, since it rests two minutes after you stop and starts again at your next step. Before an outing and after it, nothing changes.</string>
-    <string name="guide_outings_start_title">Where they start</string>
-    <string name="guide_outings_start_body">From Today or the settings, from a long press on Passo’s icon, which offers the ones you started last, and from the evening reminder’s “Walk now”.</string>
+    <string name="guide_outings_battery_body" formatted="false">While an outing counts, the step counter reports about every half minute, and never while you stand still. On some phones an outing with signals or GPS has to keep the phone awake (about 1 to 3% an hour), and Outings says so. GPS is what uses the most: it rests two minutes after you stop. Before and after an outing nothing changes.</string>
 
     <!-- History -->
     <string name="guide_history_title">History</string>
-    <string name="guide_history_p1">Every day Passo has counted, as a day hour by hour, a week, a month or a year, each opened by one sentence before any number; a week, a month or a year also says how it went against the one before.</string>
+    <string name="guide_history_p1">Every day counted, and the weeks, the months and the years, each opened by one sentence before any number.</string>
     <string name="guide_sample_touch">Touch a bar to read it</string>
     <!-- One bar of the example: «Thu: 10,240 steps, goal met». -->
     <string name="guide_sample_bar">%1$s: %2$s steps, %3$s</string>
     <string name="guide_sample_goal_met">goal met</string>
     <string name="guide_sample_goal_short">under the goal</string>
     <string name="guide_history_week_description">An example week of steps by day, with the goal raised midweek.</string>
-    <string name="guide_history_week_caption">An example: a week. The line is each day’s goal, and it steps up where the goal was raised; the days at their goal wear its color.</string>
+    <string name="guide_history_week_caption">An example: a week. The line is each day’s goal; the days that reached it wear its color.</string>
     <string name="guide_history_reading_title">Reading a page</string>
-    <string name="guide_history_reading_body">A day past reads as Today does: its sentence, its three amounts, then its hours and its walks. With nothing touched, a chart says the busiest hour of a day, the best day of a week or a month, the best month of a year; touch a bar to read it, and “Open” to go into it. A month also has its calendar: each day in color by how close it came to its own goal.</string>
+    <string name="guide_history_reading_body">A day past reads as Today does. With nothing touched, the chart says the busiest hour, the best day or the best month. In a month’s calendar each day is colored by how close it came to its own goal.</string>
     <string name="guide_history_goal_title">Every day keeps its goal</string>
-    <string name="guide_history_goal_body">A new goal counts from today. The days already over keep the goal they had, so a streak or a record never changes behind your back.</string>
+    <string name="guide_history_goal_body">A new goal counts from today: a streak or a record never changes behind your back.</string>
     <string name="guide_history_frozen_title">And its estimates</string>
-    <string name="guide_history_frozen_body">A new height, weight or step changes distance and calories from today on. Past days keep the estimates they were recorded with, unless you ask the settings to work them out again.</string>
+    <string name="guide_history_frozen_body">A new height or a new step counts from today too, unless you ask the settings to work past days out again.</string>
     <string name="guide_history_uncounted_title">Not counted is not zero</string>
     <string name="guide_history_uncounted_body">The days before Passo was set up have no bar and no color: “not counted” is not the same as a day without steps.</string>
 
     <!-- Insights -->
     <string name="guide_insights_title">Insights</string>
-    <string name="guide_insights_p1">What the days add up to: the streak of days at your goal, your best day, week and month, and your average day over the last week, the last month and since the first.</string>
+    <string name="guide_insights_p1">What the days add up to: the streak at your goal, your records and your average day.</string>
     <string name="guide_insights_streak_title">The streak waits for midnight</string>
-    <string name="guide_insights_streak_body">A day still under way never breaks a streak: until midnight it can still reach its goal. The moment it does, it joins the streak.</string>
+    <string name="guide_insights_streak_body">A day under way never breaks a streak: until midnight it can still reach its goal.</string>
     <string name="guide_insights_averages_title">What an average counts</string>
-    <string name="guide_insights_averages_body">The averages of the last 7 and 30 days leave today out until it is over. A day with no steps counts as zero.</string>
+    <string name="guide_insights_averages_body">The averages of 7 and 30 days leave today out until it is over. A day with no steps counts as zero.</string>
     <string name="guide_insights_year_title">Your year on foot</string>
-    <string name="guide_insights_year_body">A year told in pages: its steps, its months, your best day, the days at the goal, your outings and your ways. From Insights, or from the year in History, for every year with thirty days counted; in December Today offers it too. Any page can be saved or shared as an image.</string>
+    <string name="guide_insights_year_body">A year told in pages, to save or share as images, for every year with at least thirty days counted.</string>
 
     <!-- Widgets and the tile -->
     <string name="guide_ways_title">Ways</string>
-    <string name="guide_ways_p1">A way is a real long-distance route, as mapped on OpenStreetMap, walked from wherever you are. The distance of your days carries you along it. From Insights; while you walk one, the foot of Today says how far the day has carried you.</string>
+    <string name="guide_ways_p1">A way is a real long-distance route, walked from wherever you are: the distance of your days carries you along it. You choose one from Insights.</string>
     <string name="guide_ways_distance_title">Your distance, not your position</string>
-    <string name="guide_ways_distance_body">A way walked from home reads no location. Your place on the way is the estimated distance of every day since you started it, the same as in History: measuring your step makes it truer, and applying a new profile to past days moves it too. A way you finished stays finished.</string>
+    <string name="guide_ways_distance_body">Your place on the way is the estimated distance of your days, the same as in History: it reads no location. A way you finished stays finished.</string>
     <string name="guide_ways_start_title">A start in the past</string>
-    <string name="guide_ways_start_body">A way can start today, on 1 January, or on any day since your first with Passo: it places you at once, with the stamps of the stages behind you. One way at a time. A way finished or left stays in Your ways until you delete it; one left before you walked any of it is not kept.</string>
+    <string name="guide_ways_start_body">It can start today, on 1 January, or on any day since your first with Passo. One way at a time.</string>
     <string name="guide_ways_stages_title">Stages and stamps</string>
-    <string name="guide_ways_stages_body">Each stage reached is a stamp, with its day, and a notification if you leave the Ways channel on. A place says its line once you reach it, or when it is the next one.</string>
+    <string name="guide_ways_stages_body">Each stage reached is a stamp with its day, and a notification if you leave the Ways channel on. Every place has a line about it.</string>
     <string name="guide_ways_walks_title">City walks</string>
-    <string name="guide_ways_walks_body">A walk through a city of Europe, the Americas, Asia, Oceania or Africa, from the Duomo to the Navigli or from the Colosseum to St Peter’s: about 5 km, an hour or so, or about 10, walked where you are in one outing or a few. Each place is told as your steps reach it: a short vibration, and its name and a line about it if the voice is on. Stop when you like: the next outing goes on from there. From the Ways page, where the cities are grouped by continent, each with a map of where they are, or from Outings. On a walk’s page, “Hear it” plays the next place as you will hear it.</string>
+    <string name="guide_ways_walks_body">A real walk, of about 5 or 10 km, in a city of another continent or of your own, walked where you are in one outing or a few. When your steps reach a place you feel a vibration and, if the voice is on, hear the line about it. Stop when you like: the next outing goes on from there.</string>
     <string name="guide_ways_credit">The ways and the walks are drawn from OpenStreetMap, © OpenStreetMap contributors (ODbL), the walks routed with BRouter; the ways’ borders and towns and the continents’ land from Natural Earth.</string>
     <string name="guide_widgets_title">On the home screen</string>
     <string name="guide_widgets_two_title">Two widgets</string>
-    <string name="guide_widgets_two_body">“At a glance” carries the ring and the day’s sentence and, where it is wide and tall, today hour by hour or the last 7 days; “In words” says the same day in type alone. Both fit any size, from a single cell up, and each has its own card, color, finish and opacity.</string>
+    <string name="guide_widgets_two_body">“At a glance” carries the ring and the day’s sentence and, where it is wide and tall, today hour by hour or the last 7 days; “In words” says the same day in type alone.</string>
     <string name="guide_widgets_wait_title">They wait until you look</string>
-    <string name="guide_widgets_wait_body">The widgets and the notification are brought up to date when the screen turns on, and never while it is off; the Quick Settings tile, while its panel is open. A count nobody can see is not worth the battery.</string>
+    <string name="guide_widgets_wait_body">They are brought up to date when the screen turns on, never while it is off: a count nobody can see is not worth the battery.</string>
 
     <!-- Your data -->
     <string name="guide_data_title">Your data</string>
-    <string name="guide_data_p1">Passo has no internet permission at all: it sends nothing, to anyone. Your steps, your days and your outings stay in the app, on this phone.</string>
-    <string name="guide_data_p2">If the phone’s backup is on, Android includes Passo’s days and settings in it, as it does for other apps: that copy is Android’s, not Passo’s. For a copy of your own, the settings write every day and outing to a file you keep, or a table for a spreadsheet, and read a file back without deleting anything.</string>
+    <string name="guide_data_p1">Passo has no internet permission: it sends nothing, to anyone.</string>
+    <string name="guide_data_p2">Android’s backup, if it is on, keeps an encrypted copy of your days and settings. For a copy of your own, the settings write it to a file, or to a table for a spreadsheet.</string>
     <string name="guide_data_p3" formatted="false">Where the numbers come from: the step is 41.5% of your height (41.3% for women), the rule pedometers have long used; calories follow the American College of Sports Medicine’s equations for walking and running; brisk walking starts at 100 steps a minute (the CADENCE-adults study, 2019); and the 150 minutes a week are the World Health Organization’s (2020).</string>
 </resources>

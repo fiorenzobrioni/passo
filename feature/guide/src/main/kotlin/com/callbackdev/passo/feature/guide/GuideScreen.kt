@@ -2,14 +2,21 @@ package com.callbackdev.passo.feature.guide
 
 import android.content.res.Resources
 import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.add
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -20,6 +27,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -28,14 +36,21 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.collapse
+import androidx.compose.ui.semantics.expand
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -48,10 +63,13 @@ import com.callbackdev.passo.core.designsystem.format.rememberMeasureFormatter
 import com.callbackdev.passo.core.designsystem.format.text
 import com.callbackdev.passo.core.designsystem.format.weekdayShort
 import com.callbackdev.passo.core.designsystem.icons.PassoIcons
+import com.callbackdev.passo.core.designsystem.theme.GroupShape
+import com.callbackdev.passo.core.designsystem.theme.PassoMotion
 import com.callbackdev.passo.core.designsystem.theme.PassoTheme
 import com.callbackdev.passo.core.designsystem.theme.ScreenMargin
 import com.callbackdev.passo.core.designsystem.theme.padding
 import com.callbackdev.passo.core.designsystem.theme.pageGutter
+import com.callbackdev.passo.core.designsystem.theme.reducedMotion
 import com.callbackdev.passo.core.domain.format.MeasureFormatter
 import com.callbackdev.passo.core.domain.settings.firstDayOfWeek
 import java.time.LocalDate
@@ -61,6 +79,18 @@ import java.time.temporal.TemporalAdjusters
 fun GuideRoute(onBack: () -> Unit, viewModel: GuideViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     GuideScreen(state = state, onBack = onBack)
+}
+
+/** The guide's chapters, in its order. */
+enum class GuideChapter {
+    COUNTING,
+    TODAY,
+    OUTINGS,
+    HISTORY,
+    INSIGHTS,
+    WAYS,
+    WIDGETS,
+    DATA,
 }
 
 /**
@@ -75,10 +105,20 @@ fun GuideRoute(onBack: () -> Unit, viewModel: GuideViewModel = hiltViewModel()) 
  * **never justifies an absence**: it says what Passo does, not what it is not. It teaches by
  * showing the app's own components (the ring, two metric tiles, History's bars), each with a
  * caption saying it is an example, in the reader's units, so no sample reads as their data.
+ *
+ * It opens on the map of the screens and its chapters' titles, each a touch from what it says
+ * ([Chapter]).
+ *
+ * @param opened the chapters open as it opens.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun GuideScreen(state: GuideUiState?, onBack: () -> Unit, modifier: Modifier = Modifier) {
+fun GuideScreen(
+    state: GuideUiState?,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    opened: Set<GuideChapter> = emptySet(),
+) {
     val scroll = TopAppBarDefaults.pinnedScrollBehavior(rememberTopAppBarState())
     Scaffold(
         modifier = modifier.nestedScroll(scroll.nestedScrollConnection),
@@ -96,12 +136,12 @@ fun GuideScreen(state: GuideUiState?, onBack: () -> Unit, modifier: Modifier = M
         },
     ) { padding ->
         // Until the settings are read the examples would be in the wrong units for a frame.
-        if (state != null) GuideContent(state, Modifier.fillMaxSize().padding(padding))
+        if (state != null) GuideContent(state, opened, Modifier.fillMaxSize().padding(padding))
     }
 }
 
 @Composable
-private fun GuideContent(state: GuideUiState, modifier: Modifier) {
+private fun GuideContent(state: GuideUiState, opened: Set<GuideChapter>, modifier: Modifier) {
     val format = rememberMeasureFormatter(state.units)
     Column(
         modifier = modifier
@@ -109,107 +149,174 @@ private fun GuideContent(state: GuideUiState, modifier: Modifier) {
             .verticalScroll(rememberScrollState())
             .padding(pageGutter(sideInsets = false))
             .padding(start = ScreenMargin, end = ScreenMargin, top = 8.dp, bottom = 32.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Paragraph(stringResource(R.string.guide_intro))
 
         // The map first: the three glyphs of the bottom bar, so every chapter is placed before
         // it starts.
-        Chapter(null, stringResource(R.string.guide_map_title))
+        MapTitle(R.string.guide_map_title)
         TabMap()
         Paragraph(stringResource(R.string.guide_map_note))
 
-        Chapter(PassoIcons.Steps, stringResource(R.string.guide_counting_title))
-        Paragraph(stringResource(R.string.guide_counting_p1))
-        Feature(R.string.guide_counting_notification_title, R.string.guide_counting_notification_body)
-        Feature(R.string.guide_counting_late_title, R.string.guide_counting_late_body)
-        Feature(R.string.guide_counting_restart_title, R.string.guide_counting_restart_body)
-        Feature(R.string.guide_counting_stops_title, R.string.guide_counting_stops_body)
+        Spacer(Modifier.height(8.dp))
+        Chapter(PassoIcons.Steps, R.string.guide_counting_title, GuideChapter.COUNTING in opened) {
+            Paragraph(stringResource(R.string.guide_counting_p1))
+            Feature(R.string.guide_counting_notification_title, R.string.guide_counting_notification_body)
+            Feature(R.string.guide_counting_late_title, R.string.guide_counting_late_body)
+            Feature(R.string.guide_counting_restart_title, R.string.guide_counting_restart_body)
+            Feature(R.string.guide_counting_stops_title, R.string.guide_counting_stops_body)
+        }
 
-        Chapter(PassoIcons.Today, stringResource(R.string.guide_today_title))
-        Paragraph(stringResource(R.string.guide_today_p1))
-        RingSample(format)
-        Caption(stringResource(R.string.guide_today_ring_caption))
-        Feature(R.string.guide_today_sentence_title, R.string.guide_today_sentence_body)
-        Feature(R.string.guide_today_streak_title, R.string.guide_today_streak_body)
-        Feature(R.string.guide_today_day_title, R.string.guide_today_day_body)
-        Feature(R.string.guide_today_walks_title, R.string.guide_today_walks_body)
-        Feature(R.string.guide_today_intensity_title, R.string.guide_today_intensity_body)
-        Feature(R.string.guide_today_estimates_title, R.string.guide_today_estimates_body)
-        AmountsSample(format)
-        Caption(stringResource(R.string.guide_today_estimates_caption))
-        Feature(R.string.guide_today_notices_title, R.string.guide_today_notices_body)
+        Chapter(PassoIcons.Today, R.string.guide_today_title, GuideChapter.TODAY in opened) {
+            Paragraph(stringResource(R.string.guide_today_p1))
+            RingSample(format)
+            Caption(stringResource(R.string.guide_today_ring_caption))
+            Feature(R.string.guide_today_sentence_title, R.string.guide_today_sentence_body)
+            Feature(R.string.guide_today_streak_title, R.string.guide_today_streak_body)
+            Feature(R.string.guide_today_day_title, R.string.guide_today_day_body)
+            Feature(R.string.guide_today_walks_title, R.string.guide_today_walks_body)
+            Feature(R.string.guide_today_intensity_title, R.string.guide_today_intensity_body)
+            Feature(R.string.guide_today_estimates_title, R.string.guide_today_estimates_body)
+            AmountsSample(format)
+            Caption(stringResource(R.string.guide_today_estimates_caption))
+            Feature(R.string.guide_today_notices_title, R.string.guide_today_notices_body)
+        }
 
-        Chapter(PassoIcons.Outing, stringResource(R.string.guide_outings_title))
-        Paragraph(stringResource(R.string.guide_outings_p1))
-        Feature(R.string.guide_outings_open_title, R.string.guide_outings_open_body)
-        Feature(R.string.guide_outings_signals_title, R.string.guide_outings_signals_body)
-        Feature(R.string.guide_outings_motion_title, R.string.guide_outings_motion_body)
-        Feature(R.string.guide_outings_end_title, R.string.guide_outings_end_body)
-        Feature(R.string.guide_outings_gps_title, R.string.guide_outings_gps_body)
-        Feature(R.string.guide_outings_page_title, R.string.guide_outings_page_body)
-        Feature(R.string.guide_outings_list_title, R.string.guide_outings_list_body)
-        Feature(R.string.guide_outings_route_title, R.string.guide_outings_route_body)
-        Feature(R.string.guide_outings_gps_kept_title, R.string.guide_outings_gps_kept_body)
-        Feature(R.string.guide_intervals_title, R.string.guide_intervals_body)
-        Feature(R.string.guide_intervals_how_title, R.string.guide_intervals_how_body)
-        Feature(R.string.guide_outings_battery_title, R.string.guide_outings_battery_body)
-        Feature(R.string.guide_outings_start_title, R.string.guide_outings_start_body)
+        Chapter(PassoIcons.Outing, R.string.guide_outings_title, GuideChapter.OUTINGS in opened) {
+            Paragraph(stringResource(R.string.guide_outings_p1))
+            Feature(R.string.guide_outings_open_title, R.string.guide_outings_open_body)
+            Feature(R.string.guide_outings_signals_title, R.string.guide_outings_signals_body)
+            Feature(R.string.guide_outings_end_title, R.string.guide_outings_end_body)
+            Feature(R.string.guide_outings_gps_title, R.string.guide_outings_gps_body)
+            Feature(R.string.guide_outings_page_title, R.string.guide_outings_page_body)
+            Feature(R.string.guide_outings_route_title, R.string.guide_outings_route_body)
+            Feature(R.string.guide_intervals_title, R.string.guide_intervals_body)
+            Feature(R.string.guide_outings_battery_title, R.string.guide_outings_battery_body)
+        }
 
-        Chapter(PassoIcons.History, stringResource(R.string.guide_history_title))
-        Paragraph(stringResource(R.string.guide_history_p1))
-        WeekSample(state, format)
-        Caption(stringResource(R.string.guide_history_week_caption))
-        Feature(R.string.guide_history_reading_title, R.string.guide_history_reading_body)
-        Feature(R.string.guide_history_goal_title, R.string.guide_history_goal_body)
-        Feature(R.string.guide_history_frozen_title, R.string.guide_history_frozen_body)
-        Feature(R.string.guide_history_uncounted_title, R.string.guide_history_uncounted_body)
+        Chapter(PassoIcons.History, R.string.guide_history_title, GuideChapter.HISTORY in opened) {
+            Paragraph(stringResource(R.string.guide_history_p1))
+            WeekSample(state, format)
+            Caption(stringResource(R.string.guide_history_week_caption))
+            Feature(R.string.guide_history_reading_title, R.string.guide_history_reading_body)
+            Feature(R.string.guide_history_goal_title, R.string.guide_history_goal_body)
+            Feature(R.string.guide_history_frozen_title, R.string.guide_history_frozen_body)
+            Feature(R.string.guide_history_uncounted_title, R.string.guide_history_uncounted_body)
+        }
 
-        Chapter(PassoIcons.Trophy, stringResource(R.string.guide_insights_title))
-        Paragraph(stringResource(R.string.guide_insights_p1))
-        Feature(R.string.guide_insights_streak_title, R.string.guide_insights_streak_body)
-        Feature(R.string.guide_insights_averages_title, R.string.guide_insights_averages_body)
-        Feature(R.string.guide_insights_year_title, R.string.guide_insights_year_body)
+        Chapter(PassoIcons.Trophy, R.string.guide_insights_title, GuideChapter.INSIGHTS in opened) {
+            Paragraph(stringResource(R.string.guide_insights_p1))
+            Feature(R.string.guide_insights_streak_title, R.string.guide_insights_streak_body)
+            Feature(R.string.guide_insights_averages_title, R.string.guide_insights_averages_body)
+            Feature(R.string.guide_insights_year_title, R.string.guide_insights_year_body)
+        }
 
-        Chapter(PassoIcons.Way, stringResource(R.string.guide_ways_title))
-        Paragraph(stringResource(R.string.guide_ways_p1))
-        Feature(R.string.guide_ways_distance_title, R.string.guide_ways_distance_body)
-        Feature(R.string.guide_ways_start_title, R.string.guide_ways_start_body)
-        Feature(R.string.guide_ways_stages_title, R.string.guide_ways_stages_body)
-        Feature(R.string.guide_ways_walks_title, R.string.guide_ways_walks_body)
-        Caption(stringResource(R.string.guide_ways_credit))
+        Chapter(PassoIcons.Way, R.string.guide_ways_title, GuideChapter.WAYS in opened) {
+            Paragraph(stringResource(R.string.guide_ways_p1))
+            Feature(R.string.guide_ways_distance_title, R.string.guide_ways_distance_body)
+            Feature(R.string.guide_ways_start_title, R.string.guide_ways_start_body)
+            Feature(R.string.guide_ways_stages_title, R.string.guide_ways_stages_body)
+            Feature(R.string.guide_ways_walks_title, R.string.guide_ways_walks_body)
+            Caption(stringResource(R.string.guide_ways_credit))
+        }
 
-        Chapter(PassoIcons.Widgets, stringResource(R.string.guide_widgets_title))
-        Feature(R.string.guide_widgets_two_title, R.string.guide_widgets_two_body)
-        Feature(R.string.guide_widgets_wait_title, R.string.guide_widgets_wait_body)
+        Chapter(PassoIcons.Widgets, R.string.guide_widgets_title, GuideChapter.WIDGETS in opened) {
+            Feature(R.string.guide_widgets_two_title, R.string.guide_widgets_two_body)
+            Feature(R.string.guide_widgets_wait_title, R.string.guide_widgets_wait_body)
+        }
 
-        Chapter(PassoIcons.Shield, stringResource(R.string.guide_data_title))
-        Paragraph(stringResource(R.string.guide_data_p1))
-        Paragraph(stringResource(R.string.guide_data_p2))
-        Paragraph(stringResource(R.string.guide_data_p3))
+        Chapter(PassoIcons.Shield, R.string.guide_data_title, GuideChapter.DATA in opened) {
+            Paragraph(stringResource(R.string.guide_data_p1))
+            Paragraph(stringResource(R.string.guide_data_p2))
+            Paragraph(stringResource(R.string.guide_data_p3))
+        }
     }
 }
 
 // The prose kit.
 
+/**
+ * A chapter: its title, which a touch opens and closes, and under it, while open, what it says. The
+ * guide is some two thousand words: with every chapter open, a question's answer was screens of
+ * scrolling away. Several may be open at a time, so opening one never moves the page under another.
+ *
+ * On the ground of the settings' groups, the page the guide opens from. A screen reader hears a
+ * heading, whether it is open, and the way to open or close it.
+ *
+ * @param open whether it is open as the guide opens; from then on the reader's to say.
+ */
 @Composable
-private fun Chapter(icon: ImageVector?, text: String) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        modifier = Modifier.padding(top = 20.dp),
-    ) {
-        if (icon != null) {
-            // Decoration: the title beside it says it all.
-            Icon(
-                icon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(28.dp),
-            )
+private fun Chapter(icon: ImageVector, @StringRes title: Int, open: Boolean, content: @Composable () -> Unit) {
+    var opened by rememberSaveable { mutableStateOf(open) }
+    val reduced = reducedMotion()
+    val turn by animateFloatAsState(
+        targetValue = if (opened) CHEVRON_UP else CHEVRON_DOWN,
+        animationSpec = if (reduced) snap() else PassoMotion.spatialFast(),
+        label = "chevron",
+    )
+    Surface(color = MaterialTheme.colorScheme.surfaceContainerLow, shape = GroupShape) {
+        Column(Modifier.fillMaxWidth()) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(role = Role.Button) { opened = !opened }
+                    .semantics {
+                        heading()
+                        if (opened) {
+                            collapse {
+                                opened = false
+                                true
+                            }
+                        } else {
+                            expand {
+                                opened = true
+                                true
+                            }
+                        }
+                    }
+                    .heightIn(min = 56.dp)
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+            ) {
+                // Decoration: the title beside it says it all.
+                Icon(
+                    icon,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(24.dp),
+                )
+                Text(
+                    stringResource(title),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f),
+                )
+                Icon(
+                    PassoIcons.ChevronRight,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.rotate(turn),
+                )
+            }
+            AnimatedVisibility(opened, enter = PassoMotion.enter(reduced), exit = PassoMotion.exit(reduced)) {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 20.dp),
+                ) { content() }
+            }
         }
-        Text(text, style = MaterialTheme.typography.titleLarge)
     }
+}
+
+/** The chevron's turns: down on a closed chapter, up on an open one. */
+private const val CHEVRON_DOWN = 90f
+private const val CHEVRON_UP = 270f
+
+/** The map's title: always open, it places the chapters under it. */
+@Composable
+private fun MapTitle(@StringRes text: Int) {
+    Text(stringResource(text), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 12.dp))
 }
 
 /** Prose to be read, not scanned: bodyLarge. */

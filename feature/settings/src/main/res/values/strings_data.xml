@@ -3,7 +3,7 @@
 <resources>
     <string name="settings_group_data">Your data</string>
     <string name="data_backup">Back up to a file</string>
-    <string name="data_backup_note">%1$s and %2$s, to the minute, with your profile and settings. Import it here or on another phone.</string>
+    <string name="data_backup_note">%1$s and %2$s, to the minute, with your profile and settings.</string>
     <string name="data_backup_note_empty">Your profile and settings: no steps recorded yet.</string>
     <plurals name="data_days">
         <item quantity="one">%1$s day</item>

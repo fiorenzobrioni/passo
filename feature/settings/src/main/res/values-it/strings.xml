@@ -30,7 +30,7 @@
     <string name="settings_choice_estimate">Stimala</string>
     <string name="settings_choice_mine">Imposto la mia</string>
     <string name="settings_calibrate">Misura il tuo passo</string>
-    <string name="settings_calibrate_note">Percorri una distanza che conosci: niente GPS, e ogni distanza si avvicina alla tua</string>
+    <string name="settings_calibrate_note">Percorri una distanza che conosci, senza GPS</string>
     <string name="settings_measure_walking">Misuralo camminando</string>
     <string name="settings_measure_running">Misuralo correndo</string>
     <string name="settings_apply_past">Applica il profilo ai giorni passati</string>
@@ -50,7 +50,7 @@
 
     <string name="settings_group_notifications">Notifiche</string>
     <string name="settings_goal_reached">Quando raggiungi l’obiettivo</string>
-    <string name="settings_goal_reached_note">Una volta al giorno. A schermo spento può arrivare qualche minuto dopo: Passo non sveglia il telefono per questo.</string>
+    <string name="settings_goal_reached_note">Una volta al giorno. A schermo spento può arrivare qualche minuto dopo.</string>
     <string name="settings_evening_reminder">Promemoria serale</string>
     <string name="settings_evening_reminder_note">Alle %1$s, %2$s: i passi che mancano e il tempo per farli.</string>
     <string name="settings_reminder_time">Ora</string>
@@ -64,7 +64,7 @@
     <string name="settings_reminder_when_75">se la giornata è sotto il 75% dell’obiettivo</string>
     <string name="settings_reminder_when_50">se la giornata è sotto metà dell’obiettivo</string>
     <string name="settings_weekly_summary">Riepilogo settimanale</string>
-    <string name="settings_weekly_summary_note">Ogni %1$s alle %2$s: i passi della settimana passata, i giorni all’obiettivo e il migliore.</string>
+    <string name="settings_weekly_summary_note">Ogni %1$s alle %2$s: passi, giorni all’obiettivo, il migliore.</string>
     <string name="settings_notifications_blocked_title">Le notifiche di Passo sono disattivate</string>
     <string name="settings_notifications_blocked_channel_title">Le notifiche degli obiettivi sono disattivate nelle impostazioni di Android</string>
     <string name="settings_notifications_blocked_body">Quello che hai attivato qui non può comparire finché Android non lo lascia passare.</string>
@@ -83,11 +83,11 @@
 
     <string name="settings_group_today">Oggi</string>
     <string name="settings_typical_line">Linea della giornata tipica</string>
-    <string name="settings_typical_line_note">Sul grafico e sull’anello: dove si trova di solito lo stesso giorno della settimana.</string>
+    <string name="settings_typical_line_note">Dove si trova di solito lo stesso giorno della settimana.</string>
 
     <string name="settings_group_walks">Camminate</string>
     <string name="settings_walks">Trova le camminate</string>
-    <string name="settings_walks_note">Tratti di camminata o corsa continua, trovati nei passi già contati: nessun sensore in più, nessun consumo in più.</string>
+    <string name="settings_walks_note">Camminate e corse continue, trovate nei passi già contati.</string>
     <string name="settings_min_walk">Camminata più breve</string>
     <string name="settings_min_walk_note">Un tratto più breve non viene elencato come camminata. Le pause fino a 2 minuti, a un semaforo o a una porta, non la interrompono.</string>
     <plurals name="settings_minutes">
@@ -117,7 +117,7 @@
     <string name="settings_font_system">Di sistema</string>
     <string name="settings_font_note">Google Sans e Inter vengono con l’app, quindi si vedono uguali su ogni telefono. Di sistema prende il carattere impostato sul telefono.</string>
     <string name="settings_dynamic_color">Colori dallo sfondo</string>
-    <string name="settings_dynamic_color_note">I colori arrivano dallo sfondo del telefono invece che dalla palette qui sopra.</string>
+    <string name="settings_dynamic_color_note">Dallo sfondo del telefono invece che dalla palette.</string>
     <string name="settings_preview_caption">su %1$s passi</string>
     <string name="settings_preview_ahead">%1$s avanti rispetto al solito</string>
 
@@ -130,28 +130,26 @@
     <string name="settings_tracking_on">Attivo, in background</string>
     <string name="settings_tracking_off">In pausa: i passi di adesso non vengono contati</string>
     <string name="settings_notification">Notifica</string>
-    <string name="settings_notification_shown">Nella barra di stato: Android la richiede finché Passo conta. Se la disattivi, conta lo stesso</string>
+    <string name="settings_notification_shown">Nella barra di stato, come chiede Android. Disattivata, Passo conta lo stesso</string>
     <string name="settings_notification_minimized">Ridotta al minimo: una riga in fondo all’elenco, nessuna icona nella barra di stato</string>
     <string name="settings_notification_off">Disattivata: Passo continua a contare, tra le app attive</string>
     <string name="settings_tile">Riquadro delle Impostazioni rapide</string>
-    <string name="settings_tile_note">I passi di oggi nel pannello che scorri dall’alto, letti solo mentre è aperto. Tocca per aggiungerlo.</string>
+    <string name="settings_tile_note">I passi di oggi, letti solo a pannello aperto. Tocca per aggiungerlo.</string>
     <string name="settings_tile_added">Nelle tue Impostazioni rapide: letto solo mentre il pannello è aperto</string>
     <string name="settings_tile_failed">Aggiungilo dal pannello: tocca la matita e trascina «Passi di oggi»</string>
 
     <string name="settings_privacy">Privacy</string>
-    <string name="settings_privacy_headline">Niente account, niente pubblicità, niente tracciamento.</string>
-    <string name="settings_privacy_body">Passo non ha alcun permesso di accesso a internet, quindi non può mandare da nessuna parte passi, profilo e impostazioni: restano sul telefono, a meno che non li esporti tu in un file. Il backup di Android, se l’hai attivato, ne tiene una copia nel tuo account Google, cifrata con il blocco schermo, per ritrovarli su un telefono nuovo. La posizione viene letta solo durante un’uscita che avvii con «Misura con il GPS» attivo: anche il suo percorso resta sul telefono, e non è mai in quel backup.</string>
+    <string name="settings_privacy_headline">Niente account, pubblicità o tracciamento</string>
+    <string name="settings_privacy_summary">Passo non può usare internet: i tuoi dati restano sul telefono.</string>
+    <string name="settings_privacy_body">Il backup di Android, se attivo, ne tiene una copia cifrata nel tuo account Google. La posizione si legge solo nelle uscite con il GPS, e i percorsi non entrano mai in quel backup.</string>
 
     <string name="settings_group_about">Informazioni</string>
-    <string name="settings_version">Versione</string>
-    <string name="settings_developer">Sviluppo</string>
-    <string name="settings_copyright">Copyright</string>
-    <string name="settings_license">Licenza</string>
-    <string name="settings_license_note">GPL-3.0: libera di usare, studiare, modificare e condividere, senza garanzia</string>
-    <string name="settings_source_code">Codice sorgente</string>
+    <string name="settings_version">Versione %1$s</string>
+    <string name="settings_source_code">Codice sorgente e licenza</string>
     <string name="settings_source_code_note">Software libero, GPL-3.0, su GitHub</string>
 
     <string name="settings_group_credits">Riconoscimenti</string>
+    <string name="settings_credits_note">I caratteri, le formule, le mappe</string>
     <string name="settings_credit_font">Caratteri</string>
     <string name="settings_credit_font_note">Inter di Rasmus Andersson e Google Sans di Google, entrambi SIL Open Font License 1.1</string>
     <string name="settings_credit_font_inuse">in uso: %1$s</string>
@@ -159,5 +157,5 @@
     <string name="settings_credit_sources">Formule</string>
     <string name="settings_credit_sources_note">Distanza e calorie seguono le equazioni dell’ACSM; le fasce di cadenza, lo studio CADENCE-adults; i minuti a passo svelto, le linee guida dell’OMS</string>
     <string name="settings_credit_maps">Mappe dei cammini</string>
-    <string name="settings_credit_maps_note">I cammini e le passeggiate in città, con terre, acque e parchi: © OpenStreetMap contributors, Open Database License. Confini e città dei cammini e terre dei continenti: Natural Earth, pubblico dominio</string>
+    <string name="settings_credit_maps_note">I cammini e le passeggiate in città, con terre, acque e parchi: © OpenStreetMap contributors, Open Database License. Confini e città dei cammini e terre dei continenti: Natural Earth, pubblico dominio</string>
 </resources>

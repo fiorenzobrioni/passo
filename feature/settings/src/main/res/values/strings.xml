@@ -30,7 +30,7 @@
     <string name="settings_choice_estimate">Estimate it</string>
     <string name="settings_choice_mine">Set my own</string>
     <string name="settings_calibrate">Measure your step</string>
-    <string name="settings_calibrate_note">Walk a distance you know: no GPS, and every distance comes closer to yours</string>
+    <string name="settings_calibrate_note">Walk a distance you know, with no GPS</string>
     <string name="settings_measure_walking">Measure it by walking</string>
     <string name="settings_measure_running">Measure it by running</string>
     <string name="settings_apply_past">Apply the profile to past days</string>
@@ -49,7 +49,7 @@
 
     <string name="settings_group_notifications">Notifications</string>
     <string name="settings_goal_reached">When the goal is reached</string>
-    <string name="settings_goal_reached_note">Once a day. With the screen off it can come a few minutes late: Passo does not wake the phone for it.</string>
+    <string name="settings_goal_reached_note">Once a day. With the screen off, it can come a few minutes late.</string>
     <string name="settings_evening_reminder">Evening reminder</string>
     <string name="settings_evening_reminder_note">At %1$s, %2$s: the steps left, and the walk they take.</string>
     <string name="settings_reminder_time">Time</string>
@@ -63,7 +63,7 @@
     <string name="settings_reminder_when_75">if the day is below 75% of the goal</string>
     <string name="settings_reminder_when_50">if the day is below half of the goal</string>
     <string name="settings_weekly_summary">Weekly summary</string>
-    <string name="settings_weekly_summary_note">Every %1$s at %2$s: last week’s steps, its days at the goal and its best day.</string>
+    <string name="settings_weekly_summary_note">Every %1$s at %2$s: steps, days at the goal, the best day.</string>
     <string name="settings_notifications_blocked_title">Notifications are off for Passo</string>
     <string name="settings_notifications_blocked_channel_title">Goal notifications are off in Android’s settings</string>
     <string name="settings_notifications_blocked_body">What you turned on here cannot show until Android lets it through.</string>
@@ -82,11 +82,11 @@
 
     <string name="settings_group_today">Today</string>
     <string name="settings_typical_line">Usual day line</string>
-    <string name="settings_typical_line_note">On the chart and the ring: where a usual day of the same weekday stands.</string>
+    <string name="settings_typical_line_note">Where a usual day of the same weekday stands.</string>
 
     <string name="settings_group_walks">Walks</string>
     <string name="settings_walks">Find walks</string>
-    <string name="settings_walks_note">Stretches of steady walking or running, found in the steps already counted: no extra sensor, no extra battery.</string>
+    <string name="settings_walks_note">Steady walking or running, found in the steps already counted.</string>
     <string name="settings_min_walk">Shortest walk</string>
     <string name="settings_min_walk_note">A stretch shorter than this is not listed as a walk. Pauses of up to 2 minutes, at a light or a door, do not end one.</string>
     <plurals name="settings_minutes">
@@ -116,7 +116,7 @@
     <string name="settings_font_system">System</string>
     <string name="settings_font_note">Google Sans and Inter come with the app, so they look the same on every phone. System takes the font your phone is set in.</string>
     <string name="settings_dynamic_color">Wallpaper colors</string>
-    <string name="settings_dynamic_color_note">The colors come from your wallpaper instead of the palette above.</string>
+    <string name="settings_dynamic_color_note">From your wallpaper instead of the palette.</string>
     <string name="settings_preview_caption">of %1$s steps</string>
     <string name="settings_preview_ahead">%1$s ahead of usual</string>
 
@@ -129,30 +129,27 @@
     <string name="settings_tracking_on">On, in the background</string>
     <string name="settings_tracking_off">Paused: steps taken now are not counted</string>
     <string name="settings_notification">Notification</string>
-    <string name="settings_notification_shown">In the status bar: Android requires it while Passo counts. Turn it off and counting goes on</string>
+    <string name="settings_notification_shown">In the status bar, as Android asks. Turned off, counting goes on</string>
     <string name="settings_notification_minimized">Minimized: one line at the bottom of the list, no icon in the status bar</string>
     <string name="settings_notification_off">Off: Passo keeps counting, listed among the active apps</string>
     <string name="settings_tile">Quick Settings tile</string>
-    <string name="settings_tile_note">Today’s steps in the panel you pull down, read only while it is open. Tap to add it.</string>
+    <string name="settings_tile_note">Today’s steps, read only while it is open. Tap to add it.</string>
     <string name="settings_tile_added">In your Quick Settings: read only while the panel is open</string>
     <string name="settings_tile_failed">Add it from the panel: tap the pencil and drag in «Steps today»</string>
 
     <string name="settings_privacy">Privacy</string>
-    <string name="settings_privacy_headline">No account, no ads, no tracking.</string>
-    <string name="settings_privacy_body">Passo has no internet permission at all, so it cannot send your steps, your profile or your settings anywhere: they stay on the phone, unless you export them to a file yourself. Android’s own backup, if you turned it on, keeps a copy in your Google account, encrypted with your screen lock, to bring them to a new phone. Your location is read only during an outing you start with “Measure with GPS” on: its route stays on the phone too, and is never in that backup.</string>
+    <string name="settings_privacy_headline">No account, ads or tracking</string>
+    <string name="settings_privacy_summary">Passo cannot use the internet: your data stays on the phone.</string>
+    <string name="settings_privacy_body">Android’s backup, if it is on, keeps an encrypted copy in your Google account. Your location is read only during the outings with GPS, and their routes are never in that backup.</string>
 
     <string name="settings_group_about">About</string>
-    <string name="settings_version">Version</string>
-    <string name="settings_developer">Developer</string>
-    <string name="settings_developer_note" translatable="false">Callback Dev</string>
-    <string name="settings_copyright">Copyright</string>
-    <string name="settings_copyright_note" translatable="false">© 2026 Fiorenzo Brioni</string>
-    <string name="settings_license">License</string>
-    <string name="settings_license_note">GPL-3.0: free to use, study, change and share, with no warranty</string>
-    <string name="settings_source_code">Source code</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="settings_copyright_note" translatable="false">© 2026 Fiorenzo Brioni · Callback Dev</string>
+    <string name="settings_source_code">Source code and license</string>
     <string name="settings_source_code_note">Free software, GPL-3.0, on GitHub</string>
 
     <string name="settings_group_credits">Credits</string>
+    <string name="settings_credits_note">The typefaces, the formulas, the maps</string>
     <string name="settings_credit_font">Typefaces</string>
     <string name="settings_credit_font_note">Inter by Rasmus Andersson and Google Sans by Google, both SIL Open Font License 1.1</string>
     <string name="settings_credit_font_inuse">in use: %1$s</string>
@@ -160,5 +157,5 @@
     <string name="settings_credit_sources">Formulas</string>
     <string name="settings_credit_sources_note">Distance and calories follow the ACSM equations; the cadence bands, the CADENCE-adults study; the brisk minutes, the WHO guidelines</string>
     <string name="settings_credit_maps">Maps of the ways</string>
-    <string name="settings_credit_maps_note">The ways and the city walks, with their land, water and parks: © OpenStreetMap contributors, Open Database License. The ways’ borders and towns, and the continents’ land: Natural Earth, public domain</string>
+    <string name="settings_credit_maps_note">The ways and the city walks, with their land, water and parks: © OpenStreetMap contributors, Open Database License. The ways’ borders and towns, and the continents’ land: Natural Earth, public domain</string>
 </resources>

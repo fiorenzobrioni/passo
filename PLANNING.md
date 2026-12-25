@@ -1458,6 +1458,41 @@ This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written 
   **Verified here**: the whole suite, lint, the permissions, the pages looked at in Italian, in the
   dark and at twice the text size; README's pictures drawn again. **Not seen here**: a phone.
 
+**Settings, shorter: the privacy, About, the credits** (owner, 25 Dec 2026). Asked for a review of the
+family's settings pages, «soprattutto il testo della privacy che è troppo lungo», and taken as proposed.
+
+- **The privacy statement is a row that opens** (`DisclosureRow`): the promise and one line on it stand,
+  Android's backup, the location and the routes are a touch away. It was 88 words, always open, on the
+  scheme's second colour: the loudest thing on the page, and it asks for nothing. Every claim is still
+  there (ADR 0007's copy, ADR 0016's two facts on the location and the routes).
+- **About is three rows**: the version with who wrote Passo, the code with its license, the credits. There
+  were five, and the GPL was named twice.
+- **The credits are a page** (`CreditsScreen`, `CreditsKey`), with the same three entries and links.
+- **What leaves Passo wears an arrow** (`PassoIcons.Outward`, `ValueRow`'s `leaves`); the chevron is for a
+  page of Passo's own. Both were the chevron.
+- **The rows' notes** say the one thing the row is about. What they lost is in the guide: why a notice can
+  come late, that finding the walks costs nothing, what the usual day's line is drawn on.
+
+Checked: the module's tests, `CreditsScreen` and the open row among them, and the page looked at in Italian
+at 360 dp. The guide, half as long and in chapters, is the next step, with its own pictures before it.
+
+**The guide in chapters, at half its length** (owner, 25 Dec 2026, on four before-and-after boards).
+
+- **It opens on the map of the screens and eight titles**, each a touch from what it says (`Chapter`,
+  `GuideChapter`), on the ground of the settings' groups. Several may be open; a screen reader hears a
+  heading, its state and the way to change it. It was one scroll of some thirty screens.
+- **From 3,600 words to 1,800**, the longest paragraph from 222 to 74. What left is how a page is laid out
+  and which button does what, which the guide's own rule had always barred. What stays is what no screen
+  says: why the count jumps, what an estimate rests on, when an outing closes, what GPS reads and costs,
+  what is never sent.
+- **Outings has eight entries, from thirteen.** Time in motion is in the chapter's opening; Your outings is
+  in An outing's own page; what is kept is in Your route; how Passo walks the interval walk is in the
+  interval walk; where outings start is in the map's note.
+- *This changes* the entry of 24 Dec 2026 that brought the guide up to date (its new entries stay, shorter).
+
+Checked: the module's tests, two new (a chapter opened and closed by its actions with the others as they
+were; the closed page at twice the text size, in Italian), and the pages looked at in both themes.
+
 ### Open
 
 - [x] **The review's second round** («Decided», 23 Dec 2026, «The whole code reviewed»), the minor
@@ -1551,3 +1586,9 @@ This log starts after 1.2.0's preparation (9 Dec 2026); its entries are written 
 - [ ] **On a device (owner): the other pages after Today** («Decided», 24 Dec 2026, «The other pages
   kept of a piece with Today»): a day, a week and a year of History; an outing's page and its card
   under way; the four doors in the dark; the guide from top to bottom, in Italian.
+
+- [ ] **On a device (owner): Settings, shorter** («Decided», 25 Dec 2026): the privacy row open and closed,
+  with TalkBack too; the credits' page and its links; the arrow on what leaves Passo.
+
+- [ ] **On a device (owner): the guide in chapters** («Decided», 25 Dec 2026): read once from top to bottom, in
+  Italian; if something you looked for is gone, that is a line to put back.
