@@ -81,7 +81,7 @@ calories are estimates, and Passo says so.
   <tr>
     <td align="center"><img src="docs/screenshots/settings-data.png" width="250" alt="Settings, your data: a backup saved with 412 days and 38 outings, and the rows to back up, import and export for a spreadsheet"><br><sub><b>Your data</b>, in a file you keep</sub></td>
     <td align="center"><img src="docs/screenshots/data-import.png" width="250" alt="Importing a backup: when it was written, 413 days of steps and 38 outings, how it joins this phone's days, and the choice to take its profile and settings"><br><sub><b>Import</b>: shown first, nothing deleted</sub></td>
-    <td align="center"><img src="docs/screenshots/guide.png" width="250" alt="The guide: what Passo does, the three screens with their icons, and how Passo counts"><br><sub><b>The guide</b>, in the app</sub></td>
+    <td align="center"><img src="docs/screenshots/guide.png" width="250" alt="The guide: what Passo does, the three screens with their icons, then its eight chapters, each a touch from what it says"><br><sub><b>The guide</b>, in the app</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/year.png" width="250" alt="Your year on foot, the goal's page: at the goal on 182 of 365 days, the longest streak, and the year as twelve small months coloured by how close each day came"><br><sub><b>Your year on foot</b>: a year told in pages</sub></td>

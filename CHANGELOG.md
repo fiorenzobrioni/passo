@@ -22,8 +22,8 @@ All notable changes to Passo are documented here. The format follows
   month.
 - **Settings say it shorter.** The privacy promise is one row that opens on the rest, About is three rows,
   the credits have a page of their own, and an arrow, ↗, marks what leaves Passo.
-- **The guide, up to date.** It now tells of intensity, the three notices, reading History, Your year
-  on foot and the widgets' finishes.
+- **The guide opens on its chapters**, each a touch from what it says, in half the words. It now tells of
+  intensity, the three notices, reading History, and Your year on foot.
 
 ### Fixed
 

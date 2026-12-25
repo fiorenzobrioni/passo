@@ -1476,6 +1476,23 @@ family's settings pages, «soprattutto il testo della privacy che è troppo lung
 Checked: the module's tests, `CreditsScreen` and the open row among them, and the page looked at in Italian
 at 360 dp. The guide, half as long and in chapters, is the next step, with its own pictures before it.
 
+**The guide in chapters, at half its length** (owner, 25 Dec 2026, on four before-and-after boards).
+
+- **It opens on the map of the screens and eight titles**, each a touch from what it says (`Chapter`,
+  `GuideChapter`), on the ground of the settings' groups. Several may be open; a screen reader hears a
+  heading, its state and the way to change it. It was one scroll of some thirty screens.
+- **From 3,600 words to 1,800**, the longest paragraph from 222 to 74. What left is how a page is laid out
+  and which button does what, which the guide's own rule had always barred. What stays is what no screen
+  says: why the count jumps, what an estimate rests on, when an outing closes, what GPS reads and costs,
+  what is never sent.
+- **Outings has eight entries, from thirteen.** Time in motion is in the chapter's opening; Your outings is
+  in An outing's own page; what is kept is in Your route; how Passo walks the interval walk is in the
+  interval walk; where outings start is in the map's note.
+- *This changes* the entry of 24 Dec 2026 that brought the guide up to date (its new entries stay, shorter).
+
+Checked: the module's tests, two new (a chapter opened and closed by its actions with the others as they
+were; the closed page at twice the text size, in Italian), and the pages looked at in both themes.
+
 ### Open
 
 - [x] **The review's second round** («Decided», 23 Dec 2026, «The whole code reviewed»), the minor
@@ -1572,3 +1589,6 @@ at 360 dp. The guide, half as long and in chapters, is the next step, with its o
 
 - [ ] **On a device (owner): Settings, shorter** («Decided», 25 Dec 2026): the privacy row open and closed,
   with TalkBack too; the credits' page and its links; the arrow on what leaves Passo.
+
+- [ ] **On a device (owner): the guide in chapters** («Decided», 25 Dec 2026): read once from top to bottom, in
+  Italian; if something you looked for is gone, that is a line to put back.

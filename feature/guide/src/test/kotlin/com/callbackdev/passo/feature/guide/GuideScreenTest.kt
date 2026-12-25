@@ -3,12 +3,17 @@ package com.callbackdev.passo.feature.guide
 import android.graphics.Bitmap
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -16,6 +21,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.callbackdev.passo.core.designsystem.theme.PassoTheme
@@ -39,21 +45,58 @@ class GuideScreenTest {
 
     private val metric = GuideUiState(UnitPreference.METRIC, DayOfWeek.MONDAY)
 
-    private fun show(state: GuideUiState? = metric, dark: Boolean = false, onBack: () -> Unit = {}) {
-        compose.setContent { PassoTheme(darkTheme = dark) { GuideScreen(state = state, onBack = onBack) } }
+    /** The guide with every chapter open, for what the chapters say; [opened] for how it opens. */
+    private fun show(
+        state: GuideUiState? = metric,
+        dark: Boolean = false,
+        opened: Set<GuideChapter> = GuideChapter.entries.toSet(),
+        onBack: () -> Unit = {},
+    ) {
+        compose.setContent {
+            PassoTheme(darkTheme = dark) { GuideScreen(state = state, onBack = onBack, opened = opened) }
+        }
     }
+
+    /** A chapter's title: a tab of the map can have the same name, and is no door. */
+    private fun chapter(title: String) = compose.onNode(hasText(title) and hasClickAction())
 
     @Test
     fun `the guide opens on what Passo does, then the map of the screens`() {
         var back = false
-        show(onBack = { back = true })
+        show(opened = emptySet(), onBack = { back = true })
 
         compose.onNodeWithText("The guide").assertIsDisplayed()
         compose.onNodeWithText("Passo counts your steps", substring = true).assertIsDisplayed()
         compose.onNodeWithText("The three screens").assertIsDisplayed()
+        CHAPTERS.forEach { title ->
+            compose.onNodeWithTag(GuideTags.CONTENT).performScrollToNode(hasText(title) and hasClickAction())
+            chapter(title).assert(isHeading()).assert(SemanticsMatcher.keyIsDefined(SemanticsActions.Expand))
+        }
+        compose.onNodeWithText("The notification that stays").assertDoesNotExist()
         snapshot("guide_top")
         compose.onNodeWithContentDescription("Back").performClick()
         assertThat(back).isTrue()
+    }
+
+    @Test
+    fun `a touch opens a chapter and another closes it, the others as they were`() {
+        show(opened = setOf(GuideChapter.COUNTING))
+
+        compose.onNodeWithTag(GuideTags.CONTENT).performScrollToNode(hasText("Your data") and hasClickAction())
+        chapter("Your data").performSemanticsAction(SemanticsActions.Expand)
+        compose.onNodeWithText("it sends nothing, to anyone", substring = true).assertExists()
+        compose.onNodeWithText("The notification that stays").assertExists()
+        chapter("Your data").performSemanticsAction(SemanticsActions.Collapse)
+        compose.onNodeWithText("it sends nothing, to anyone", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("The notification that stays").assertExists()
+        snapshot("guide_one_open")
+    }
+
+    @Test
+    @Config(qualifiers = "it-rIT-w360dp-h740dp-xxhdpi", fontScale = 2f)
+    fun `the chapters closed read at twice the text size, in Italian`() {
+        show(opened = emptySet())
+        compose.walkPage(hasTestTag(GuideTags.CONTENT), "guide_closed_large_text", maxScreens = 8)
     }
 
     @Test
@@ -64,8 +107,8 @@ class GuideScreenTest {
         val chapters = listOf(
             "The notification that stays",
             "The sentence",
-            "Time in motion",
             "Three notices, if you want them",
+            "It ends by itself",
             "Every day keeps its goal",
             "The streak waits for midnight",
             "Your year on foot",
@@ -101,8 +144,10 @@ class GuideScreenTest {
         compose.onNodeWithText("Touch a bar to read it").assertIsDisplayed()
         // The fourth of seven bars, Thursday on a Monday week: 10,240 steps, over its 10,000.
         compose.onNodeWithTag(GuideTags.WEEK).performTouchInput {
-            click(Offset(width * 3.5f / 7f, height / 2f))
+            // The bars leave a column to the scale: the fourth stands a little before the middle.
+            click(Offset(width * 3.1f / 7f, height / 2f))
         }
+
         compose.onNodeWithText("10,240 steps, goal met", substring = true).assertIsDisplayed()
         snapshot("guide_week")
     }
@@ -157,5 +202,19 @@ class GuideScreenTest {
             val dir = File("build/screenshots").apply { mkdirs() }
             File(dir, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
         }
+    }
+
+    private companion object {
+        val CHAPTERS =
+            listOf(
+                "How Passo counts",
+                "Today",
+                "Outings",
+                "History",
+                "Insights",
+                "Ways",
+                "On the home screen",
+                "Your data",
+            )
     }
 }
