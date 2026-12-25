@@ -71,7 +71,7 @@ class DataSectionTest {
 
         compose.onNodeWithText("Back up to a file").assertIsDisplayed()
         compose.onNodeWithText(
-            "412 days and 38 outings, to the minute, with your profile and settings. Import it here or on another phone.",
+            "412 days and 38 outings, to the minute, with your profile and settings.",
         ).assertIsDisplayed()
         compose.onNodeWithText("From a file Passo wrote. Nothing on this phone is deleted.").assertIsDisplayed()
         compose.onNodeWithText("CSV: one row per day, per minute or per outing.").assertIsDisplayed()

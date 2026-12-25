@@ -294,7 +294,7 @@ class SettingsScreenTest {
         compose.onNodeWithTag(SettingsTags.LIST).performScrollToNode(hasTestTag(SettingsTags.NOTIFICATION))
         compose.onNodeWithText("Notification").assertIsDisplayed()
         compose.onNodeWithText(
-            "In the status bar: Android requires it while Passo counts. Turn it off and counting goes on",
+            "In the status bar, as Android asks. Turned off, counting goes on",
         ).assertIsDisplayed()
         snapshot("settings_notification")
     }
@@ -316,7 +316,7 @@ class SettingsScreenTest {
         compose.onNodeWithTag(SettingsTags.LIST).performScrollToNode(hasTestTag(SettingsTags.WEEKLY_SUMMARY))
         compose.onNodeWithText("At 8:00 PM, if the goal is not met yet: the steps left, and the walk they take.")
             .assertIsDisplayed()
-        compose.onNodeWithText("at 9:00 AM: last week’s steps", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("at 9:00 AM: steps, days at the goal", substring = true).assertIsDisplayed()
         // Off, the reminder's rows say what they would do but cannot be changed.
         compose.onNodeWithText("Remind me").assertIsNotEnabled()
 
@@ -389,12 +389,46 @@ class SettingsScreenTest {
     }
 
     @Test
-    fun `the licence and the typefaces are credited`() {
+    fun `about says the version, the license, and opens the credits`() {
+        var opened = false
+        compose.setContent {
+            PassoTheme {
+                SettingsScreen(state, onBack = {}, actions = SettingsActions(openCredits = { opened = true }))
+            }
+        }
+
+        compose.onNodeWithTag(SettingsTags.LIST).performScrollToNode(hasTestTag(SettingsTags.CREDITS))
+        compose.onNodeWithText("Version ${state.version}").assertExists()
+        compose.onNodeWithText("GPL-3.0", substring = true).assertExists()
+        compose.onNodeWithTag(SettingsTags.CREDITS).performClick()
+        assertThat(opened).isTrue()
+    }
+
+    @Test
+    fun `the credits' page names the typefaces, the formulas and the maps, as their licenses ask`() {
+        compose.setContent { PassoTheme { CreditsScreen(state.settings.font, onBack = {}) } }
+
+        compose.onNodeWithText("in use: Google Sans", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("SIL Open Font License", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("CADENCE-adults", substring = true).assertIsDisplayed()
+        compose.onNodeWithText(
+            "OpenStreetMap contributors, Open Database License",
+            substring = true,
+        ).assertIsDisplayed()
+        snapshot("credits")
+    }
+
+    @Test
+    fun `the privacy promise stands closed, and the backup and the location are a touch away`() {
         compose.setContent { PassoTheme { SettingsScreen(state, onBack = {}, actions = SettingsActions()) } }
 
-        compose.onNodeWithTag(SettingsTags.LIST).performScrollToNode(hasText("Typefaces"))
-        compose.onNodeWithText("in use: Google Sans", substring = true).assertIsDisplayed()
-        compose.onNodeWithText("free to use, study", substring = true).assertExists()
+        compose.onNodeWithTag(SettingsTags.LIST).performScrollToNode(hasTestTag(SettingsTags.PRIVACY))
+        compose.onNodeWithText("cannot use the internet", substring = true).assertExists()
+        compose.onNodeWithText("never in that backup", substring = true).assertDoesNotExist()
+        compose.onNodeWithTag(SettingsTags.PRIVACY).performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("never in that backup", substring = true).assertExists()
+        snapshot("settings_privacy_open")
     }
 
     private val context: Context get() = ApplicationProvider.getApplicationContext()

@@ -76,6 +76,17 @@ object PassoIcons {
         }
     }
 
+    /** An arrow up and out: a door that leaves Passo, where [ChevronRight] is one that goes further in. */
+    val Outward: ImageVector by lazy {
+        icon("outward", autoMirror = true) {
+            moveTo(7f, 17f)
+            lineTo(17f, 7f)
+            moveTo(8.5f, 7f)
+            lineTo(17f, 7f)
+            lineTo(17f, 15.5f)
+        }
+    }
+
     val Check: ImageVector by lazy {
         icon("check") {
             moveTo(5f, 12.5f)

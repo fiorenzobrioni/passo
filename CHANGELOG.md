@@ -20,6 +20,8 @@ All notable changes to Passo are documented here. The format follows
 - **History reads as Today does.** A day has its distance, calories and active minutes in one row
   under its sentence. With nothing touched, a week or a month says its best day, a year its best
   month.
+- **Settings say it shorter.** The privacy promise is one row that opens on the rest, About is three rows,
+  the credits have a page of their own, and an arrow, ↗, marks what leaves Passo.
 - **The guide, up to date.** It now tells of intensity, the three notices, reading History, Your year
   on foot and the widgets' finishes.
 

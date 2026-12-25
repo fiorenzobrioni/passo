@@ -61,6 +61,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.callbackdev.passo.core.designsystem.components.DENSE_TARGETS_TAG
+import com.callbackdev.passo.core.designsystem.components.DisclosureRow
 import com.callbackdev.passo.core.designsystem.components.DoorCard
 import com.callbackdev.passo.core.designsystem.components.GroupDivider
 import com.callbackdev.passo.core.designsystem.components.GroupHeader
@@ -130,6 +131,7 @@ fun SettingsRoute(
     onCalibrate: (CalibratedStep) -> Unit,
     onOpenSessions: () -> Unit,
     onOpenGuide: () -> Unit,
+    onOpenCredits: () -> Unit,
     onOpenRoutes: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
     dataViewModel: DataViewModel = hiltViewModel(),
@@ -153,6 +155,7 @@ fun SettingsRoute(
             calibrate = onCalibrate,
             openSessions = onOpenSessions,
             openGuide = onOpenGuide,
+            openCredits = onOpenCredits,
         ),
         data = data,
         dataActions = DataActions(
@@ -185,6 +188,7 @@ class SettingsActions(
     val calibrate: (CalibratedStep) -> Unit = {},
     val openSessions: () -> Unit = {},
     val openGuide: () -> Unit = {},
+    val openCredits: () -> Unit = {},
 )
 
 /**
@@ -492,7 +496,7 @@ private fun SettingsList(
                 ValueRow(
                     label = stringResource(R.string.settings_language),
                     value = currentLanguageLabel(),
-                    trailing = true,
+                    leaves = true,
                     onClick = {
                         // The system's per-app language page: one place for it, the same in every app.
                         context.startActivity(
@@ -529,54 +533,38 @@ private fun SettingsList(
         item { DataGroup(data, format, files, dataActions.dismissOutcome, dataActions.openRoutes) }
 
         item { GroupHeader(stringResource(R.string.settings_privacy)) }
-        item { PrivacyCard() }
+        item {
+            SettingsGroup {
+                DisclosureRow(
+                    label = stringResource(R.string.settings_privacy_headline),
+                    note = stringResource(R.string.settings_privacy_summary),
+                    body = stringResource(R.string.settings_privacy_body),
+                    modifier = Modifier.testTag(SettingsTags.PRIVACY),
+                )
+            }
+        }
 
         item { GroupHeader(stringResource(R.string.settings_group_about)) }
         item {
             SettingsGroup {
-                InfoRow(stringResource(R.string.settings_version), state.version)
-                GroupDivider()
-                InfoRow(stringResource(R.string.settings_developer), stringResource(R.string.settings_developer_note))
-                GroupDivider()
-                InfoRow(stringResource(R.string.settings_copyright), stringResource(R.string.settings_copyright_note))
-                GroupDivider()
-                ValueRow(
-                    label = stringResource(R.string.settings_license),
-                    value = stringResource(R.string.settings_license_note),
-                    trailing = true,
-                    onClick = { openUrl(context, "https://www.gnu.org/licenses/gpl-3.0.html") },
+                InfoRow(
+                    stringResource(R.string.settings_version, state.version),
+                    stringResource(R.string.settings_copyright_note),
                 )
                 GroupDivider()
                 ValueRow(
                     label = stringResource(R.string.settings_source_code),
                     value = stringResource(R.string.settings_source_code_note),
-                    trailing = true,
+                    leaves = true,
                     onClick = { openUrl(context, "https://github.com/fiorenzobrioni/passo") },
                 )
-            }
-        }
-
-        item { GroupHeader(stringResource(R.string.settings_group_credits)) }
-        item {
-            SettingsGroup {
-                ValueRow(
-                    label = stringResource(R.string.settings_credit_font),
-                    value = fontCreditNote(settings.font),
-                    trailing = true,
-                    onClick = { openUrl(context, fontCreditUrl(settings.font)) },
-                )
                 GroupDivider()
-                InfoRow(
-                    stringResource(R.string.settings_credit_sources),
-                    stringResource(R.string.settings_credit_sources_note),
-                )
-                GroupDivider()
-                // The ways' lines are ODbL data: the licence asks for this credit (Phase 11).
                 ValueRow(
-                    label = stringResource(R.string.settings_credit_maps),
-                    value = stringResource(R.string.settings_credit_maps_note),
+                    label = stringResource(R.string.settings_group_credits),
+                    value = stringResource(R.string.settings_credits_note),
                     trailing = true,
-                    onClick = { openUrl(context, "https://www.openstreetmap.org/copyright") },
+                    onClick = actions.openCredits,
+                    modifier = Modifier.testTag(SettingsTags.CREDITS),
                 )
             }
         }
@@ -902,7 +890,7 @@ private fun NotificationRow() {
                 NotificationVisibility.OFF -> R.string.settings_notification_off
             },
         ),
-        trailing = true,
+        leaves = true,
         onClick = { runCatching { context.startActivity(CountingNotification.settingsIntent(context)) } },
         modifier = Modifier.testTag(SettingsTags.NOTIFICATION),
     )
@@ -1042,24 +1030,6 @@ private fun GuideCard(onOpenGuide: () -> Unit) {
         onClick = onOpenGuide,
         modifier = Modifier.padding(top = 8.dp).testTag(SettingsTags.GUIDE),
     )
-}
-
-@Composable
-private fun PrivacyCard() {
-    Surface(
-        color = MaterialTheme.colorScheme.secondaryContainer,
-        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-        shape = GroupShape,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = ScreenMargin),
-    ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(14.dp), modifier = Modifier.padding(16.dp)) {
-            Icon(PassoIcons.Shield, contentDescription = null, modifier = Modifier.size(24.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(stringResource(R.string.settings_privacy_headline), style = MaterialTheme.typography.titleSmall)
-                Text(stringResource(R.string.settings_privacy_body), style = MaterialTheme.typography.bodyMedium)
-            }
-        }
-    }
 }
 
 /** A number with a range, picked with the stepper, saved on confirm; [onClear] offers "not set". */
@@ -1381,6 +1351,68 @@ private fun fontLabel(font: AppFont): String = when (font) {
     AppFont.SYSTEM -> stringResource(R.string.settings_font_system)
 }
 
+/** The credits' page as the shell opens it, from the foot of Settings. */
+@Composable
+fun CreditsRoute(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    state?.let { CreditsScreen(it.settings.font, onBack) }
+}
+
+/**
+ * What Passo is built out of: whose typefaces, whose formulas, whose maps, each with the way to its
+ * source. A page of its own: at the foot of Settings its three rows were the longest there.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CreditsScreen(font: AppFont, onBack: () -> Unit) {
+    val context = LocalContext.current
+    val scroll = TopAppBarDefaults.pinnedScrollBehavior(rememberTopAppBarState())
+    Scaffold(
+        modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.settings_group_credits)) },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(PassoIcons.Back, contentDescription = stringResource(R.string.settings_back))
+                    }
+                },
+                windowInsets = TopAppBarDefaults.windowInsets.add(pageGutter(sideInsets = false).asInsets()),
+                scrollBehavior = scroll,
+            )
+        },
+    ) { padding ->
+        LazyColumn(
+            modifier = Modifier.fillMaxSize().padding(padding).testTag(SettingsTags.CREDITS_LIST),
+            contentPadding = pageGutter(sideInsets = false).contentPadding(top = 8.dp, bottom = 32.dp),
+        ) {
+            item {
+                SettingsGroup {
+                    ValueRow(
+                        label = stringResource(R.string.settings_credit_font),
+                        value = fontCreditNote(font),
+                        leaves = true,
+                        onClick = { openUrl(context, fontCreditUrl(font)) },
+                    )
+                    GroupDivider()
+                    InfoRow(
+                        stringResource(R.string.settings_credit_sources),
+                        stringResource(R.string.settings_credit_sources_note),
+                    )
+                    GroupDivider()
+                    // The ways' lines are ODbL data: the licence asks for this credit (Phase 11).
+                    ValueRow(
+                        label = stringResource(R.string.settings_credit_maps),
+                        value = stringResource(R.string.settings_credit_maps_note),
+                        leaves = true,
+                        onClick = { openUrl(context, "https://www.openstreetmap.org/copyright") },
+                    )
+                }
+            }
+        }
+    }
+}
+
 /** Both bundled faces travel in the APK, so both are credited; the note says which one is on screen. */
 @Composable
 private fun fontCreditNote(font: AppFont): String {
@@ -1421,6 +1453,9 @@ object SettingsTags {
     const val WALKS = "settings_walks"
     const val OUTINGS = "settings_outings"
     const val GUIDE = "settings_guide"
+    const val PRIVACY = "settings_privacy"
+    const val CREDITS = "settings_credits"
+    const val CREDITS_LIST = "credits_list"
     const val START_OUTING_BUTTON = "settings_start_outing_button"
     const val GOAL_REACHED = "settings_goal_reached"
     const val EVENING_REMINDER = "settings_evening_reminder"

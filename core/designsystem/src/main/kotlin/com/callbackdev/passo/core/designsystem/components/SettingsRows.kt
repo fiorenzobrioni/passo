@@ -1,5 +1,7 @@
 package com.callbackdev.passo.core.designsystem.components
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -20,19 +22,29 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.collapse
+import androidx.compose.ui.semantics.expand
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.callbackdev.passo.core.designsystem.R
 import com.callbackdev.passo.core.designsystem.icons.PassoIcons
 import com.callbackdev.passo.core.designsystem.theme.GroupShape
+import com.callbackdev.passo.core.designsystem.theme.PassoMotion
 import com.callbackdev.passo.core.designsystem.theme.ScreenMargin
 import com.callbackdev.passo.core.designsystem.theme.SectionBottom
 import com.callbackdev.passo.core.designsystem.theme.SectionTop
+import com.callbackdev.passo.core.designsystem.theme.reducedMotion
 
 /*
  * The settings kit (`docs/adr/0004-design-language.md`): a
@@ -75,8 +87,9 @@ fun GroupDivider() {
 }
 
 /**
- * A preference: what it is, what it says now, tap to change. With [trailing] a chevron says the
- * tap leaves the screen (a system page, a web page).
+ * A preference: what it is, what it says now, tap to change. With [trailing] a chevron says the tap
+ * opens another of Passo's pages; where it [leaves] Passo (a system page, a web page), the arrow
+ * that says so.
  */
 @Composable
 fun ValueRow(
@@ -86,6 +99,7 @@ fun ValueRow(
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
     trailing: Boolean = false,
+    leaves: Boolean = false,
     enabled: Boolean = true,
 ) {
     Row(
@@ -101,9 +115,9 @@ fun ValueRow(
             Text(label, style = MaterialTheme.typography.bodyLarge)
             Text(value, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        if (trailing) {
+        if (trailing || leaves) {
             Icon(
-                imageVector = PassoIcons.ChevronRight,
+                imageVector = if (leaves) PassoIcons.Outward else PassoIcons.ChevronRight,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -124,6 +138,72 @@ fun InfoRow(label: String, value: String, modifier: Modifier = Modifier) {
         Text(value, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
+
+/**
+ * A statement whose detail is a touch away: what it says and one line on it stand, [body] opens under
+ * them. A screen reader hears whether it is open, and the way to open or close it.
+ */
+@Composable
+fun DisclosureRow(label: String, note: String, body: String, modifier: Modifier = Modifier) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    val reduced = reducedMotion()
+    val turn by animateFloatAsState(
+        targetValue = if (open) CHEVRON_UP else CHEVRON_DOWN,
+        animationSpec = PassoMotion.spatialFast(reduced),
+        label = "chevron",
+    )
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable(role = Role.Button) { open = !open }
+            .semantics {
+                if (open) {
+                    collapse {
+                        open = false
+                        true
+                    }
+                } else {
+                    expand {
+                        open = true
+                        true
+                    }
+                }
+            }
+            .padding(horizontal = ScreenMargin, vertical = 14.dp),
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(label, style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    note,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Icon(
+                imageVector = PassoIcons.ChevronRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.rotate(turn),
+            )
+        }
+        AnimatedVisibility(open, enter = PassoMotion.enter(reduced), exit = PassoMotion.exit(reduced)) {
+            Text(
+                text = body,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 12.dp),
+            )
+        }
+    }
+}
+
+/** The chevron's turns: down on a closed row, up on an open one. */
+private const val CHEVRON_DOWN = 90f
+private const val CHEVRON_UP = 270f
 
 /**
  * A switch: the row is the touch target, and says whether it is on ([toggleable]: a switch with no

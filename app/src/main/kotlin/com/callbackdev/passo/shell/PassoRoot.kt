@@ -70,6 +70,7 @@ import com.callbackdev.passo.feature.sessions.OutingRoute
 import com.callbackdev.passo.feature.sessions.OutingsListRoute
 import com.callbackdev.passo.feature.sessions.PlanEditorRoute
 import com.callbackdev.passo.feature.sessions.SessionsRoute
+import com.callbackdev.passo.feature.settings.CreditsRoute
 import com.callbackdev.passo.feature.settings.SettingsRoute
 import com.callbackdev.passo.feature.settings.calibration.CalibrationRoute
 import com.callbackdev.passo.feature.today.TodayRoute
@@ -211,10 +212,12 @@ private fun MainPages(outings: OutingStarter, door: AppDoor?, onDoorOpened: () -
                 onCalibrate = { open(CalibrationKey(it)) },
                 onOpenSessions = { open(SessionsKey) },
                 onOpenGuide = { open(GuideKey) },
+                onOpenCredits = { open(CreditsKey) },
                 onOpenRoutes = { open(OutingsKey(withRoutes = true)) },
             )
         }
         entry<GuideKey> { GuideRoute(onBack = nav::goBack) }
+        entry<CreditsKey> { CreditsRoute(onBack = nav::goBack) }
         entry<CalibrationKey> { key -> CalibrationRoute(step = key.step, onDone = nav::goBack, card = key.card) }
         entry<SessionsKey> {
             SessionsRoute(

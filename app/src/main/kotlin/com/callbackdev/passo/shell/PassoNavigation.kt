@@ -56,6 +56,10 @@ data object SessionsKey : NavKey
 @Serializable
 data object GuideKey : NavKey
 
+/** The credits, from the foot of Settings. */
+@Serializable
+data object CreditsKey : NavKey
+
 /**
  * Measuring the walking or the running step, from Settings (PLANNING.md §11 Phase 7); with
  * [card], open on the step learnt from the outings with GPS (Phase 17), from the outing whose
