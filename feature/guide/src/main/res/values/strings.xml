@@ -122,6 +122,6 @@
     <!-- Your data -->
     <string name="guide_data_title">Your data</string>
     <string name="guide_data_p1">Passo has no internet permission: it sends nothing, to anyone.</string>
-    <string name="guide_data_p2">Android’s backup, if it is on, keeps an encrypted copy of your days and settings. For a copy of your own, the settings write it to a file, or to a table for a spreadsheet.</string>
+    <string name="guide_data_p2">Android’s backup, if it is on, keeps an encrypted copy of your days and settings, but may skip it while Passo counts. For a copy you can rely on, save one to a file from the settings; a table for a spreadsheet comes from there too.</string>
     <string name="guide_data_p3" formatted="false">Where the numbers come from: the step is 41.5% of your height (41.3% for women), the rule pedometers have long used; calories follow the American College of Sports Medicine’s equations for walking and running; brisk walking starts at 100 steps a minute (the CADENCE-adults study, 2019); and the 150 minutes a week are the World Health Organization’s (2020).</string>
 </resources>

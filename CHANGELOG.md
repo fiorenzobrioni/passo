@@ -62,6 +62,10 @@ All notable changes to Passo are documented here. The format follows
 - **Words.** The year's closing line speaks of the days counted, Insights no longer says «0% more»,
   and in Italian the articles before a number («l'80%», «dall'8 dic») and the name of the
   Storico page are right.
+- **Android's cloud copy is made only when it can be encrypted.** Without a screen lock there is
+  nothing to encrypt it with, and now no copy goes to the cloud: the settings already said it was encrypted.
+- **Settings and the guide say that Android's backup may skip a copy while Passo counts**, which is
+  most of the time. For a copy you can rely on, save one to a file now and then.
 
 ## [1.2.0] - 2026-12-09
 

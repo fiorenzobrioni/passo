@@ -413,7 +413,7 @@ the evening reminder's "Walk now".
 export writes the whole history as JSON, or a table as CSV, to a file the system's picker
 chose; the import reads one back and merges it (`BackupMerge`: every minute at its larger
 count, never deleting). Android's backup copies the database and the settings file, nothing
-else; a tracker state from another installation is dropped (`adoptTrackerState`). Passo itself
+else, to the cloud only encrypted; a tracker state from another installation is dropped (`adoptTrackerState`). Passo itself
 has no network access either way.
 
 **The calibration reads the counter directly** (`StepCounterProbe`), only while its page is on
@@ -1493,6 +1493,21 @@ at 360 dp. The guide, half as long and in chapters, is the next step, with its o
 Checked: the module's tests, two new (a chapter opened and closed by its actions with the others as they
 were; the closed page at twice the text size, in Italian), and the pages looked at in both themes.
 
+**Android's cloud copy, only encrypted, and what it may skip** (owner, 26 Dec 2026). Asked whether Saldo's
+place in Android's backup should be brought to the family, and to check each app's privacy text. The backup
+was here already (ADR 0007).
+
+- **Only encrypted** (`disableIfNoEncryptionCapabilities`, ADR 0007 decision 5): Settings and the guide said
+  the copy is encrypted, which without a screen lock it was not sure to be.
+- **It may be skipped**: Android passes over an app with a foreground service, and Passo's runs all day.
+  ADR 0007 knew it and the reader did not: Settings' open row and the guide's «Your data» now say it, and
+  send to the file.
+- **«Your data stays on the phone»**, the privacy row's line, left: it is not so with the backup on, and
+  `CLAUDE.md` bars it. It now says what Passo does: it sends the data to no one.
+
+Checked: the module's tests and the open row looked at in Italian at 360 dp; the rules' test names the
+encryption. **Not seen here**: a backup on a phone.
+
 ### Open
 
 - [x] **The review's second round** («Decided», 23 Dec 2026, «The whole code reviewed»), the minor
@@ -1592,3 +1607,6 @@ were; the closed page at twice the text size, in Italian), and the pages looked 
 
 - [ ] **On a device (owner): the guide in chapters** («Decided», 25 Dec 2026): read once from top to bottom, in
   Italian; if something you looked for is gone, that is a line to put back.
+
+- [ ] **On a device (owner): Android's backup while Passo counts** («Decided», 26 Dec 2026): after a few
+  nights on charge, whether the phone's backup lists Passo, and how old its copy is.

@@ -4,6 +4,7 @@
 - Date: 2026-09-25
 - Amended: 18 Nov 2026 (`docs/adr/0016-location.md`, decision 9; built with Phase 15): a second
   database, `routes.db`, left out of the cloud copy (decision 1, below)
+- Amended: 26 Dec 2026: the cloud copy is made only when it can be encrypted (decision 5)
 
 ## Context
 
@@ -51,6 +52,12 @@ had since that phone started: steps from before Passo was there.
    steps on the phone and sends them nowhere"), and Settings' privacy note says what Android's
    backup does. VISION.md and the README already named Android's backup as the one way out
    besides an export.
+5. *Added 26 Dec 2026 (owner).* **The cloud copy is made only when it can be encrypted**
+   (`disableIfNoEncryptionCapabilities`). The encryption of decision 4 needs a screen lock; on a
+   phone without one the copy could be sent as it is, while the app said it was encrypted. Now it
+   is not made there. The phone-to-phone transfer is untouched. Settings and the guide also say
+   the first of the consequences below, that Android may skip the copy while Passo counts, and
+   send to the file for a copy to rely on.
 
 ## Consequences
 
