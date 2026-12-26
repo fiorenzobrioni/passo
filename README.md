@@ -79,7 +79,7 @@ calories are estimates, and Passo says so.
     <td align="center"><img src="docs/screenshots/calibration.png" width="250" alt="Your step, measured on your outings: six outings with GPS put it at 78 cm at the usual pace, not the 74 cm estimated from the height, drawn by cadence against the step in use, with Use it and Not now"><br><sub><b>Your step</b>, learnt from your outings with GPS</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/settings-data.png" width="250" alt="Settings, your data: a backup saved with 412 days and 38 outings, and the rows to back up, import and export for a spreadsheet"><br><sub><b>Your data</b>, in a file you keep</sub></td>
+    <td align="center"><img src="docs/screenshots/settings-data.png" width="250" alt="Settings, your data: a backup saved with 412 days and 38 outings, the automatic copy on, with its last copy and its folder, and the rows to import and export for a spreadsheet"><br><sub><b>Your data</b>, in a file you keep</sub></td>
     <td align="center"><img src="docs/screenshots/data-import.png" width="250" alt="Importing a backup: when it was written, 413 days of steps and 38 outings, how it joins this phone's days, and the choice to take its profile and settings"><br><sub><b>Import</b>: shown first, nothing deleted</sub></td>
     <td align="center"><img src="docs/screenshots/guide.png" width="250" alt="The guide: what Passo does, the three screens with their icons, then its eight chapters, each a touch from what it says"><br><sub><b>The guide</b>, in the app</sub></td>
   </tr>
@@ -110,7 +110,7 @@ Italian). The phone's status bar is not in the pictures. The command that redraw
 - 🏠 **Two widgets**: At a glance and In words, resizable, in seven colours (green by default), any opacity and four finishes (flat, Glow, Glass, Aurora).
 - 🔔 **Notifications**: goal reached, an evening reminder, a weekly summary. Each one optional.
 - ⚡ **Quick Settings tile**: today's steps and the share of the goal.
-- 💾 **Your data**: a backup to a file, a CSV for spreadsheets, and an import that never deletes anything.
+- 💾 **Your data**: a backup to a file, by hand or by itself once a day in a folder you pick, a CSV for spreadsheets, and an import that never deletes anything.
 - 📖 **The guide**: what each screen answers, and what a screen cannot say out loud.
 - 🎨 **Appearance**: light or dark, two palettes, three typefaces, the same as Chiaro's.
 - ♿ **For every reader**: TalkBack throughout, text up to twice its size, foldables as a centred column.
@@ -126,7 +126,7 @@ Italian). The phone's status bar is not in the pictures. The command that redraw
 | 🔋 **Battery is a feature** | the step counter runs on a low-power chip; no timers with the screen off, widgets updated only when visible. Target: about 1% of a day's battery |
 | 📏 **Honest estimates** | distance and calories say they are estimates; every formula is documented in the code with its source |
 | 🗓️ **Past days are frozen** | a new goal or profile changes today, never your history (unless you ask) |
-| 📁 **Your files are yours** | export and import go through Android's file picker, so no storage permission. Android's own backup carries only your steps, profile and settings; the routes of outings measured with GPS never go to the cloud copy |
+| 📁 **Your files are yours** | export, import and the automatic copy go through Android's file picker, so no storage permission. Android's own backup carries only your steps, profile and settings; the routes of outings measured with GPS never go to the cloud copy |
 
 ## Install
 

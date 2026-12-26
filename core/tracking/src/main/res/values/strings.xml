@@ -28,6 +28,11 @@
     <string name="tracking_duration_hours_minutes">%1$d h %2$d min</string>
 
     <!-- Goals and reminders (PLANNING.md §8): each one opt-in, from Settings. -->
+    <string name="backup_channel_name">Automatic copy</string>
+    <string name="backup_channel_description">Only when the automatic copy stops.</string>
+    <string name="backup_stopped_title">The automatic copy has stopped</string>
+    <string name="backup_stopped_folder">The folder is gone, or Passo can no longer use it. Choose another in the settings, under Your data.</string>
+    <string name="backup_stopped_write">For some days the folder has not taken the copies. Check in the settings, under Your data.</string>
     <string name="goals_channel_name">Goals and reminders</string>
     <string name="goals_channel_description">The goal reached, the evening reminder and the weekly summary: each one only if you turned it on in Passo’s settings.</string>
 

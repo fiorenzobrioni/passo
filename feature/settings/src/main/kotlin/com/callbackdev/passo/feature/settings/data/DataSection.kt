@@ -49,6 +49,7 @@ import com.callbackdev.passo.core.designsystem.format.elided
 import com.callbackdev.passo.core.designsystem.format.shortDateWithYear
 import com.callbackdev.passo.core.designsystem.icons.PassoIcons
 import com.callbackdev.passo.core.designsystem.theme.ScreenMargin
+import com.callbackdev.passo.core.domain.backup.CopyFailureReason
 import com.callbackdev.passo.core.domain.backup.CsvTable
 import com.callbackdev.passo.core.domain.format.MeasureFormatter
 import com.callbackdev.passo.core.model.UnitSystem
@@ -66,6 +67,8 @@ class DataActions(
     val cancelImport: () -> Unit = {},
     val dismissOutcome: () -> Unit = {},
     val deleteRoutes: () -> Unit = {},
+    val startCopies: (Uri) -> Unit = {},
+    val stopCopies: () -> Unit = {},
     val openRoutes: () -> Unit = {},
     val backupFileName: () -> String = { "passo-backup.json" },
     val tableFileName: (CsvTable) -> String = { "passo-${it.name.lowercase()}.csv" },
@@ -81,6 +84,7 @@ internal class DataFiles(
     val saveBackup: () -> Unit,
     val openBackup: () -> Unit,
     val chooseTable: () -> Unit,
+    val chooseFolder: () -> Unit,
     internal val tableDialog: MutableState<Boolean>,
     internal val table: MutableState<CsvTable>,
     internal val saveTable: () -> Unit,
@@ -104,12 +108,16 @@ internal fun rememberDataFiles(actions: DataActions): DataFiles {
     val openBackup = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) actions.readBackup(uri)
     }
+    val openFolder = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        if (uri != null) actions.startCopies(uri)
+    }
     return remember(actions) {
         DataFiles(
             saveBackup = { runCatching { createBackup.launch(actions.backupFileName()) } },
             // Some file apps call a .json file text, or nothing at all: all three are offered.
             openBackup = { runCatching { openBackup.launch(arrayOf(JSON, "text/plain", "application/octet-stream")) } },
             chooseTable = { tableDialog.value = true },
+            chooseFolder = { runCatching { openFolder.launch(null) } },
             tableDialog = tableDialog,
             table = table,
             saveTable = { runCatching { createTable.launch(actions.tableFileName(table.value)) } },
@@ -121,7 +129,7 @@ internal fun rememberDataFiles(actions: DataActions): DataFiles {
 
 /**
  * Your data (PLANNING.md §11 Phase 7, ADR 0011): the backup, the import and the spreadsheet
- * tables, each a row that says what it carries before it is tapped. The system's file picker
+ * tables, and the copy Passo makes by itself, each a row that says what it carries before it is tapped. The system's file picker
  * chooses where a file goes or comes from, so no storage permission is asked and Passo sends
  * nothing anywhere. What an export or import came to is a card over the rows, which stays until
  * it is put away; an import is shown, with what it will do, before anything is written.
@@ -133,16 +141,11 @@ internal fun rememberDataFiles(actions: DataActions): DataFiles {
  * one from its page; and «Delete all routes», which asks before it does.
  */
 @Composable
-internal fun DataGroup(
-    state: DataUiState,
-    format: MeasureFormatter,
-    files: DataFiles,
-    onDismissOutcome: () -> Unit,
-    onOpenRoutes: () -> Unit = {},
-) {
+internal fun DataGroup(state: DataUiState, format: MeasureFormatter, files: DataFiles, actions: DataActions) {
     val idle = state.task == null
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        state.outcome?.let { OutcomeCard(it, format, onDismissOutcome) }
+        state.outcome?.let { OutcomeCard(it, format, actions.dismissOutcome) }
+        if (idle) state.copies.failure?.let { CopiesStoppedCard(it.reason, files.chooseFolder) }
         SettingsGroup {
             ValueRow(
                 label = stringResource(R.string.data_backup),
@@ -166,6 +169,8 @@ internal fun DataGroup(
                     modifier = Modifier.testTag(DataTags.WITH_ROUTES),
                 )
             }
+            GroupDivider()
+            CopiesRows(state, idle, files.chooseFolder, actions.stopCopies)
             GroupDivider()
             ValueRow(
                 label = stringResource(R.string.data_import),
@@ -209,7 +214,7 @@ internal fun DataGroup(
                     ),
                     icon = PassoIcons.Way,
                     trailing = true,
-                    onClick = onOpenRoutes,
+                    onClick = actions.openRoutes,
                     modifier = Modifier.testTag(DataTags.ROUTES),
                 )
                 GroupDivider()
@@ -224,6 +229,77 @@ internal fun DataGroup(
             }
         }
     }
+}
+
+/**
+ * The automatic copy (docs/adr/0017-automatic-copy.md): off, what it would do; on, when the last
+ * was written and where they go, with the one thing a folder of this phone's cannot do.
+ */
+@Composable
+private fun CopiesRows(state: DataUiState, idle: Boolean, chooseFolder: () -> Unit, stop: () -> Unit) {
+    val folder = state.copies.folder
+    val last = state.copies.lastCopyAt?.atZone(ZoneId.systemDefault())
+    SwitchRow(
+        label = stringResource(R.string.data_copies),
+        checked = folder != null,
+        // On only once a folder is picked: the switch follows the state, not the finger.
+        onChange = { on ->
+            when {
+                !idle -> Unit
+                on -> chooseFolder()
+                else -> stop()
+            }
+        },
+        note = when {
+            state.task == DataTask.WRITING_COPY -> stringResource(R.string.data_busy_writing)
+
+            folder == null && state.contents.routes > 0 -> stringResource(R.string.data_copies_note_routes)
+
+            folder == null -> stringResource(R.string.data_copies_note)
+
+            last == null -> stringResource(R.string.data_copies_none)
+
+            else -> stringResource(
+                R.string.data_copies_last,
+                shortDateWithYear(last.toLocalDate()),
+                clockTime(last.hour * 60 + last.minute),
+            ).elided()
+        },
+        icon = PassoIcons.Clock,
+        modifier = Modifier.testTag(DataTags.COPIES),
+    )
+    if (folder != null) {
+        GroupDivider()
+        ValueRow(
+            label = stringResource(R.string.data_copies_folder, folder.name).elided(),
+            value = stringResource(
+                if (folder.onPhone) R.string.data_copies_on_phone else R.string.data_copies_elsewhere,
+            ),
+            icon = PassoIcons.Folder,
+            enabled = idle,
+            onClick = chooseFolder,
+            modifier = Modifier.testTag(DataTags.COPIES_FOLDER),
+        )
+    }
+}
+
+/** The automatic copy that did not work, for as long as it stands. */
+@Composable
+private fun CopiesStoppedCard(reason: CopyFailureReason, chooseFolder: () -> Unit) {
+    StatusCard(
+        icon = PassoIcons.Warning,
+        title = stringResource(R.string.data_copies_stopped_title),
+        body = stringResource(
+            when (reason) {
+                CopyFailureReason.FOLDER_LOST -> R.string.data_copies_stopped_folder
+                CopyFailureReason.NOT_WRITTEN -> R.string.data_copies_stopped_write
+            },
+        ),
+        tone = StatusTone.PROBLEM,
+        action = stringResource(R.string.data_copies_choose),
+        onAction = chooseFolder,
+        modifier = Modifier.padding(horizontal = ScreenMargin).testTag(DataTags.COPIES_STOPPED),
+    )
 }
 
 /** The data rows' dialogs, drawn by the screen whatever the list is showing. */
@@ -591,6 +667,9 @@ private const val CSV = "text/csv"
 object DataTags {
     const val BACKUP = "data_backup"
     const val IMPORT = "data_import"
+    const val COPIES = "data_copies"
+    const val COPIES_FOLDER = "data_copies_folder"
+    const val COPIES_STOPPED = "data_copies_stopped"
     const val TABLE = "data_table"
     const val TABLE_OPTION = "data_table_option"
     const val TABLE_EXPORT = "data_table_export"

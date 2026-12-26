@@ -166,6 +166,8 @@ fun SettingsRoute(
             cancelImport = dataViewModel::cancelImport,
             dismissOutcome = dataViewModel::dismissOutcome,
             deleteRoutes = dataViewModel::deleteRoutes,
+            startCopies = dataViewModel::startCopies,
+            stopCopies = dataViewModel::stopCopies,
             openRoutes = onOpenRoutes,
             backupFileName = dataViewModel::backupFileName,
             tableFileName = dataViewModel::tableFileName,
@@ -530,7 +532,7 @@ private fun SettingsList(
         }
 
         item { GroupHeader(stringResource(R.string.settings_group_data)) }
-        item { DataGroup(data, format, files, dataActions.dismissOutcome, dataActions.openRoutes) }
+        item { DataGroup(data, format, files, dataActions) }
 
         item { GroupHeader(stringResource(R.string.settings_privacy)) }
         item {

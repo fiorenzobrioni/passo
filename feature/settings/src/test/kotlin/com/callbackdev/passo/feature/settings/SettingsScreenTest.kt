@@ -424,10 +424,10 @@ class SettingsScreenTest {
 
         compose.onNodeWithTag(SettingsTags.LIST).performScrollToNode(hasTestTag(SettingsTags.PRIVACY))
         compose.onNodeWithText("cannot use the internet", substring = true).assertExists()
-        compose.onNodeWithText("never in that backup", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("never in those copies", substring = true).assertDoesNotExist()
         compose.onNodeWithTag(SettingsTags.PRIVACY).performClick()
         compose.waitForIdle()
-        compose.onNodeWithText("never in that backup", substring = true).assertExists()
+        compose.onNodeWithText("never in those copies", substring = true).assertExists()
         snapshot("settings_privacy_open")
     }
 

@@ -33,6 +33,11 @@
     <string name="tracking_duration_hours_minutes">%1$d h %2$d min</string>
 
     <!-- Obiettivi e promemoria (PLANNING.md §8): ciascuno a scelta, dalle Impostazioni. -->
+    <string name="backup_channel_name">Copia automatica</string>
+    <string name="backup_channel_description">Solo quando la copia automatica si ferma.</string>
+    <string name="backup_stopped_title">La copia automatica è ferma</string>
+    <string name="backup_stopped_folder">La cartella non c’è più, o Passo non può più usarla. Scegline un’altra nelle impostazioni, in I tuoi dati.</string>
+    <string name="backup_stopped_write">Da qualche giorno la cartella non prende le copie. Controlla nelle impostazioni, in I tuoi dati.</string>
     <string name="goals_channel_name">Obiettivi e promemoria</string>
     <string name="goals_channel_description">L’obiettivo raggiunto, il promemoria della sera e il riepilogo della settimana: ciascuno solo se l’hai attivato nelle impostazioni di Passo.</string>
 

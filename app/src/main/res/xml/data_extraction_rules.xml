@@ -31,12 +31,16 @@
   share that was measured) are numbers, not places, and travel with the rest. Restored from
   the cloud copy, an outing measured with GPS has its numbers and no route.
 
+  `disableIfNoEncryptionCapabilities`: with no screen lock there is nothing to encrypt the cloud
+  copy with, and then it is not made. The app says the copy is encrypted; this is what makes it
+  true. The phone-to-phone move passes through no server and is not touched by it.
+
   NOT `android:allowBackup="false"`: on Android 12 and later some makers' phones still move the
   app's data in a device transfer anyway. An instruction whose effect depends on who made the
   phone is not a decision.
 -->
 <data-extraction-rules>
-    <cloud-backup>
+    <cloud-backup disableIfNoEncryptionCapabilities="true">
         <include domain="database" path="passo.db" />
         <include domain="database" path="passo.db-wal" />
         <include domain="file" path="datastore/settings.preferences_pb" />

@@ -11,9 +11,12 @@ import android.hardware.SensorManager
 import android.util.Log
 import androidx.core.content.ContextCompat
 import com.callbackdev.passo.core.data.prefs.UserPreferencesDataSource
+import dagger.Module
+import dagger.Provides
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -125,4 +128,13 @@ internal interface TrackingEntryPoint {
     fun preferences(): UserPreferencesDataSource
 
     fun goals(): GoalNotifier
+
+    fun autoBackup(): AutoBackup
+}
+
+@Module
+@InstallIn(SingletonComponent::class)
+internal object AutoBackupModule {
+    @Provides
+    fun schedule(@ApplicationContext context: Context): AutoBackupSchedule = WorkAutoBackupSchedule(context)
 }

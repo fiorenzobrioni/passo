@@ -1,10 +1,13 @@
 package com.callbackdev.passo.feature.settings
 
 import android.graphics.Bitmap
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -17,8 +20,13 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.callbackdev.passo.core.data.backup.DataContents
 import com.callbackdev.passo.core.data.backup.ImportReport
 import com.callbackdev.passo.core.designsystem.theme.PassoTheme
+import com.callbackdev.passo.core.domain.backup.AutoBackupState
+import com.callbackdev.passo.core.domain.backup.AutoCopy
 import com.callbackdev.passo.core.domain.backup.Backup
 import com.callbackdev.passo.core.domain.backup.BackupDay
+import com.callbackdev.passo.core.domain.backup.CopyFailure
+import com.callbackdev.passo.core.domain.backup.CopyFailureReason
+import com.callbackdev.passo.core.domain.backup.CopyFolder
 import com.callbackdev.passo.core.domain.backup.CsvTable
 import com.callbackdev.passo.core.model.DailySummary
 import com.callbackdev.passo.core.model.Profile
@@ -39,6 +47,7 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
+import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 
@@ -76,6 +85,61 @@ class DataSectionTest {
         compose.onNodeWithText("From a file Passo wrote. Nothing on this phone is deleted.").assertIsDisplayed()
         compose.onNodeWithText("CSV: one row per day, per minute or per outing.").assertIsDisplayed()
         snapshot("settings_data")
+    }
+
+    @Test
+    fun `the automatic copy says what it would do, then when and where it did`() {
+        var stopped = 0
+        val copies = mutableStateOf(AutoBackupState())
+        compose.setContent {
+            PassoTheme {
+                SettingsScreen(
+                    state,
+                    onBack = {},
+                    actions = SettingsActions(),
+                    data = DataUiState(contents = contents, copies = copies.value),
+                    dataActions = DataActions(stopCopies = { stopped++ }),
+                )
+            }
+        }
+        val list = compose.onNodeWithTag(SettingsTags.LIST)
+        list.performScrollToNode(hasTestTag(DataTags.TABLE))
+        compose.onNodeWithTag(DataTags.COPIES).assertIsOff()
+        compose.onNodeWithText("in a folder you choose. The file is not encrypted.", substring = true).assertExists()
+        compose.onNodeWithTag(DataTags.COPIES_FOLDER).assertDoesNotExist()
+
+        val written = LocalDate.of(2026, 12, 26).atTime(3, 5).atZone(ZoneId.systemDefault()).toInstant()
+        copies.value = AutoBackupState(
+            folder = CopyFolder("content://phone", "Passo", onPhone = true),
+            copies = listOf(AutoCopy("content://phone/1", written)),
+        )
+        compose.waitForIdle()
+        compose.onNodeWithTag(DataTags.COPIES).assertIsOn()
+        compose.onNodeWithText("Last copy: Dec 26, 2026 at 3:05", substring = true).assertExists()
+        compose.onNodeWithText("Folder: Passo").assertExists()
+        compose.onNodeWithText("lose it, and the copies go too", substring = true).assertExists()
+        snapshot("settings_data_copies")
+
+        compose.onNodeWithTag(DataTags.COPIES).performClick()
+        assertThat(stopped).isEqualTo(1)
+    }
+
+    @Test
+    fun `an automatic copy that stopped says so over the rows, for as long as it stands`() {
+        show(
+            DataUiState(
+                contents = contents,
+                copies = AutoBackupState(
+                    folder = CopyFolder("content://cloud", "Passo", onPhone = false),
+                    failure = CopyFailure(CopyFailureReason.FOLDER_LOST, Instant.EPOCH),
+                ),
+            ),
+        )
+
+        compose.onNodeWithTag(DataTags.COPIES_STOPPED).assertExists()
+        compose.onNodeWithText("The folder is gone, or Passo can no longer use it.").assertExists()
+        compose.onNodeWithText("Choose the folder").assertHasClickAction()
+        snapshot("settings_data_copies_stopped")
     }
 
     @Test

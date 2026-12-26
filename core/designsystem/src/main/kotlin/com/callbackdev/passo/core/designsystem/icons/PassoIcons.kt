@@ -484,6 +484,19 @@ object PassoIcons {
         }
     }
 
+    /** A folder with its tab: where the automatic copies go. */
+    val Folder: ImageVector by lazy {
+        icon("folder") {
+            moveTo(3.5f, 18.5f)
+            lineTo(3.5f, 5.5f)
+            lineTo(9.5f, 5.5f)
+            lineTo(11.5f, 8f)
+            lineTo(20.5f, 8f)
+            lineTo(20.5f, 18.5f)
+            close()
+        }
+    }
+
     /** A phone between two short waves: vibration. */
     val Vibrate: ImageVector by lazy {
         icon("vibrate") {

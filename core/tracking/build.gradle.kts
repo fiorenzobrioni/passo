@@ -17,6 +17,8 @@ dependencies {
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.service)
+    // The automatic copy's daily job (docs/adr/0017-automatic-copy.md): the library Glance brings.
+    implementation(libs.androidx.work.runtime)
     implementation(libs.kotlinx.coroutines.android)
 
     testImplementation(libs.robolectric)

@@ -361,6 +361,9 @@ class RouteRepositoryTest {
             "datastore/settings.preferences_pb",
         )
         assertThat(paths("cloud-backup").none { RouteDatabase.NAME in it }).isTrue()
+        // The app says the cloud copy is encrypted: with no screen lock there is none.
+        val cloud = rules.getElementsByTagName("cloud-backup").item(0) as Element
+        assertThat(cloud.getAttribute("disableIfNoEncryptionCapabilities")).isEqualTo("true")
         assertThat(paths("device-transfer")).containsAtLeast(RouteDatabase.NAME, "${RouteDatabase.NAME}-wal")
         assertThat(paths("device-transfer")).containsAtLeast(PassoDatabase.NAME, "${PassoDatabase.NAME}-wal")
         assertThat(rules.getElementsByTagName("exclude").length).isEqualTo(0)
