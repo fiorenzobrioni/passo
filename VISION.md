@@ -28,7 +28,7 @@ Passo does one thing and does it well. It counts steps with the phone's own hard
 3. **Private by design.**
    - No `INTERNET` permission, no account, no analytics, no ads SDKs: Passo sends nothing, and cannot.
    - Location is a measuring tape, never a tracker (amended 18 Nov 2026, `docs/adr/0016-location.md`): read only inside an outing the reader started with «Measure with GPS» on, from its start to its pause or end. Never for the day's count, never with no outing, never in the background; satellites only, with no Google Play services. Asked in context, the first time such an outing starts; a reader who never turns it on is asked for nothing. The permissions the app may hold are an allowlist, and the build fails on any other.
-   - Data never leaves the device, except through a user-initiated export or Android's own system backup. The routes of the outings measured with GPS are never in Android's cloud copy: only in a phone-to-phone transfer.
+   - Data never leaves the device, except through a user-initiated export, an automatic copy to a folder the user picked, or Android's own system backup. The routes of the outings measured with GPS are never in Android's cloud copy: only in a phone-to-phone transfer.
 4. **Battery first.**
    - Use the low-power hardware step counter with sensor batching.
    - Wake the CPU only when there is a reason to.
@@ -146,6 +146,7 @@ Added to v1.0 at the owner's request (Phase 10, `docs/adr/0009-sessions.md`). An
 
 - Export to CSV and JSON through the Storage Access Framework, so no storage permission is needed.
 - Import from a JSON backup.
+- An automatic copy of that backup, once a day while the phone charges, to a folder the user picks; off until they turn it on, never with the routes (added 26 Dec 2026, `docs/adr/0017-automatic-copy.md`).
 - Android Auto Backup and device-to-device transfer, configured with explicit rules.
 
 ### Onboarding

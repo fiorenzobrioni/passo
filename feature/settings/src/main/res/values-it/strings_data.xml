@@ -15,6 +15,18 @@
         <item quantity="many">%1$s uscite</item>
         <item quantity="other">%1$s uscite</item>
     </plurals>
+    <string name="data_copies">Copia automatica</string>
+    <string name="data_copies_note">Una al giorno, con il telefono in carica, nella cartella che scegli. Il file non è cifrato.</string>
+    <string name="data_copies_note_routes">Una al giorno, con il telefono in carica, nella cartella che scegli. Senza i percorsi; il file non è cifrato.</string>
+    <string name="data_copies_none">Ancora nessuna copia.</string>
+    <string name="data_copies_last">Ultima copia: %1$s alle %2$s.</string>
+    <string name="data_copies_folder">Cartella: %1$s</string>
+    <string name="data_copies_on_phone">È su questo telefono: se lo perdi, perdi anche le copie. Tocca per cambiarla.</string>
+    <string name="data_copies_elsewhere">Tocca per cambiarla.</string>
+    <string name="data_copies_stopped_title">La copia automatica è ferma</string>
+    <string name="data_copies_stopped_folder">La cartella non c’è più, o Passo non può più usarla.</string>
+    <string name="data_copies_stopped_write">L’ultima copia non è riuscita. Passo riprova ogni giorno.</string>
+    <string name="data_copies_choose">Scegli la cartella</string>
     <string name="data_import">Importa una copia</string>
     <string name="data_import_note">Da un file scritto da Passo. Niente di ciò che c’è sul telefono viene cancellato.</string>
     <string name="data_table">Esporta per un foglio di calcolo</string>

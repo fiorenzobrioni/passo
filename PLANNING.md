@@ -255,7 +255,7 @@ and startup check. The update from 1.1.0 to 1.2.0 needs no box of its own on a p
 | UI | Jetpack Compose, Material 3 in Chiaro's design language (its generated schemes, dynamic color on request), edge-to-edge |
 | Widget | Jetpack Glance (`glance-appwidget` + `glance-material3`), latest stable (1.2.x at the time of writing) |
 | Architecture | MVVM with unidirectional data flow; coroutines and `Flow` |
-| Dependency injection | Hilt (`hilt-work` only if WorkManager is ever introduced) |
+| Dependency injection | Hilt (no `hilt-work`: the one worker, the automatic copy's, takes its graph from an entry point) |
 | Persistence | Room for step data and tracker state; DataStore (Preferences) for settings and profile |
 | Navigation | Navigation 3 if stable at setup time, otherwise Navigation Compose with type-safe routes |
 | Charts | Custom Compose `Canvas` components in `core:designsystem` (no third-party chart library) |
@@ -415,6 +415,12 @@ chose; the import reads one back and merges it (`BackupMerge`: every minute at i
 count, never deleting). Android's backup copies the database and the settings file, nothing
 else, to the cloud only encrypted; a tracker state from another installation is dropped (`adoptTrackerState`). Passo itself
 has no network access either way.
+
+**The automatic copy** (26 Dec 2026, ADR 0017). `AutoBackup` (`:core:tracking`) turns it on and off
+and runs it, asked by Settings and by its daily job; `AutoBackupRepository` (`:core:data`) writes
+the reader's backup, without the routes, through `BackupFolder` (the Storage Access Framework) when
+its fingerprint changed; which copies stay and when a failure is told are pure (`CopyRotation`,
+`CopyAlerts`, `:core:domain`). Its state is `AutoBackupStore`'s, in no backup.
 
 **The calibration reads the counter directly** (`StepCounterProbe`), only while its page is on
 screen: the counter is cumulative, so its values at Start and Stop measure the walk whatever
@@ -721,7 +727,7 @@ Two widgets since Phase 4 (owner's request), in Chiaro's dress so a Passo card a
 
 1. No accelerometer. No continuous `TYPE_STEP_DETECTOR` unless measurements prove it's cheap.
 2. No wakelocks held by the app, except inside `goAsync()` for the shutdown flush, and the one of §9.7: an outing with signals on a phone whose step counter cannot wake it.
-3. No exact alarms, no `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, no periodic workers for tracking.
+3. No exact alarms, no `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, no periodic workers for tracking. The one periodic job is the automatic copy's (`docs/adr/0017-automatic-copy.md`): once a day, only while the phone charges, queued only while the reader has it on.
 4. Nothing runs on a timer while the screen is off. All screen-on tickers are coroutines tied to the screen state.
 5. Database writes are batched (§4.5).
 6. Each phase that touches the service ends with a battery check:
@@ -755,7 +761,7 @@ Two widgets since Phase 4 (owner's request), in Chiaro's dress so a Passo card a
 | `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION` | Runtime | An outing the reader started with «Measure with GPS» on: the satellites, read from its start to its pause or end (Phase 15, ADR 0016). Asked together, in context, the first time such an outing starts; approximate alone measures no walk, and the outing then counts from the steps |
 | `FOREGROUND_SERVICE_LOCATION` | Normal | The service's second type, `location`, added while such an outing counts and dropped at its pause or end |
 | `<uses-feature android:name="android.hardware.location.gps" android:required="false"/>` | Feature | So that a phone with no receiver is not filtered out on a future listing: there the switch is absent |
-| `ACCESS_NETWORK_STATE` | Normal | Brought by WorkManager, which Glance runs its widget sessions on (Phase 4): it lets nothing leave the phone without `INTERNET`. Passo's own code does not use it |
+| `ACCESS_NETWORK_STATE` | Normal | Brought by WorkManager, which Glance runs its widget sessions on (Phase 4) and the automatic copy its daily job (ADR 0017), with no network asked for: it lets nothing leave the phone without `INTERNET`. Passo's own code does not use it |
 | `android:allowBackup="true"` + `dataExtractionRules` | Manifest | Android's backup and device transfer carry the step history, the profile and the settings, an allowlist (`docs/adr/0007-backup.md`). No permission: Android sends the copy, not Passo |
 | `<uses-feature android:name="android.hardware.sensor.stepcounter" android:required="true"/>` | Feature | Documents the requirement; filters devices on a future Play listing. It does not block APK installs, so the app also checks the sensor at runtime |
 
@@ -1501,12 +1507,29 @@ was here already (ADR 0007).
   the copy is encrypted, which without a screen lock it was not sure to be.
 - **It may be skipped**: Android passes over an app with a foreground service, and Passo's runs all day.
   ADR 0007 knew it and the reader did not: Settings' open row and the guide's «Your data» now say it, and
-  send to the file.
+  send to the automatic copy (the next entry).
 - **«Your data stays on the phone»**, the privacy row's line, left: it is not so with the backup on, and
   `CLAUDE.md` bars it. It now says what Passo does: it sends the data to no one.
 
 Checked: the module's tests and the open row looked at in Italian at 360 dp; the rules' test names the
 encryption. **Not seen here**: a backup on a phone.
+
+**The automatic copy** (owner, 26 Dec 2026: "Implementa la copia automatica in cartella in Passo […] prendendo
+spunto da Saldo"). `docs/adr/0017-automatic-copy.md` has the decisions and their reasons.
+
+- **What it is**: Settings, Your data: a switch that asks for a folder, then the last copy's date and the
+  folder. The export's own file, once a day while the phone charges, three days and three months kept.
+- **What it takes from Saldo**: a new file each time, read back before the old ones go; only its own files
+  deleted; a folder of the phone's said for what it is; a failure told and not only drawn.
+- **What differs**, for Passo's rules: only while charging; fewer copies, because each holds the whole
+  history; no passphrase, as the export has none; never the routes; a failure told again after thirty days
+  and not seven; no offer on Today, which stays the day's.
+- **Nothing new in the manifest**: the allowlist is as it was, and WorkManager was there with Glance.
+
+Checked: the module's tests, new ones on a real document provider over files, on a real database, on the
+daily job as WorkManager holds it and on the notification; the rows looked at in Italian at 360 dp, off, on
+and stopped; README's picture drawn again. **Not seen here**: a phone, a cloud's folder, the job run by
+Android.
 
 ### Open
 
@@ -1610,3 +1633,8 @@ encryption. **Not seen here**: a backup on a phone.
 
 - [ ] **On a device (owner): Android's backup while Passo counts** («Decided», 26 Dec 2026): after a few
   nights on charge, whether the phone's backup lists Passo, and how old its copy is.
+
+- [ ] **On a device (owner): the automatic copy** («Decided», 26 Dec 2026): turned on with a folder; a new
+  file the morning after a night on charge, Passo not opened; the folder deleted, then the notification the
+  next day and the card in Settings; a copy imported on another phone. And which cloud apps the folder
+  picker offers.

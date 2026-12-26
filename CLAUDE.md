@@ -92,7 +92,7 @@ that does not match it.
 | `:core:model` | pure Kotlin/JVM | the data classes shared by everything |
 | `:core:domain` | pure Kotlin/JVM | all the logic, with unit tests: the step accounting (`StepAccountant`), the metrics, walks, insights, the outings (`SessionTracker`), the interval walk, the year, the backup's file and merge, the step calibration and the step that learns, the Ways and the city walks (the generated `WayData`), and the measured outing in `routes/` (`RouteMeter`, the fusion of steps and fixes; `GpsDuty`, the receiver's duty) |
 | `:core:data` | Android library | Room and DataStore behind repositories that expose `Flow`; a second Room database, `routes.db` (`RouteDatabase`), for the routes of the outings with GPS, which no read ever creates (`RouteFile`) |
-| `:core:tracking` | Android library | `StepTrackingService` (FGS type `health`), the sensor, the receivers, the notifications, `LocationSource` and `PressureSource` (on only for an outing with GPS), `OutingStarter` (the one door every start of an outing goes through) |
+| `:core:tracking` | Android library | `StepTrackingService` (FGS type `health`), the sensor, the receivers, the notifications, `LocationSource` and `PressureSource` (on only for an outing with GPS), `OutingStarter` (the one door every start of an outing goes through); the automatic copy's switch and daily job (`AutoBackup`) |
 | `:core:designsystem` | Android library | the theme, the shared components, the Canvas charts and maps, the one file provider for what is shared (`SharedFiles`), date formatting |
 | `:core:testing` | Android library, test-only | `assertAccessible()` and `walkPage()`, for the UI tests |
 | `:feature:*` | Android library | `today`, `history`, `insights`, `settings`, `onboarding`, `sessions` (the outings), `ways`, `guide`, `year` |
@@ -133,7 +133,8 @@ other. All business logic lives in `:core:domain`, with unit tests.
   Samsung Health or Play services for step data; no accelerometer.
 - **Battery first** (PLANNING.md §9): never poll or run timers while the screen is off; no
   wakelocks (except inside `goAsync()` for the shutdown flush), no exact alarms, no periodic
-  workers for tracking; database writes are batched. Widget, notification and tile update
+  workers for tracking (the one periodic job is the automatic copy's, once a day, only while
+  the phone charges and only while the reader has it on: `docs/adr/0017-automatic-copy.md`); database writes are batched. Widget, notification and tile update
   only when someone can see them. Two exceptions, both for an outing the reader started, while
   it counts. The first: the wake-up step counter at 30 s, and at 2 s in the 40 s before a change
   of an interval walk; on a phone with no wake-up counter, a partial wake lock instead, for an
@@ -153,7 +154,9 @@ other. All business logic lives in `:core:domain`, with unit tests.
   `docs/adr/0007-backup.md`): the database and the settings file, nothing else; `routes.db`,
   where the outings measured with GPS went, only in the phone-to-phone transfer, never in the
   cloud copy. A route is deleted before its outing; no place outlives its outing. Android sends
-  the copy, so the no-`INTERNET` rule stands; say "Passo sends nothing", never "nothing leaves
+  the copy, so the no-`INTERNET` rule stands; the automatic copy (`docs/adr/0017-automatic-copy.md`)
+  is the reader's own file in a folder they picked, never with the routes, and Passo deletes there
+  only files it wrote; say "Passo sends nothing", never "nothing leaves
   the phone". A tracker state from another installation is never trusted
   (`TrackingRepository.adoptTrackerState`).
 - **Every user-facing string is a resource, in English and Italian** (`values/`,

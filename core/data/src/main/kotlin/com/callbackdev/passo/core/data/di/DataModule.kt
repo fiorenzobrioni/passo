@@ -8,6 +8,9 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room.Room
+import com.callbackdev.passo.core.data.backup.AutoBackupStore
+import com.callbackdev.passo.core.data.backup.BackupFolder
+import com.callbackdev.passo.core.data.backup.SafBackupFolder
 import com.callbackdev.passo.core.data.db.PassoDatabase
 import com.callbackdev.passo.core.data.db.RouteDao
 import com.callbackdev.passo.core.data.db.RouteDatabase
@@ -70,6 +73,19 @@ object DataModule {
             corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
             produceFile = { context.preferencesDataStoreFile(UserPreferencesDataSource.FILE_NAME) },
         )
+
+    /** The automatic copy's own file, which no backup carries ([AutoBackupStore]). */
+    @Provides
+    @Singleton
+    fun autoBackupStore(@ApplicationContext context: Context): AutoBackupStore = AutoBackupStore(
+        PreferenceDataStoreFactory.create(
+            corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+            produceFile = { context.preferencesDataStoreFile(AutoBackupStore.FILE_NAME) },
+        ),
+    )
+
+    @Provides
+    fun backupFolder(@ApplicationContext context: Context): BackupFolder = SafBackupFolder(context.contentResolver)
 
     @Provides
     fun todaySource(): TodaySource = TodaySource.System

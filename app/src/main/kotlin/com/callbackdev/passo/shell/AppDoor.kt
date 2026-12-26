@@ -23,6 +23,9 @@ sealed interface AppDoor {
     /** History on the week that holds [date]: the weekly summary. */
     data class Week(val date: LocalDate) : AppDoor
 
+    /** Settings, over Today: the automatic copy that stopped. */
+    data object Settings : AppDoor
+
     /** One way's page, over Today: a stage reached on it. */
     data class Way(val way: WayId, val journeyId: Long?) : AppDoor
 
@@ -30,7 +33,7 @@ sealed interface AppDoor {
         /**
          * The door [intent] asks for, if any, with its extras taken off it, so that a rotation or
          * a second read does not open it again. The most particular page wins, should a surface
-         * ever name two: an outing, a way, a week, Today.
+         * ever name two: an outing, a way, a week, Settings, Today.
          */
         fun take(intent: Intent): AppDoor? {
             val outing = intent.getLongExtra(SessionControl.EXTRA_OPEN_OUTING, 0L)
@@ -42,12 +45,14 @@ sealed interface AppDoor {
             val week = intent.getLongExtra(AppDoors.EXTRA_OPEN_WEEK, Long.MIN_VALUE)
                 .takeIf { it != Long.MIN_VALUE }
                 ?.let { runCatching { LocalDate.ofEpochDay(it) }.getOrNull() }
+            val settings = intent.getBooleanExtra(AppDoors.EXTRA_OPEN_SETTINGS, false)
             val today = intent.getBooleanExtra(AppDoors.EXTRA_OPEN_TODAY, false)
             DOOR_EXTRAS.forEach(intent::removeExtra)
             return when {
                 outing != 0L -> Outing(outing)
                 way != null -> Way(way, journey)
                 week != null -> Week(week)
+                settings -> Settings
                 today -> Today
                 else -> null
             }
@@ -58,6 +63,7 @@ sealed interface AppDoor {
             AppDoors.EXTRA_OPEN_WAY,
             AppDoors.EXTRA_OPEN_JOURNEY,
             AppDoors.EXTRA_OPEN_WEEK,
+            AppDoors.EXTRA_OPEN_SETTINGS,
             AppDoors.EXTRA_OPEN_TODAY,
         )
     }
@@ -86,6 +92,11 @@ fun PassoNavigationState.open(door: AppDoor): HistoryTarget? {
 private fun PassoNavigationState.openPage(door: AppDoor): HistoryTarget? {
     when (door) {
         AppDoor.Today -> showToday()
+
+        AppDoor.Settings -> {
+            showToday()
+            navigate(SettingsKey)
+        }
 
         is AppDoor.Outing -> {
             showToday()

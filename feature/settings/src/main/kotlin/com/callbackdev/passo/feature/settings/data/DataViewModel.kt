@@ -11,6 +11,7 @@ import com.callbackdev.passo.core.data.backup.DataContents
 import com.callbackdev.passo.core.data.backup.ImportReport
 import com.callbackdev.passo.core.data.settings.SettingsRepository
 import com.callbackdev.passo.core.data.widget.WidgetUpdates
+import com.callbackdev.passo.core.domain.backup.AutoBackupState
 import com.callbackdev.passo.core.domain.backup.Backup
 import com.callbackdev.passo.core.domain.backup.BackupCodec
 import com.callbackdev.passo.core.domain.backup.BackupRead
@@ -18,6 +19,7 @@ import com.callbackdev.passo.core.domain.backup.CsvExport
 import com.callbackdev.passo.core.domain.backup.CsvTable
 import com.callbackdev.passo.core.domain.settings.resolve
 import com.callbackdev.passo.core.domain.widget.WidgetEvent
+import com.callbackdev.passo.core.tracking.AutoBackup
 import com.callbackdev.passo.core.tracking.TrackerLink
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -40,6 +42,7 @@ import javax.inject.Inject
 enum class DataTask {
     WRITING_BACKUP,
     WRITING_TABLE,
+    WRITING_COPY,
     READING,
     IMPORTING,
 }
@@ -81,6 +84,7 @@ data class DataUiState(
     val task: DataTask? = null,
     val outcome: DataOutcome? = null,
     val preview: ImportPreview? = null,
+    val copies: AutoBackupState = AutoBackupState(),
 )
 
 /**
@@ -99,12 +103,20 @@ constructor(
     private val settings: SettingsRepository,
     private val tracker: TrackerLink,
     private val widgets: WidgetUpdates,
+    private val autoBackup: AutoBackup,
 ) : ViewModel() {
     private val task = MutableStateFlow<DataTask?>(null)
     private val outcome = MutableStateFlow<DataOutcome?>(null)
     private val preview = MutableStateFlow<ImportPreview?>(null)
 
-    val state: StateFlow<DataUiState> = combine(backups.contents, task, outcome, preview, ::DataUiState)
+    val state: StateFlow<DataUiState> = combine(
+        backups.contents,
+        task,
+        outcome,
+        preview,
+        autoBackup.state,
+        ::DataUiState,
+    )
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), DataUiState())
 
     /** The names the system's file picker offers, dated today. */
@@ -132,6 +144,22 @@ constructor(
         } else {
             DataOutcome.Failed(DataFailure.WRITE)
         }
+    }
+
+    /** Copies by itself to the folder at [uri] from now on, starting with one now. */
+    fun startCopies(uri: Uri) = run(DataTask.WRITING_COPY) {
+        try {
+            autoBackup.turnOn(uri.toString())
+            // How the first one went is on the rows themselves.
+            null
+        } catch (_: SecurityException) {
+            DataOutcome.Failed(DataFailure.WRITE)
+        }
+    }
+
+    fun stopCopies() = run(DataTask.WRITING_COPY) {
+        autoBackup.turnOff()
+        null
     }
 
     /** Writes one spreadsheet table to [uri]. */

@@ -15,8 +15,11 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.callbackdev.passo.core.data.backup.DataContents
 import com.callbackdev.passo.core.designsystem.theme.PassoTheme
+import com.callbackdev.passo.core.domain.backup.AutoBackupState
+import com.callbackdev.passo.core.domain.backup.AutoCopy
 import com.callbackdev.passo.core.domain.backup.Backup
 import com.callbackdev.passo.core.domain.backup.BackupDay
+import com.callbackdev.passo.core.domain.backup.CopyFolder
 import com.callbackdev.passo.core.domain.calibration.CalibratedStep
 import com.callbackdev.passo.core.model.DailySummary
 import com.callbackdev.passo.core.model.Profile
@@ -46,6 +49,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 import java.time.DayOfWeek
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneId
 
@@ -135,6 +139,12 @@ class ReadmeScreenshots {
         val data = DataUiState(
             contents = DataContents(days = 412, outings = 38),
             outcome = DataOutcome.BackupWritten("passo-backup-2026-09-25.json", days = 412, outings = 38),
+            copies = AutoBackupState(
+                folder = CopyFolder("content://cloud", "Passo", onPhone = false),
+                copies = listOf(
+                    AutoCopy("1", LocalDateTime.of(2026, 9, 25, 2, 40).atZone(ZoneId.systemDefault()).toInstant()),
+                ),
+            ),
         )
         compose.setContent {
             PassoTheme { SettingsScreen(state, onBack = {}, actions = SettingsActions(), data = data) }

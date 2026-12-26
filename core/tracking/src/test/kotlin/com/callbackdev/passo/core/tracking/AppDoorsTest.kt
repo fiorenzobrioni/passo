@@ -8,6 +8,7 @@ import android.content.pm.ActivityInfo
 import android.content.pm.ResolveInfo
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.callbackdev.passo.core.domain.backup.CopyFailureReason
 import com.callbackdev.passo.core.domain.goals.EveningReminder
 import com.callbackdev.passo.core.domain.goals.WeekHeadline
 import com.callbackdev.passo.core.domain.goals.WeeklySummary
@@ -72,6 +73,13 @@ class AppDoorsTest {
     private val Notification.opened: Intent get() = contentIntent.opened
 
     private fun Intent.asksForToday() = getBooleanExtra(AppDoors.EXTRA_OPEN_TODAY, false)
+
+    @Test
+    fun `the automatic copy that stopped opens Settings, where its folder is chosen`() {
+        val stopped = BackupNotifications(context).build(CopyFailureReason.FOLDER_LOST).opened
+        assertThat(stopped.getBooleanExtra(AppDoors.EXTRA_OPEN_SETTINGS, false)).isTrue()
+        assertThat(stopped.asksForToday()).isFalse()
+    }
 
     @Test
     fun `the counting notification opens Today, and during an outing the outing`() {

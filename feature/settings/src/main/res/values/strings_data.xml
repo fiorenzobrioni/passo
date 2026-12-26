@@ -13,6 +13,18 @@
         <item quantity="one">%1$s outing</item>
         <item quantity="other">%1$s outings</item>
     </plurals>
+    <string name="data_copies">Automatic copy</string>
+    <string name="data_copies_note">One a day, while the phone charges, in a folder you choose. The file is not encrypted.</string>
+    <string name="data_copies_note_routes">One a day, while the phone charges, in a folder you choose. Without the routes; the file is not encrypted.</string>
+    <string name="data_copies_none">No copy yet.</string>
+    <string name="data_copies_last">Last copy: %1$s at %2$s.</string>
+    <string name="data_copies_folder">Folder: %1$s</string>
+    <string name="data_copies_on_phone">It is on this phone: lose it, and the copies go too. Tap to change it.</string>
+    <string name="data_copies_elsewhere">Tap to change it.</string>
+    <string name="data_copies_stopped_title">The automatic copy has stopped</string>
+    <string name="data_copies_stopped_folder">The folder is gone, or Passo can no longer use it.</string>
+    <string name="data_copies_stopped_write">The last copy did not work. Passo tries again every day.</string>
+    <string name="data_copies_choose">Choose the folder</string>
     <string name="data_import">Import a backup</string>
     <string name="data_import_note">From a file Passo wrote. Nothing on this phone is deleted.</string>
     <string name="data_table">Export for a spreadsheet</string>

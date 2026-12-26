@@ -129,4 +129,15 @@ class AppDoorTest {
         nav.goBack()
         assertThat(nav.onScreen()).containsExactly(TodayKey)
     }
+
+    @Test
+    fun `the copy that stopped opens Settings over Today`() {
+        val door = AppDoor.take(Intent().putExtra(AppDoors.EXTRA_OPEN_SETTINGS, true))
+        assertThat(door).isEqualTo(AppDoor.Settings)
+        val nav = leftDeep()
+
+        assertThat(nav.open(AppDoor.Settings)).isNull()
+
+        assertThat(nav.onScreen()).containsExactly(TodayKey, SettingsKey).inOrder()
+    }
 }

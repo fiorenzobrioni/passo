@@ -229,6 +229,7 @@ private fun GuideContent(state: GuideUiState, opened: Set<GuideChapter>, modifie
         Chapter(PassoIcons.Shield, R.string.guide_data_title, GuideChapter.DATA in opened) {
             Paragraph(stringResource(R.string.guide_data_p1))
             Paragraph(stringResource(R.string.guide_data_p2))
+            Paragraph(stringResource(R.string.guide_data_copies))
             Paragraph(stringResource(R.string.guide_data_p3))
         }
     }

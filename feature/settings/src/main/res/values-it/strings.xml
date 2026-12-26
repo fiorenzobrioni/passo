@@ -141,7 +141,7 @@
     <string name="settings_privacy">Privacy</string>
     <string name="settings_privacy_headline">Niente account, pubblicità o tracciamento</string>
     <string name="settings_privacy_summary">Passo non può usare internet e non manda i tuoi dati a nessuno.</string>
-    <string name="settings_privacy_body">Il backup di Android, se attivo, ne tiene una copia cifrata nel tuo account Google, ma può saltarla mentre Passo conta: ogni tanto salva una copia in un file. La posizione si legge solo nelle uscite con il GPS, e i percorsi non entrano mai in quel backup.</string>
+    <string name="settings_privacy_body">Il backup di Android, se attivo, ne tiene una copia cifrata nel tuo account Google, ma può saltarla mentre Passo conta: per questo, in I tuoi dati, c’è la copia automatica. La posizione si legge solo nelle uscite con il GPS, e i percorsi non entrano mai in quelle copie.</string>
 
     <string name="settings_group_about">Informazioni</string>
     <string name="settings_version">Versione %1$s</string>

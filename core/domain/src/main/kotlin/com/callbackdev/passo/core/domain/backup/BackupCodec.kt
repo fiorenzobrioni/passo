@@ -44,11 +44,15 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonPrimitive
+import java.security.MessageDigest
 import java.time.DateTimeException
 import java.time.DayOfWeek
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.LocalTime
+import java.time.format.DateTimeFormatter
 import java.util.Base64
+import java.util.Locale
 
 /** What reading a file came to. */
 sealed interface BackupRead {
@@ -116,6 +120,8 @@ object BackupCodec {
     const val FORMAT: String = "passo-backup"
     const val VERSION: Int = 1
 
+    private val COPY_STAMP = DateTimeFormatter.ofPattern("yyyy-MM-dd-HHmm", Locale.ROOT)
+
     private val json = Json {
         ignoreUnknownKeys = true
         explicitNulls = false
@@ -125,6 +131,18 @@ object BackupCodec {
 
     /** The name offered for the file, dated so that several backups sort and tell apart. */
     fun fileName(date: LocalDate): String = "passo-backup-$date.json"
+
+    /** The name of an automatic copy, by the minute it was written. */
+    fun copyName(at: LocalDateTime): String = "passo-auto-${COPY_STAMP.format(at)}.json"
+
+    /**
+     * What [backup] holds, whenever and by whichever Passo it was written: two alike need one
+     * file. The diagnostics log is left out: it grows by itself, and is not the reader's.
+     */
+    fun fingerprint(backup: Backup): String {
+        val held = backup.copy(exportedAtMillis = 0, zone = "", appVersion = "", diagnostics = emptyList())
+        return MessageDigest.getInstance("SHA-256").digest(encode(held).toByteArray()).toHexString()
+    }
 
     fun encode(backup: Backup): String = json.encodeToString(BackupFile.serializer(), backup.toFile())
 

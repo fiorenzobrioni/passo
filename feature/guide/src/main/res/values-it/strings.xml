@@ -120,6 +120,7 @@
     <!-- I tuoi dati -->
     <string name="guide_data_title">I tuoi dati</string>
     <string name="guide_data_p1">Passo non ha il permesso di usare internet: non invia nulla, a nessuno.</string>
-    <string name="guide_data_p2">Il backup di Android, se è attivo, tiene una copia cifrata dei giorni e delle impostazioni, ma può saltarla mentre Passo conta. Per una copia sicura salvane una in un file, dalle impostazioni; da lì viene anche una tabella per un foglio di calcolo.</string>
+    <string name="guide_data_p2">Il backup di Android, se è attivo, tiene una copia cifrata dei giorni e delle impostazioni, ma può saltarla mentre Passo conta. La copia automatica, nelle impostazioni, no: una al giorno, con il telefono in carica, nella cartella che scegli. Passo tiene le ultime tre e una per ciascuno dei due mesi prima, e le importa come ogni altra copia.</string>
+    <string name="guide_data_copies">Una cartella di questo telefono si perde con lui: se ne hai una che si sincronizza altrove, scegli quella. Il file non è cifrato, e non contiene mai i percorsi. Una copia in un file, o una tabella per un foglio di calcolo, le fai anche tu quando vuoi.</string>
     <string name="guide_data_p3" formatted="false">Da dove vengono i numeri: il passo è il 41,5% della tua altezza (41,3% per le donne), la regola usata da sempre dai contapassi; le calorie seguono le equazioni del cammino e della corsa dell’American College of Sports Medicine; il passo svelto comincia a 100 passi al minuto (lo studio CADENCE-adults, 2019); e i 150 minuti a settimana sono dell’Organizzazione Mondiale della Sanità (2020).</string>
 </resources>

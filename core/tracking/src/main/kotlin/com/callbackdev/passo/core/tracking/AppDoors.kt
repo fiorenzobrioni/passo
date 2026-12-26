@@ -20,6 +20,9 @@ object AppDoors {
     /** History on the week that holds this epoch day: the weekly summary's week. */
     const val EXTRA_OPEN_WEEK: String = "com.callbackdev.passo.extra.OPEN_WEEK"
 
+    /** Settings, over Today: the automatic copy that stopped, whose folder is chosen there. */
+    const val EXTRA_OPEN_SETTINGS: String = "com.callbackdev.passo.extra.OPEN_SETTINGS"
+
     /** One way's page, by its `WayId`'s name: the way a stage's notification speaks of. */
     const val EXTRA_OPEN_WAY: String = "com.callbackdev.passo.extra.OPEN_WAY"
 
@@ -46,6 +49,7 @@ internal enum class DoorRequest {
     TILE_OUTING,
     OUTING,
     WAY,
+    BACKUP,
     ;
 
     val code: Int get() = ordinal
